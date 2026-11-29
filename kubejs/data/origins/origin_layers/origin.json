@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "loading_priority": 100,
+  "order": 0,
+  "enabled": true,
+  "origins": [],
+  "allow_random": false,
+  "allow_random_unchoosable": false,
+  "hidden": false
+}
