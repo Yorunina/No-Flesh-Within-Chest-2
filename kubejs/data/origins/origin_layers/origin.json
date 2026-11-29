@@ -2,7 +2,7 @@
   "replace": true,
   "loading_priority": 100,
   "order": 0,
-  "enabled": true,
+  "enabled": false,
   "origins": [],
   "allow_random": false,
   "allow_random_unchoosable": false,
