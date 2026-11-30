@@ -1,0 +1,12 @@
+#The amount of chunks each sphere system spans.
+#Higher values make spheres spread out farther, having more air in between
+#Range: 1 ~ 1000000
+system_size_chunks = 150
+#Use a fancy rainbow skybox instead of a generic one.
+rainbow_skybox = true
+#The '/starryskies_locate' command lists all the data of the closest sphere (position, blocks, ...)
+#Range: 0 ~ 4
+locate_sphere_command_permission_level = 2
+#The '/starryskies_generate' command lets users generate new spheres
+#Range: 0 ~ 4
+generate_sphere_command_permission_level = 3
