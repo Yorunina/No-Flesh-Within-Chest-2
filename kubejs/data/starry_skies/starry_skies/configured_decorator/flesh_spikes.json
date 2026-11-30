@@ -1,0 +1,9 @@
+{
+  "type": "starry_skies:single_block",
+  "config": {
+    "block": {
+      "Name": "biomancy:flesh_spike"
+    },
+    "chance": 0.08
+  }
+}
