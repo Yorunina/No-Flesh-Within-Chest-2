@@ -1794,6 +1794,8 @@
     "slot_type.kubejs.awake_relics_slot.1": "    ■ Relic",
     "slot_type.chestcavity.awake_relics_slot.name": "Relic #%s",
     "slot_type.chestcavity.awake_relics_slot.desc": " §6■ Awaken the sleeping power. . .§r",
+    "slot_type.chestcavity.buried.name": "Buried #%s",
+    "slot_type.chestcavity.buried.desc": " ■ I was sick, I died, I am waiting.",
     "_comment.status_msg": "Status messages",
     "status_msg.chestcavity.chestopener.fail.obstructed": "Cannot chest-open a target wearing armor",
     "status_msg.chestcavity.chestopener.fail.healthy": "Cannot chest-open a target that is too healthy",

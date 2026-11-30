@@ -1793,6 +1793,8 @@
     "slot_type.kubejs.awake_relics_slot.1": "    ■ 遗物化",
     "slot_type.chestcavity.awake_relics_slot.name": "遗物化 #%s",
     "slot_type.chestcavity.awake_relics_slot.desc": " §6■ 唤醒沉睡的力量. . .§r",
+    "slot_type.chestcavity.buried.name": "葬生槽 #%s",
+    "slot_type.chestcavity.buried.desc": " ■ 我病了，我死了，我在等待。",
     "_comment.status_msg": "状态信息",
     "status_msg.chestcavity.chestopener.fail.obstructed": "无法对穿戴护甲的目标开胸",
     "status_msg.chestcavity.chestopener.fail.healthy": "无法对过于健康的目标开胸",
