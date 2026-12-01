@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "slots": [
+    "tetra/amplifier"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/custom_glyph.png",
+    "textureX": 48,
+    "textureY": 32
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "kubejs:biomimetic_amplifier"
+        ],
+        "count": 1
+      },
+      "moduleKey": "tetra/amplifier",
+      "moduleVariant": "tetra_amplifier/"
+    }
+  ]
+}

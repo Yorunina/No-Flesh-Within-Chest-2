@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "slots": [
+    "tetra/ganglion"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/custom_glyph.png",
+    "textureX": 32,
+    "textureY": 32
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "kubejs:biomimetic_ganglion"
+        ],
+        "count": 1
+      },
+      "moduleKey": "tetra/ganglion",
+      "moduleVariant": "tetra_ganglion/"
+    }
+  ]
+}

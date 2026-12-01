@@ -1,0 +1,25 @@
+{
+  "key": "biomimetic_rotten_flesh",
+  "category": "biomimetic",
+  "primary": 2.0,
+  "secondary": 1.8,
+  "tertiary": 4.3,
+  "durability": 185,
+  "integrityCost": 2,
+  "integrityGain": 3,
+  "magicCapacity": 90,
+  "toolLevel": 0,
+  "toolEfficiency": 0,
+  "tints": {
+    "glyph": "6f4938",
+    "texture": "6f4938"
+  },
+  "textures": [
+    "default"
+  ],
+  "material": {
+    "items": [
+      "minecraft:rotten_flesh"
+    ]
+  }
+}

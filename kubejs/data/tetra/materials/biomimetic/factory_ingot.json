@@ -1,0 +1,25 @@
+{
+  "key": "biomimetic_factory_ingot",
+  "category": "biomimetic",
+  "primary": 4.5,
+  "secondary": 4.0,
+  "tertiary": 6.0,
+  "durability": 763,
+  "integrityCost": 2,
+  "integrityGain": 3,
+  "magicCapacity": 90,
+  "toolLevel": 0,
+  "toolEfficiency": 0,
+  "tints": {
+    "glyph": "b8c2c6",
+    "texture": "b8c2c6"
+  },
+  "textures": [
+    "default"
+  ],
+  "material": {
+    "items": [
+      "kubejs:factory_ingot"
+    ]
+  }
+}

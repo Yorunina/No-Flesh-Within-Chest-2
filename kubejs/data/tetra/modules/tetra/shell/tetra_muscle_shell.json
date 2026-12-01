@@ -1,0 +1,44 @@
+{
+  "replace": false,
+  "type": "tetra:basic_major_module",
+  "slots": [
+    "tetra/shell"
+  ],
+  "variants": [
+    {
+      "materials": [
+        "tetra:biomimetic/"
+      ],
+      "key": "tetra_muscle_shell/",
+      "durability": 90,
+      "integrity": -1,
+      "extract": {
+        "durability": 0.5,
+        "integrity": -1,
+        "magicCapacity": 1,
+        "glyph": {
+          "textureLocation": "tetra:textures/gui/custom_glyph.png",
+          "textureX": 32,
+          "textureY": 64
+        },
+        "primaryEffects": {
+          "kubejs:biomimetic_strength": [
+            0.55,
+            0
+          ]
+        },
+        "secondaryEffects": {
+          "kubejs:penalty_filtration": [
+            0.5,
+            0
+          ]
+        }
+      },
+      "models": [
+        {
+          "location": "kubejs:item/module/organ/tetra_muscle_shell"
+        }
+      ]
+    }
+  ]
+}

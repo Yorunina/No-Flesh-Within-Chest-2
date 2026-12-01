@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "type": "tetra:basic_major_module",
+  "slots": [
+    "tetra/amplifier"
+  ],
+  "variants": [
+    {
+      "key": "tetra_amplifier/",
+      "durability": 40,
+      "integrity": 1,
+      "extract": {
+        "durability": 1,
+        "integrity": -1,
+        "magicCapacity": 1,
+        "glyph": {
+          "textureLocation": "tetra:textures/gui/custom_glyph.png",
+          "textureX": 208,
+          "textureY": 64
+        }
+      }
+    }
+  ]
+}

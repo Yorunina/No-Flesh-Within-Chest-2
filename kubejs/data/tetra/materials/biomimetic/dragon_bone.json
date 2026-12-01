@@ -1,0 +1,25 @@
+{
+  "key": "biomimetic_dragon_bone",
+  "category": "biomimetic",
+  "primary": 6.1,
+  "secondary": 1.0,
+  "tertiary": 6.0,
+  "durability": 368,
+  "integrityCost": 2,
+  "integrityGain": 3,
+  "magicCapacity": 90,
+  "toolLevel": 0,
+  "toolEfficiency": 0,
+  "tints": {
+    "glyph": "d8d2c0",
+    "texture": "d8d2c0"
+  },
+  "textures": [
+    "default"
+  ],
+  "material": {
+    "items": [
+      "block_factorys_bosses:dragon_bone"
+    ]
+  }
+}

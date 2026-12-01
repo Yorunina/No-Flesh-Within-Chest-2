@@ -1,0 +1,23 @@
+{
+  "key": "biomimetic_archwood",
+  "category": "biomimetic",
+  "primary": 3.0,
+  "secondary": 2.0,
+  "tertiary": 6.0,
+  "durability": 61,
+  "integrityCost": 2,
+  "integrityGain": 3,
+  "magicCapacity": 90,
+  "toolLevel": 0,
+  "toolEfficiency": 0,
+  "tints": {
+    "glyph": "984da1",
+    "texture": "984da1"
+  },
+  "textures": [
+    "default"
+  ],
+  "material": {
+    "tag": "forge:logs/archwood"
+  }
+}
