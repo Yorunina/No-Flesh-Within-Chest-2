@@ -4581,5 +4581,19 @@
     "death.attack.kubejs.damage_echo.player": "%1$s 被 %2$s 的伤害回响击败了",
     "death.attack.kubejs.damage_echo.item": "%1$s 被 %2$s 使用 %3$s 的伤害回响击败了",
     "tooltips.kubejs.overlay.kubejs:factory.4": "（4）肺活量和呼吸效率若低于2则设为2",
-    "tooltips.kubejs.overlay.kubejs:factory.8": "（8）血液过滤效率若低于2则设为2"
+    "tooltips.kubejs.overlay.kubejs:factory.8": "（8）血液过滤效率若低于2则设为2",
+    "kubejs.effect.one_turn_one_kill.name": "一刀一世",
+    "kubejs.effect.one_turn_one_kill.tooltip": "传古之技，瞬时炼成",
+    "tetra.stats.kubejs:one_turn_one_kill": "§c一刀一世§l",
+    "tetra.stats.kubejs:one_turn_one_kill.tooltip": "攻击时先耗尽武器的耐久度且完全摧毁武器，但本次伤害变为§e原伤害§r×§e消耗耐久§r。",
+    "tetra.improvement.one_turn_one_kill.name": "§c一刀一世§r",
+    "tetra.improvement.one_turn_one_kill.prefix": "一刀一世",
+    "tetra.improvement.one_turn_one_kill.description": "传古之技，瞬时炼成",
+    "kubejs.effect.only_one_turn.name": "瞬时炼成：副作用",
+    "kubejs.effect.only_one_turn.tooltip": "武器造成伤害后耐久清零并消失，不提供伤害修正。",
+    "tetra.stats.kubejs:only_one_turn": "§c瞬时炼成：副作用§l",
+    "tetra.stats.kubejs:only_one_turn.tooltip": "造成一次有效近战伤害后，武器的耐久被清空并直接损毁。",
+    "tetra.improvement.only_one_turn.name": "§c瞬时炼成：副作用§r",
+    "tetra.improvement.only_one_turn.prefix": "瞬时炼成",
+    "tetra.improvement.only_one_turn.description": "只成一击，随即散作尘土。"
 }

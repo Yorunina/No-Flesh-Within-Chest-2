@@ -3955,5 +3955,19 @@
     "item.kubejs.biomimetic_ganglion": "Biomimetic Ganglion",
     "item.kubejs.biomimetic_amplifier": "Biomimetic Amplifier",
     "tooltips.kubejs.compact_fabritem.default.1": "The product of compression technology",
-    "tooltips.kubejs.compact_fabritem.shift.1": "    A Fabritem with a special use"
+    "tooltips.kubejs.compact_fabritem.shift.1": "    A Fabritem with a special use",
+    "kubejs.effect.one_turn_one_kill.name": "One Turn One Kill",
+    "kubejs.effect.one_turn_one_kill.tooltip": "Spend the weapon's whole durability for a single strike.",
+    "tetra.stats.kubejs:one_turn_one_kill": "§cOne Turn One Kill§l",
+    "tetra.stats.kubejs:one_turn_one_kill.tooltip": "On hit the weapon is drained and destroyed; damage becomes §eoriginal damage§r × §edurability spent§r.",
+    "tetra.improvement.one_turn_one_kill.name": "§cOne Turn One Kill§r",
+    "tetra.improvement.one_turn_one_kill.prefix": "One Turn One Kill",
+    "tetra.improvement.one_turn_one_kill.description": "One strike, and no blade after.",
+    "kubejs.effect.only_one_turn.name": "Instant Transmutation: Side Effect",
+    "kubejs.effect.only_one_turn.tooltip": "After dealing damage the weapon is drained and destroyed, with no damage change.",
+    "tetra.stats.kubejs:only_one_turn": "§cInstant Transmutation: Side Effect§l",
+    "tetra.stats.kubejs:only_one_turn.tooltip": "After one effective melee hit the weapon's durability is emptied and the weapon is destroyed.",
+    "tetra.improvement.only_one_turn.name": "§cInstant Transmutation: Side Effect§r",
+    "tetra.improvement.only_one_turn.prefix": "Instant Transmutation",
+    "tetra.improvement.only_one_turn.description": "One strike, then dust."
 }

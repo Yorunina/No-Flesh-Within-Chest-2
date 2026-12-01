@@ -1,0 +1,10 @@
+[
+    {
+        "key": "only_one_turn",
+        "level": 0,
+        "integrity": 0,
+        "effects": {
+            "kubejs:only_one_turn": 1
+        }
+    }
+]
