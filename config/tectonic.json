@@ -22,7 +22,7 @@
     "erosion_scale": 0.45,
     "flat_terrain_skew": 0.6,
     "jungle_pillars": false,
-    "ocean_offset": -0.55,
+    "ocean_offset": -0.6,
     "ridge_scale": 0.25,
     "river_lanterns": true,
     "rolling_hills": false,
@@ -41,7 +41,7 @@
     "vertical_scale": 0.8
   },
   "islands": {
-    "enabled": false,
+    "enabled": true,
     "noise_multiplier": 1.0,
     "noise_offset": 0.0,
     "noise_scale": 0.11
