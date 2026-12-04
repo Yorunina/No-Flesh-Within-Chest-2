@@ -1,0 +1,14 @@
+{
+    "powers": [
+        "kubejs:buried_no_healing",
+        "kubejs:buried_no_hunger",
+        "origins:burn_in_daylight"
+    ],
+    "icon": {
+        "item": "kubejs:soul_cage"
+    },
+    "impact": 3,
+    "order": 0,
+    "name": "origin.kubejs.buried.name",
+    "description": "origin.kubejs.buried.description"
+}

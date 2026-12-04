@@ -1,0 +1,8 @@
+{
+    "type": "apoli:modify_healing",
+    "modifier": {
+        "name": "Buried: no healing",
+        "value": -1,
+        "operation": "multiply_total"
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "type": "apoli:modify_exhaustion",
+    "modifier": {
+        "name": "Buried: no exhaustion",
+        "value": -1,
+        "operation": "multiply_total"
+    }
+}
