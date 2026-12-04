@@ -2,6 +2,8 @@
     "powers": [
         "kubejs:buried_no_healing",
         "kubejs:buried_no_hunger",
+        "kubejs:buried_no_poison",
+        "kubejs:buried_no_drowning",
         "origins:burn_in_daylight"
     ],
     "icon": {
