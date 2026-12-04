@@ -57,7 +57,7 @@ function SoulCageEntityTick(customData, event, organItem, organIndex, slotType) 
     if (damageValue == organItem.getMaxDamage()) return
     const entity = event.entity
     if (entity.getMaxHealth() - entity.getHealth() == 0) return
-    entity.heal(2)
+    entity.setHealth(Math.min(entity.getMaxHealth(), entity.getHealth() + 2))
     organItem.setDamageValue(damageValue + 1)
     if (entity.isPlayer()) {
         let organEffect = new OragnEffectModel(organItem).setPriority(organIndex).setCustomText((organItem.getMaxDamage() - organItem.getDamageValue()).toFixed(0))
