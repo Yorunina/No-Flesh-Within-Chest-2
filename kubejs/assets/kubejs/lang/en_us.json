@@ -1801,7 +1801,7 @@
     "slot_type.chestcavity.buried.name": "Buried #%s",
     "slot_type.chestcavity.buried.desc": " ■ I was sick, I died, I am waiting.",
     "origin.kubejs.buried.name": "The Buried",
-    "origin.kubejs.buried.description": "When the earth pressed down harder, I learned I was still moving. Wounds no longer close, hunger no longer calls, poison and drowning cannot find me, and only sunlight remembers to burn me.",
+    "origin.kubejs.buried.description": "When the earth pressed down harder, I learned I was still moving. Wounds no longer close on their own, hunger no longer calls, poison and drowning cannot find me, and only sunlight remembers to burn me.",
     "_comment.status_msg": "Status messages",
     "status_msg.chestcavity.chestopener.fail.obstructed": "Cannot chest-open a target wearing armor",
     "status_msg.chestcavity.chestopener.fail.healthy": "Cannot chest-open a target that is too healthy",

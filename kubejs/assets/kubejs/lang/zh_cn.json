@@ -1800,7 +1800,7 @@
     "slot_type.chestcavity.buried.name": "葬生槽 #%s",
     "slot_type.chestcavity.buried.desc": " ■ 我病了，我死了，我在等待。",
     "origin.kubejs.buried.name": "被埋葬者",
-    "origin.kubejs.buried.description": "土压得更紧时我才发觉自己还在动。伤口不再愈合，饥饿也不再催促，毒与溺水都寻不到我，只有日光记得要烧掉我。",
+    "origin.kubejs.buried.description": "土压得更紧时我才发觉自己还在动。伤口不再自行愈合，饥饿也不再催促，毒与溺水都寻不到我，只有日光记得要烧掉我。",
     "_comment.status_msg": "状态信息",
     "status_msg.chestcavity.chestopener.fail.obstructed": "无法对穿戴护甲的目标开胸",
     "status_msg.chestcavity.chestopener.fail.healthy": "无法对过于健康的目标开胸",

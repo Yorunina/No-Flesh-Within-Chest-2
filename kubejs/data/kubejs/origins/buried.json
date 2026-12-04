@@ -1,6 +1,6 @@
-{
+﻿{
     "powers": [
-        "kubejs:buried_no_healing",
+        "kubejs:buried_no_regen",
         "kubejs:buried_no_hunger",
         "kubejs:buried_no_poison",
         "kubejs:buried_no_drowning",
