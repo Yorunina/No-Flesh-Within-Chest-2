@@ -6,6 +6,9 @@
   ],
   "variants": [
     {
+      "materials": [
+        "tetra:biomimetic/"
+      ],
       "key": "tetra_core/",
       "durability": 200,
       "integrity": 1,

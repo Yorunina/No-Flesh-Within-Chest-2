@@ -1,0 +1,79 @@
+[
+  {
+    "predicate": {"items": ["kubejs:heart"]},
+    "item": "kubejs:tetra_organ",
+    "modules": {
+      "tetra/shell": ["tetra/shell/tetra_heart_shell", "tetra_heart_shell/biomimetic_flesh_bits"]
+    }
+  },
+  {
+    "predicate": {"items": ["kubejs:lung"]},
+    "item": "kubejs:tetra_organ",
+    "modules": {
+      "tetra/shell": ["tetra/shell/tetra_lung_shell", "tetra_lung_shell/biomimetic_flesh_bits"]
+    }
+  },
+  {
+    "predicate": {"items": ["kubejs:muscle"]},
+    "item": "kubejs:tetra_organ",
+    "modules": {
+      "tetra/shell": ["tetra/shell/tetra_muscle_shell", "tetra_muscle_shell/biomimetic_flesh_bits"]
+    }
+  },
+  {
+    "predicate": {"items": ["kubejs:rib"]},
+    "item": "kubejs:tetra_organ",
+    "modules": {
+      "tetra/shell": ["tetra/shell/tetra_rib_shell", "tetra_rib_shell/biomimetic_flesh_bits"]
+    }
+  },
+  {
+    "predicate": {"items": ["kubejs:spine"]},
+    "item": "kubejs:tetra_organ",
+    "modules": {
+      "tetra/shell": ["tetra/shell/tetra_spine_shell", "tetra_spine_shell/biomimetic_flesh_bits"]
+    }
+  },
+  {
+    "predicate": {"items": ["kubejs:kidney"]},
+    "item": "kubejs:tetra_organ",
+    "modules": {
+      "tetra/shell": ["tetra/shell/tetra_kidney_shell", "tetra_kidney_shell/biomimetic_flesh_bits"]
+    }
+  },
+  {
+    "predicate": {"items": ["kubejs:liver"]},
+    "item": "kubejs:tetra_organ",
+    "modules": {
+      "tetra/shell": ["tetra/shell/tetra_liver_shell", "tetra_liver_shell/biomimetic_flesh_bits"]
+    }
+  },
+  {
+    "predicate": {"items": ["kubejs:spleen"]},
+    "item": "kubejs:tetra_organ",
+    "modules": {
+      "tetra/shell": ["tetra/shell/tetra_spleen_shell", "tetra_spleen_shell/biomimetic_flesh_bits"]
+    }
+  },
+  {
+    "predicate": {"items": ["kubejs:stomach"]},
+    "item": "kubejs:tetra_organ",
+    "modules": {
+      "tetra/shell": ["tetra/shell/tetra_stomach_shell", "tetra_stomach_shell/biomimetic_flesh_bits"]
+    }
+  },
+  {
+    "predicate": {"items": ["kubejs:intestine"]},
+    "item": "kubejs:tetra_organ",
+    "modules": {
+      "tetra/shell": ["tetra/shell/tetra_intestine_shell", "tetra_intestine_shell/biomimetic_flesh_bits"]
+    }
+  },
+  {
+    "predicate": {"items": ["kubejs:appendix"]},
+    "item": "kubejs:tetra_organ",
+    "modules": {
+      "tetra/shell": ["tetra/shell/tetra_appendix_shell", "tetra_appendix_shell/biomimetic_flesh_bits"]
+    }
+  }
+]

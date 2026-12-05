@@ -3907,8 +3907,6 @@
     "tooltips.kubejs.genesis_pillar.shift.1": "    §6★§r 该物品唯一的作用是充当工具的握柄",
     "item.kubejs.world_token_tetra": "大世界令牌：工匠",
     "item.kubejs.tetra_organ": "工匠器官",
-    "item.kubejs.biomimetic_core": "仿生基板",
-    "item.kubejs.biomimetic_amplifier": "仿生增幅器",
     "tooltips.kubejs.world_token_tetra.default.1": "世界支柱正应如此锻造",
     "tooltips.kubejs.world_token_tetra.shift.1": "    §6★§r 该令牌可以用于§6大世界计算机配方§r中，以世界本身为原料加工出登峰造极的§6工匠造物§r",
     "tooltips.kubejs.world_token_tetra.shift.2": "    §6★§r 使用§6鼠标右键该令牌§r，可以切换需要获得的物品",

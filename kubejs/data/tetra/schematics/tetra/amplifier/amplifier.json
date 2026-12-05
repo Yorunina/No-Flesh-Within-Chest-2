@@ -12,12 +12,9 @@
   },
   "outcomes": [
     {
-      "material": {
-        "items": [
-          "kubejs:biomimetic_amplifier"
-        ],
-        "count": 1
-      },
+      "materials": [
+        "tetra:biomimetic/"
+      ],
       "moduleKey": "tetra/amplifier",
       "moduleVariant": "tetra_amplifier/"
     }

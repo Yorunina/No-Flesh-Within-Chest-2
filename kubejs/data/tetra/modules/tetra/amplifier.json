@@ -6,6 +6,9 @@
   ],
   "variants": [
     {
+      "materials": [
+        "tetra:biomimetic/"
+      ],
       "key": "tetra_amplifier/",
       "durability": 40,
       "integrity": 1,

@@ -1,0 +1,25 @@
+{
+  "key": "biomimetic_flesh_bits",
+  "category": "biomimetic",
+  "primary": 2.0,
+  "secondary": 1.8,
+  "tertiary": 3.0,
+  "durability": 64,
+  "integrityCost": 1,
+  "integrityGain": 1,
+  "magicCapacity": 20,
+  "toolLevel": 0,
+  "toolEfficiency": 0,
+  "tints": {
+    "glyph": "8c5a5a",
+    "texture": "d46a6a"
+  },
+  "textures": [
+    "default"
+  ],
+  "material": {
+    "items": [
+      "biomancy:flesh_bits"
+    ]
+  }
+}
