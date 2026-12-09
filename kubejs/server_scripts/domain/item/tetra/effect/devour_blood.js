@@ -8,7 +8,6 @@ function DevourBloodItemHurtEnemy(customData, event, effectSource) {
     /**@type {Player} */
     const sourceEntity = event.attacker
     if (!sourceEntity.isPlayer() || !IsFullChargeAttck(sourceEntity)) return
-    if (!event.stack.equals(effectSource.stack)) return
     if (effectSource.efficiency <= 0 || effectSource.level <= 0) return
 
     if (Math.random() > effectSource.level * 0.025) return

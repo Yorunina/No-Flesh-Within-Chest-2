@@ -74,7 +74,6 @@ function SlamDealSplash(player, victims, splashAmount) {
 function SlamItemHurtEnemy(customData, event, effectSource) {
     let player = event.attacker
     if (!player.isPlayer() || !IsFullChargeAttck(player) || !player.onGround() || player.isSprinting()) return
-    if (!event.stack.equals(effectSource.stack)) return
 
     if (effectSource.level <= 0 || effectSource.efficiency <= 0) return
 

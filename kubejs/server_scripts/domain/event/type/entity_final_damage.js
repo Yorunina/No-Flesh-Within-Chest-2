@@ -9,6 +9,6 @@ const TetraEntityHurtFinalEvent = new TetraEffectEventModel('entity_final_damage
  */
 function EntityHurtFinal(event, customData) {
     OrganEntityHurtFinalEvent.run(event.source.actual, customData, [event])
-    if (event.amount <= 0 || event.source.is($DamageTypes.THORNS)) return
+    if (event.amount <= 0) return
     TetraEntityHurtFinalEvent.run(event.source.actual, customData, [event])
 }

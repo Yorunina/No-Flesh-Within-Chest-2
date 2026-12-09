@@ -19,11 +19,7 @@ TetraDamageTypeConversionEventModel.prototype = {
         let event = args[0]
         if (event.isDamageTypeSelected()) return
 
-        let strategies = TetraEffectStrategyMap.byEvent
-            ? TetraEffectStrategyMap.byEvent[this.eventId]
-            : Object.keys(TetraEffectStrategyMap)
-                .map(effectId => TetraEffectStrategyMap[effectId])
-                .filter(model => model.strategyMap[this.eventId])
+        let strategies = TetraEffectStrategyMap.byEvent[this.eventId]
         if (!strategies || !strategies.length) return
 
         let projectileStack = null

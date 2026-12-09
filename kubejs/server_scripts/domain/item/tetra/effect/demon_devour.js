@@ -9,7 +9,6 @@ let DEMON_CURSE_EFFECT_ID = 'kubejs:demon_curse'
 function DemonDevourItemHurtEnemy(customData, event, effectSource) {
     let sourceEntity = event.attacker
     if (sourceEntity.isPlayer() && sourceEntity.isCreative()) return
-    if (!event.stack.equals(effectSource.stack)) return
     if (effectSource.level <= 0 || effectSource.efficiency <= 0) return
     let amplifier = Math.max(0, Math.round(effectSource.level) - 1)
     let duration = Math.round(effectSource.efficiency * 20)

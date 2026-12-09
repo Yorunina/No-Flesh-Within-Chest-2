@@ -1,17 +1,6 @@
 // priority: 3000
 
 /**
- * 获取投掷物携带的模块物品；其他投射物沿用拥有者主手。
- * @param {Internal.Projectile} projectile
- * @param {Internal.Player} player
- * @returns {Internal.ItemStack}
- */
-function GetTetraProjectileItem(projectile, player) {
-    if (String(projectile.getType()) == 'tetra:thrown_modular_item') return projectile.getThrownStack()
-    return player.getMainHandItem()
-}
-
-/**
  * 验证实际碰撞箱所占空间已加载且位于世界范围内。
  * @param {Internal.Level} level
  * @param {Internal.AABB} box
