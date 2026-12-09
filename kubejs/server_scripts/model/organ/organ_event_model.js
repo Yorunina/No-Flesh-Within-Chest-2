@@ -39,11 +39,47 @@ OrganEventModel.prototype = {
         this.inits.forEach(init => {
             init.apply(null, args)
         })
+        let ccInv = ccInstance.inventory
+        const onlyMap = new Map()
         // 按事件登记的槽位分发，避免在高频事件中扫描整个胸腔。
         let slotMap = ccInstance.getListenerMap(this.eventId)
         if (slotMap && slotMap.size() > 0) {
-            const strategyFuncList = CollectOrganEventStrategies(ccInstance, slotMap, this.eventId, args)
+            let strategyFuncList = []
+            const onlyEffectMap = new Map()
+            slotMap.forEach((slotIndex, slotType) => {
+                let curItem = ccInv.getStackInSlot(slotIndex)
+                if (!curItem || curItem.isEmpty()) return
+                let itemId = String(curItem.id)
+                let strategyModel = OrganStrategyMap[itemId]
+                if (strategyModel) {
+                    let organEventStrategy = strategyModel.strategyMap[this.eventId]
+                    if (organEventStrategy) {
+                        if (organEventStrategy['only'] && !onlyMap.has(itemId)) {
+                            onlyMap.set(itemId, true)
+                            organEventStrategy['only'].forEach(e => {
+                                strategyFuncList.push(new PriorityArgsModel(e, args.concat(curItem, slotIndex, slotType)))
+                            })
+                        }
+                        if (organEventStrategy['default'] && organEventStrategy['default'].length > 0) {
+                            organEventStrategy['default'].forEach(e => {
+                                strategyFuncList.push(new PriorityArgsModel(e, args.concat(curItem, slotIndex, slotType)))
+                            })
+                        }
+                    }
+                }
+
+                let modularItem = curItem.getItem()
+                if (TetraJSUtils.isModularItem(modularItem)) {
+                    const byEvent = GetTetraOrganEffectsByEvent(ccInstance, slotIndex, modularItem, curItem)
+                    CollectTetraOrganEffectStrategies(byEvent[this.eventId], this.eventId, args,
+                        { modularItem: modularItem, stack: curItem, slotIndex: slotIndex, slotType: slotType }, strategyFuncList, onlyEffectMap)
+                }
+            })
+            QueueOnlyTetraOrganEffectStrategies(onlyEffectMap, strategyFuncList)
             if (strategyFuncList.length > 0) {
+                strategyFuncList.sort((a, b) => {
+                    return b.getPriority() - a.getPriority()
+                })
                 for (let model of strategyFuncList) {
                     if (event && event.isCanceled && event.isCanceled()) break
                     let func = model.getFunc()
@@ -66,45 +102,4 @@ OrganEventModel.prototype = {
             defer.apply(null, args)
         })
     }
-}
-
-function CollectOrganEventStrategies(ccInstance, slotMap, eventId, args) {
-    const ccInv = ccInstance.inventory
-    const onlyMap = new Map()
-    let strategyFuncList = []
-    const onlyEffectMap = new Map()
-    slotMap.forEach((slotIndex, slotType) => {
-        let curItem = ccInv.getStackInSlot(slotIndex)
-        if (!curItem || curItem.isEmpty()) return
-        let itemId = String(curItem.id)
-        let strategyModel = OrganStrategyMap[itemId]
-        if (strategyModel) {
-            let organEventStrategy = strategyModel.strategyMap[eventId]
-            if (organEventStrategy) {
-                if (organEventStrategy['only'] && !onlyMap.has(itemId)) {
-                    onlyMap.set(itemId, true)
-                    organEventStrategy['only'].forEach(e => {
-                        strategyFuncList.push(new PriorityArgsModel(e, args.concat(curItem, slotIndex, slotType)))
-                    })
-                }
-                if (organEventStrategy['default'] && organEventStrategy['default'].length > 0) {
-                    organEventStrategy['default'].forEach(e => {
-                        strategyFuncList.push(new PriorityArgsModel(e, args.concat(curItem, slotIndex, slotType)))
-                    })
-                }
-            }
-        }
-
-        let modularItem = curItem.getItem()
-        if (TetraJSUtils.isModularItem(modularItem)) {
-            const byEvent = GetTetraOrganEffectsByEvent(ccInstance, slotIndex, modularItem, curItem)
-            CollectTetraOrganEffectStrategies(byEvent[eventId], eventId, args,
-                { modularItem: modularItem, stack: curItem, slotIndex: slotIndex, slotType: slotType }, strategyFuncList, onlyEffectMap)
-        }
-    })
-    QueueOnlyTetraOrganEffectStrategies(onlyEffectMap, strategyFuncList)
-    strategyFuncList.sort((a, b) => {
-        return b.getPriority() - a.getPriority()
-    })
-    return strategyFuncList
 }
