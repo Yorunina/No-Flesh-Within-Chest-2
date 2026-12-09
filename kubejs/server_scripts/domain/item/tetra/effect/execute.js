@@ -8,7 +8,6 @@ function ExecuteEntityDoDamage(customData, event, effectSource) {
     /**@type {Internal.LivingEntity} */
     let sourceEntity = event.source.actual
     let targetEntity = event.entity
-    if (!sourceEntity || !sourceEntity.isLiving()) return
     if (sourceEntity.isPlayer() && !TetraAttackFullCharge(event, sourceEntity)) return
     if (event.source.getType() == 'generic') return
     if (effectSource.level <= 0 && effectSource.efficiency <= 0) return
@@ -27,9 +26,7 @@ function ExecuteEntityDoDamage(customData, event, effectSource) {
  */
 function ExecuteEntityKill(customData, event, effectSource) {
     /**@type {Internal.LivingEntity} */
-    let sourceEntity = event.source.actual
-    if (!sourceEntity || !sourceEntity.isLiving()) return
-
+    let sourceEntity = customData.killer
     if (effectSource.level <= 0) return
 
     let target = event.entity
@@ -41,6 +38,6 @@ function ExecuteEntityKill(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:execute')
-        .addStrategy('entity_do_damage', ExecuteEntityDoDamage)
-        .addOnlyStrategy('entity_kill', ExecuteEntityKill)
+        .addOnlyStrategy('entity_do_damage', ExecuteEntityDoDamage, ['mainhand', 'offhand'])
+        .addOnlyStrategy('entity_kill', ExecuteEntityKill, ['mainhand', 'offhand'])
 )

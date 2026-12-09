@@ -5,16 +5,16 @@ let SKINNING_DURABILITY_COST = 1
 /**
  * @param {Object} customData
  * @param {Internal.LootContextJS} event
+ * @param {{stack: Internal.ItemStack, level: number, efficiency: number, location: string}} effectSource
  */
-function SkinningEntityLoot(customData, event) {
+function SkinningEntityLoot(customData, event, effectSource) {
     let entity = event.entity
     if (!entity || !entity.isLiving()) return
 
-    let killer = event.killerEntity
+    let killer = /** @type {Internal.LivingEntity} */ (/** @type {unknown} */ (event.killerEntity))
     if (!killer || !killer.isLiving()) return
 
-    SkinningApply(killer, entity, event, killer.mainHandItem)
-    SkinningApply(killer, entity, event, killer.offHandItem)
+    SkinningApply(killer, /** @type {Internal.LivingEntity} */ (/** @type {unknown} */ (entity)), event, effectSource)
 }
 
 /**
@@ -22,16 +22,16 @@ function SkinningEntityLoot(customData, event) {
  * @param {Internal.LivingEntity} killer 击杀者
  * @param {Internal.LivingEntity} entity 被击杀实体
  * @param {*} ctx LootJS 上下文（取 damageSource 与 loot）
- * @param {Internal.ItemStack} stack 该手物品
+ * @param {{stack: Internal.ItemStack, level: number, efficiency: number}} effectSource 效果来源
  */
-function SkinningApply(killer, entity, ctx, stack) {
+function SkinningApply(killer, entity, ctx, effectSource) {
+    let stack = effectSource.stack
     if (!stack || stack.isEmpty()) return
     /**@type {Internal.ModularItem} */
     let modularItem = stack.getItem()
-    if (!TetraJSUtils.isModularItem(modularItem)) return
-    let effectLevel = modularItem.getEffectLevel(stack, 'kubejs:skinning')
+    let effectLevel = effectSource.level
     if (effectLevel <= 0) return
-    let effectEfficiency = modularItem.getEffectEfficiency(stack, 'kubejs:skinning')
+    let effectEfficiency = effectSource.efficiency
     if (effectEfficiency <= 0) return
 
     // 与材料、打磨和属性条一致：level 为尝试次数，efficiency 为概率百分数。
@@ -67,5 +67,5 @@ function SkinningApply(killer, entity, ctx, stack) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:skinning')
-        .addOnlyStrategy('entity_loot', SkinningEntityLoot)
+        .addOnlyStrategy('entity_loot', SkinningEntityLoot, ['mainhand', 'offhand'])
 )

@@ -25,24 +25,21 @@ function WealthyDuplicateLoot(ctx, effectLevel, effectEfficiency) {
 /**
  * @param {Object} customData
  * @param {Internal.LootContextJS} event
+ * @param {Object} effectSource
  */
-function WealthyEntityLoot(customData, event) {
+function WealthyEntityLoot(customData, event, effectSource) {
     let entity = event.entity
     if (!entity || !entity.isLiving()) return
     let killer = event.killerEntity
     if (!killer || !killer.isLiving()) return
-    let heldItem = killer.mainHandItem
-    /**@type {Internal.ModularItem} */
-    let modularItem = heldItem.getItem()
-    if (!TetraJSUtils.isModularItem(modularItem)) return
-    let effectLevel = modularItem.getEffectLevel(heldItem, 'kubejs:wealthy')
+    let effectLevel = effectSource.level
     if (effectLevel <= 0) return
-    let effectEfficiency = modularItem.getEffectEfficiency(heldItem, 'kubejs:wealthy')
+    let effectEfficiency = effectSource.efficiency
     if (effectEfficiency <= 0) effectEfficiency = 1
     WealthyDuplicateLoot(event, effectLevel, effectEfficiency)
 }
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:wealthy')
-        .addOnlyStrategy('entity_loot', WealthyEntityLoot)
+        .addOnlyStrategy('entity_loot', WealthyEntityLoot, ['mainhand', 'offhand'])
 )

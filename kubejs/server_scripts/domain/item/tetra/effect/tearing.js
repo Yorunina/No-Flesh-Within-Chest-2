@@ -8,8 +8,6 @@ function TearingEntityDoDamage(customData, event, effectSource) {
     /**@type {Internal.LivingEntity} */
     let sourceEntity = event.source.actual
     let targetEntity = event.entity
-    if (!sourceEntity || !sourceEntity.isLiving()) return
-    if (!TetraAttackIsMelee(event, sourceEntity)) return
     if (!TetraAttackFullCharge(event, sourceEntity)) return
     if (event.source.getType() == 'generic') return
     let chance = Math.max(0, Math.min(1, effectSource.efficiency / 100))
@@ -21,5 +19,5 @@ function TearingEntityDoDamage(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:tearing')
-        .addStrategy('entity_do_damage', TearingEntityDoDamage)
+        .addOnlyStrategy('entity_do_damage', TearingEntityDoDamage, ['mainhand', 'offhand'])
 )

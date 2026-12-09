@@ -2767,6 +2767,8 @@
     "tetra.module.double/gula_scythe.description": "A special scythe blade. Even after the cut heals, the victim's stamina stays damaged for a long time",
     "tetra.module.double/gula_scythe.material_name": "%s Gula Scythe Blade",
     "tetra.module.double/gula_scythe.prefix": "%s",
+    "tetra.stats.kubejs:devour": "Devour",
+    "tetra.stats.kubejs:devour.tooltip": "Devour creatures you kill with at least §e%s§r max health to gain §e%s§r absorption points\nDevour can raise your absorption to at most §e2§r times your max health",
     "kubejs.effect.devour_blood.name": "Devour Blood",
     "kubejs.effect.devour_blood.tooltip": "On hit, §e %s%% §r chance to restore §e %s §r saturation.",
     "tetra.stats.kubejs:devour_blood": "Devour Blood",

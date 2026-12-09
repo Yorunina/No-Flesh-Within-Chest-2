@@ -24,10 +24,12 @@ function BlinkTeleportFx(player, fx0, fy0, fz0, tx, ty, tz) {
 /**
  * @param {Object} customData
  * @param {Internal.ProjectileImpactEvent} event
+ * @param {{level: number, efficiency: number, location: string}} effectSource
  */
-function BlinkProjectileImpact(customData, event) {
+function BlinkProjectileImpact(customData, event, effectSource) {
     let projectile = event.projectile
     if (!projectile) return
+    if (projectile instanceof $TetraThrownModularItemEntity && effectSource.location != 'projectile') return
     let result = event.rayTraceResult
     if (!result) return
 
@@ -39,10 +41,8 @@ function BlinkProjectileImpact(customData, event) {
     let projectileData = projectile.persistentData
     if (projectileData.getBoolean('kubejs:blink_fired')) return
 
-    let stack = GetTetraProjectileItem(projectile, player)
-    let item = stack.getItem()
-    if (!TetraJSUtils.isModularItem(item) || item.getEffectLevel(stack, 'kubejs:blink') <= 0) return
-    let blinkFx = item.getEffectEfficiency(stack, 'kubejs:blink') >= 1
+    if (effectSource.level <= 0) return
+    let blinkFx = effectSource.efficiency >= 1
     projectileData.putBoolean('kubejs:blink_fired', true)
 
     if (player.isCrouching()) return
@@ -108,5 +108,5 @@ function BlinkProjectileImpact(customData, event) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:blink')
-        .addOnlyStrategy('projectile_impact', BlinkProjectileImpact)
+        .addOnlyStrategy('projectile_impact', BlinkProjectileImpact, ['projectile', 'mainhand'])
 )

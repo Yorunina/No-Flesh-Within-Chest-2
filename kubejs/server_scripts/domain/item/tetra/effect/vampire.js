@@ -9,8 +9,6 @@ function VampireEntityFinalDamage(customData, event, effectSource) {
     if (event.amount <= 0) return
     /**@type {Internal.LivingEntity} */
     let sourceEntity = event.source.actual
-    if (!sourceEntity || !sourceEntity.isLiving()) return
-    if (!TetraAttackIsMelee(event, sourceEntity)) return
     if (!TetraAttackFullCharge(event, sourceEntity)) return
 
     if (effectSource.level <= 0 || effectSource.efficiency <= 0) return
@@ -23,5 +21,5 @@ function VampireEntityFinalDamage(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:vampire')
-        .addStrategy('entity_final_damage', VampireEntityFinalDamage)
+        .addOnlyStrategy('entity_final_damage', VampireEntityFinalDamage, ['mainhand'])
 )

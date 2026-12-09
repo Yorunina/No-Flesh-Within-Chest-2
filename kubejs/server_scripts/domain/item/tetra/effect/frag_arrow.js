@@ -3,16 +3,13 @@
 /**
  * @param {Object} customData
  * @param {Internal.CreateArrowEventJS} event
+ * @param {{level: number, efficiency: number}} effectSource
  */
-function FragArrowCreateArrow(customData, event) {
+function FragArrowCreateArrow(customData, event, effectSource) {
     const player = event.player
-    if (!player) return
-    let heldItem = event.item
-    /**@type {Internal.ModularItem} */
-    let modularItem = heldItem.getItem()
-    if (!TetraJSUtils.isModularItem(modularItem)) return
-    let effectLevel = modularItem.getEffectLevel(heldItem, 'kubejs:frag_arrow')
-    let effectEfficiency = modularItem.getEffectEfficiency(heldItem, 'kubejs:frag_arrow')
+    if (!player || !event.item.equals(player.mainHandItem)) return
+    let effectLevel = effectSource.level
+    let effectEfficiency = effectSource.efficiency
     if (effectEfficiency <= 0 || effectLevel <= 0) return
     let aoeArrowEntity = EntityJSUtils.createArrowFrom(event.getProjectile(), 'kubejs:aoe_arrow')
     aoeArrowEntity.persistentData.putBoolean('kubejs_aoe_done', false)
@@ -23,5 +20,5 @@ function FragArrowCreateArrow(customData, event) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:frag_arrow')
-        .addOnlyStrategy('create_arrow', FragArrowCreateArrow)
+        .addOnlyStrategy('create_arrow', FragArrowCreateArrow, ['mainhand'])
 )

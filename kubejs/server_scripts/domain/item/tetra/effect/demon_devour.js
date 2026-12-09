@@ -4,13 +4,12 @@ let DEMON_CURSE_EFFECT_ID = 'kubejs:demon_curse'
 
 /**
  * @param {Object} customData
- * @param {Internal.LivingHurtEvent} event
+ * @param {Internal.HurtEnemyEventJS} event
  */
-function DemonDevourEntityDoDamage(customData, event, effectSource) {
-    /**@type {Internal.LivingEntity} */
-    let sourceEntity = event.source.actual
-    if (!sourceEntity || !sourceEntity.isLiving()) return
+function DemonDevourItemHurtEnemy(customData, event, effectSource) {
+    let sourceEntity = event.attacker
     if (sourceEntity.isPlayer() && sourceEntity.isCreative()) return
+    if (!event.stack.equals(effectSource.stack)) return
     if (effectSource.level <= 0 || effectSource.efficiency <= 0) return
     let amplifier = Math.max(0, Math.round(effectSource.level) - 1)
     let duration = Math.round(effectSource.efficiency * 20)
@@ -27,5 +26,5 @@ function DemonDevourEntityDoDamage(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:demon_devour')
-        .addStrategy('entity_damage_first', DemonDevourEntityDoDamage)
+        .addOnlyStrategy('item_hurt_enemy', DemonDevourItemHurtEnemy, ['mainhand'])
 )

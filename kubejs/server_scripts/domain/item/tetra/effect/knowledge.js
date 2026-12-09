@@ -16,15 +16,12 @@ function KnowledgeSpawnExperience(level, pos, count, value) {
 /**
  * @param {Object} customData
  * @param {Internal.LootContextJS} event
+ * @param {Object} effectSource
  */
-function KnowledgeEntityLoot(customData, event) {
+function KnowledgeEntityLoot(customData, event, effectSource) {
     let sourceEntity = event.killerEntity
     if (!sourceEntity || !sourceEntity.isLiving()) return
-    let heldItem = sourceEntity.mainHandItem
-    /**@type {Internal.ModularItem} */
-    let modularItem = heldItem.getItem()
-    if (!TetraJSUtils.isModularItem(modularItem)) return
-    let effectLevel = modularItem.getEffectLevel(heldItem, 'kubejs:knowledge')
+    let effectLevel = effectSource.level
     if (effectLevel <= 0) return
     let pos = event.blockPos
     if (!pos) return
@@ -40,15 +37,12 @@ function KnowledgeEntityLoot(customData, event) {
 /**
  * @param {Object} customData
  * @param {Internal.LootContextJS} event
+ * @param {Object} effectSource
  */
-function KnowledgeBlockLoot(customData, event) {
+function KnowledgeBlockLoot(customData, event, effectSource) {
     let entity = event.entity
     if (!entity || !entity.isLiving()) return
-    let heldItem = entity.mainHandItem
-    /**@type {Internal.ModularItem} */
-    let modularItem = heldItem.getItem()
-    if (!TetraJSUtils.isModularItem(modularItem)) return
-    let effectLevel = modularItem.getEffectLevel(heldItem, 'kubejs:knowledge')
+    let effectLevel = effectSource.level
     if (effectLevel <= 0) return
     let pos = event.blockPos
     if (!pos) return
@@ -63,6 +57,6 @@ function KnowledgeBlockLoot(customData, event) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:knowledge')
-        .addOnlyStrategy('entity_loot', KnowledgeEntityLoot)
-        .addOnlyStrategy('block_loot', KnowledgeBlockLoot)
+        .addOnlyStrategy('entity_loot', KnowledgeEntityLoot, ['mainhand', 'offhand'])
+        .addOnlyStrategy('block_loot', KnowledgeBlockLoot, ['mainhand', 'offhand'])
 )

@@ -3,58 +3,22 @@
 const EnderCurtainNextTime = 'kubejs_ender_curtain_next_time'
 
 /**
- * @param {Internal.ItemStack} stack
- * @returns {boolean}
- */
-function EnderCurtainEnabled(stack) {
-    let item = stack.getItem()
-    return TetraJSUtils.isModularItem(item)
-        && item.getEffectLevel(stack, 'kubejs:ender_curtain') > 0
-        && item.getEffectEfficiency(stack, 'kubejs:ender_curtain') > 0
-}
-
-/**
  * 次数耗尽不提前刷新。
- * @param {Internal.Player} player
- * @param {Internal.ItemStack} stack
+ * @param {Object} customData
+ * @param {Internal.PlayerTickEventJS} event
+ * @param {{level: number, efficiency: number}} effectSource
  */
-function EnderCurtainApply(player, stack) {
-    let item = stack.getItem()
-    let level = item.getEffectLevel(stack, 'kubejs:ender_curtain')
-    let duration = Math.max(20, Math.round(item.getEffectEfficiency(stack, 'kubejs:ender_curtain') * 20))
+function EnderCurtainPlayerTick(customData, event, effectSource) {
+    let player = event.player
+    if (!player.isAlive() || effectSource.level <= 0 || effectSource.efficiency <= 0) return
+    if (player.level.time < player.persistentData.getLong(EnderCurtainNextTime)) return
+    let duration = Math.max(20, Math.round(effectSource.efficiency * 20))
     player.addEffect(new $MobEffectInstance('irons_spellbooks:evasion',
-        duration, Math.max(0, level - 1), false, false, false))
+        duration, effectSource.level - 1, false, false, false))
     player.persistentData.putLong(EnderCurtainNextTime, player.level.time + duration)
 }
 
-/**
- * @param {Object} customData
- * @param {Internal.CurioChangeEvent} event
- */
-function EnderCurtainCurioChange(customData, event) {
-    let player = event.entity
-    if (!player.isPlayer()) return
-    if (!EnderCurtainEnabled(event.from) && EnderCurtainEnabled(event.to)) {
-        EnderCurtainApply(player, event.to)
-    }
-}
-
-/**
- * @param {Object} customData
- * @param {Internal.PlayerTickEventJS} event
- * @param {Internal.ItemStack} stack
- */
-function EnderCurtainPlayerTick(customData, event, stack) {
-    let player = event.player
-    if (!player.isAlive() || !EnderCurtainEnabled(stack)) return
-    if (player.level.time < player.persistentData.getLong(EnderCurtainNextTime)) return
-    EnderCurtainApply(player, stack)
-}
-
-let EnderCurtainCuriosStrategy = CuriosStrategyMap['tetra:toolbelt'] || new CuriosStrategyModel('tetra:toolbelt')
-RegistryCuriosStrategy(EnderCurtainCuriosStrategy.addStrategy('player_tick', EnderCurtainPlayerTick))
-
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:ender_curtain')
-        .addOnlyStrategy('curio_change', EnderCurtainCurioChange)
+        .addOnlyStrategy('player_tick', EnderCurtainPlayerTick, ['curios'])
 )

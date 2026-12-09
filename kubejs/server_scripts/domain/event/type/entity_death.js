@@ -18,7 +18,7 @@ EntityEvents.death(event => {
     OrganEntityDeathEvent.run(entity, customData, [event])
     ChampionEntityDeathEvent.run(entity, customData, [event])
 
-    if (killer && killer.isAlive()) {
+    if (killer && killer.isAlive() && !killer.equals(entity)) {
         CuriosEntityKillEvent.run(killer, customData, [event])
         OrganEntityKillEvent.run(killer, customData, [event])
         ChampionEntityKillEvent.run(killer, customData, [event])

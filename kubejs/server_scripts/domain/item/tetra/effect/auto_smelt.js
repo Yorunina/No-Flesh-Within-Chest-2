@@ -2,19 +2,16 @@
 /**
  * @param {Object} customData
  * @param {Internal.LootContextJS} event
+ * @param {Object} effectSource
  */
-function AutoSmeltBlockLoot(customData, event) {
+function AutoSmeltBlockLoot(customData, event, effectSource) {
     const entity = event.entity
     if (!entity || !entity.isLiving()) return
     const level = event.level
     const block = event.destroyedBlock
     if (!block) return
     const pos = block.pos
-    let heldItem = entity.mainHandItem
-    /**@type {Internal.ModularItem} */
-    let modularItem = heldItem.getItem()
-    if (!TetraJSUtils.isModularItem(modularItem)) return
-    let effectLevel = modularItem.getEffectLevel(heldItem, 'kubejs:auto_smelt')
+    let effectLevel = effectSource.level
     if (effectLevel <= 0) return
     const recipeManager = level.getRecipeManager()
     const registryAccess = level.registryAccess()
@@ -40,5 +37,5 @@ function AutoSmeltBlockLoot(customData, event) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:auto_smelt')
-        .addOnlyStrategy('block_loot', AutoSmeltBlockLoot)
+        .addOnlyStrategy('block_loot', AutoSmeltBlockLoot, ['mainhand', 'offhand'])
 )

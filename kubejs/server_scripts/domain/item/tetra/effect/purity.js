@@ -17,7 +17,6 @@ function PurityEntityFinalDamage(customData, event, effectSource) {
     /**@type {Internal.LivingEntity} */
     let sourceEntity = event.source.actual
     let targetEntity = event.entity
-    if (!sourceEntity || !sourceEntity.isLiving()) return
     if (sourceEntity.isPlayer() && !TetraAttackFullCharge(event, sourceEntity)) return
     if (effectSource.level <= 0 || effectSource.efficiency <= 0) return
     if (Math.random() >= effectSource.level / 100) return
@@ -44,5 +43,5 @@ function PurityEntityFinalDamage(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:purity')
-        .addStrategy('entity_final_damage', PurityEntityFinalDamage)
+        .addOnlyStrategy('entity_final_damage', PurityEntityFinalDamage, ['mainhand'])
 )

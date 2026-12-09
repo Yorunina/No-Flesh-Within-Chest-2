@@ -21,5 +21,5 @@ function HungerStrikeEntityFinalDamage(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:hunger_strike')
-        .addStrategy('entity_final_damage', HungerStrikeEntityFinalDamage)
+        .addOnlyStrategy('entity_final_damage', HungerStrikeEntityFinalDamage, ['mainhand'])
 )

@@ -1,23 +1,25 @@
 // priority: 500
 /**
- * 在器官结算前执行，保留本效果的物品读取时机。
+ * 直接近战命中后恢复攻击者的饱和度。
  * @param {Object} customData
- * @param {Internal.LivingHurtEvent} event
+ * @param {Internal.HurtEnemyEventJS} event
  */
-function DevourBloodEntityDoDamage(customData, event, effectSource) {
+function DevourBloodItemHurtEnemy(customData, event, effectSource) {
     /**@type {Player} */
-    const sourceEntity = event.source.actual
-    if (!sourceEntity || !sourceEntity.isPlayer()) return
-    if (!TetraAttackFullCharge(event, sourceEntity)) return
+    const sourceEntity = event.attacker
+    if (!sourceEntity.isPlayer() || !IsFullChargeAttck(sourceEntity)) return
+    if (!event.stack.equals(effectSource.stack)) return
     if (effectSource.efficiency <= 0 || effectSource.level <= 0) return
-    
+
     if (Math.random() > effectSource.level * 0.025) return
     const foodData = sourceEntity.getFoodData()
-    let saturationLevel = foodData.getSaturationLevel()
-    foodData.setSaturation(saturationLevel + effectSource.efficiency * 0.1)
+    const saturationLevel = foodData.getSaturationLevel()
+    const foodLevel = foodData.getFoodLevel()
+    if (saturationLevel >= foodLevel) return
+    foodData.setSaturation(Math.min(foodLevel, saturationLevel + effectSource.efficiency * 0.1))
 }
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:devour_blood')
-        .addStrategy('entity_damage_first', DevourBloodEntityDoDamage)
+        .addOnlyStrategy('item_hurt_enemy', DevourBloodItemHurtEnemy, ['mainhand'])
 )

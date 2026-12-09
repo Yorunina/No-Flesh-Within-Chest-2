@@ -12,5 +12,5 @@ function ArmorEntityBeHurt(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:armor')
-        .addOnlyStrategy('entity_be_hurt', ArmorEntityBeHurt)
+        .addStrategy('entity_be_hurt', ArmorEntityBeHurt)
 )

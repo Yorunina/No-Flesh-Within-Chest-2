@@ -46,6 +46,13 @@ TetraEffectEventModel.prototype = {
             init.apply(null, eventArgs)
         })
 
+        const strategies = TetraEffectStrategyMap.byEvent[this.eventId]
+        if (!strategies) {
+            this.defers.forEach(defer => {
+                defer.apply(null, eventArgs)
+            })
+            return
+        }
         let sources = TetraEquipmentEffectCache.getEffectSources(entity, projectileStack)
         let strategyFuncList = []
         let queue = (handler, source) => {
@@ -53,17 +60,16 @@ TetraEffectEventModel.prototype = {
             model.order = strategyFuncList.length
             strategyFuncList.push(model)
         }
-        Object.keys(TetraEffectStrategyMap).forEach(effectId => {
-            let group = sources.get(effectId)
+        strategies.forEach(strategyModel => {
+            let group = sources.get(strategyModel.effectId)
             if (!group) return
-            let tetraEventStrategy = TetraEffectStrategyMap[effectId].strategyMap[this.eventId]
-            if (!tetraEventStrategy) return
+            let tetraEventStrategy = strategyModel.strategyMap[this.eventId]
 
             tetraEventStrategy['only'].forEach(entry => {
                 let availableSources = entry.availableSources
                 let strongest = null
                 group.sources.forEach(source => {
-                    if (availableSources && availableSources.length && !availableSources.includes(source.location)) return
+                    if (availableSources && availableSources.length && availableSources.indexOf(source.location) === -1) return
                     if (!strongest || source.level > strongest.level) {
                         strongest = source
                     }
@@ -75,7 +81,7 @@ TetraEffectEventModel.prototype = {
             tetraEventStrategy['default'].forEach(entry => {
                 let availableSources = entry.availableSources
                 group.sources.forEach(source => {
-                    if (availableSources && availableSources.length && !availableSources.includes(source.location)) return
+                    if (availableSources && availableSources.length && availableSources.indexOf(source.location) === -1) return
                     queue(entry.handler, source)
                 })
             })

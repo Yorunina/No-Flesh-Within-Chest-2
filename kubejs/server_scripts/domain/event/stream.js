@@ -9,7 +9,7 @@ MAAEvents.damageTypeConversion(/** @param {Internal.DamageTypeConversionEventJS}
  */
 NativeEvents.onEvent($EventPriority.HIGHEST, false, $LivingHurtEvent,
     /** @param {Internal.LivingHurtEvent} event */ event => {
-        if (!event.source.actual) return
+        if (!event.source.actual || !event.source.actual.isLiving() || event.source.actual.equals(event.entity)) return
 
         if (event.source.is($DamageTypes.THORNS)) return
 
@@ -20,7 +20,7 @@ NativeEvents.onEvent($EventPriority.HIGHEST, false, $LivingHurtEvent,
  * 造成伤害（未过护甲结算）节点，适合用于结算造成伤害效果
  */
 NativeEvents.onEvent($LivingHurtEvent, /** @param {Internal.LivingHurtEvent} event */ event => {
-    if (!event.source.actual) return
+    if (!event.source.actual || !event.source.actual.isLiving() || event.source.actual.equals(event.entity)) return
 
     if (event.source.is($DamageTypes.THORNS)) return
 
@@ -43,7 +43,7 @@ NativeEvents.onEvent($LivingDamageEvent, /** @param {Internal.LivingDamageEvent}
     if (!entity) return
 
     if (event.source.is($DamageTypes.THORNS)) return
-    
+
     let customData = {
         thornsDamage: 0
     }
@@ -59,6 +59,14 @@ NativeEvents.onEvent($LivingDamageEvent, /** @param {Internal.LivingDamageEvent}
  */
 NativeEvents.onEvent($EventPriority.LOWEST, false, $LivingDamageEvent,
     /** @param {Internal.LivingDamageEvent} event */ event => {
+        const entity = event.entity
+
+        if (!entity) return
+
+        if (!event.source.actual || !event.source.actual.isLiving() || event.source.actual.equals(entity)) return
+
+        if (event.source.is($DamageTypes.THORNS)) return
+
         let customData = {}
         EntityHurtFinal(event, customData)
     })

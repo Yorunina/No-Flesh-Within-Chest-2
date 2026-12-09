@@ -5,8 +5,9 @@ let GUTTING_DURABILITY_CHANCE = 0.4
 /**
  * @param {Object} customData
  * @param {Internal.LootContextJS} event
+ * @param {{stack: Internal.ItemStack, level: number, location: string}} effectSource
  */
-function GuttingEntityLoot(customData, event) {
+function GuttingEntityLoot(customData, event, effectSource) {
     let entity = event.entity
     if (!entity || !entity.isLiving()) return
     if (entity.isPlayer()) return
@@ -14,11 +15,10 @@ function GuttingEntityLoot(customData, event) {
 
     if (entity instanceof $AbstractGolem && entity.hasFlag($GolemFlags.RECYCLE)) return
 
-    let killer = event.killerEntity
+    let killer = /** @type {Internal.LivingEntity} */ (/** @type {unknown} */ (event.killerEntity))
     if (!killer || !killer.isLiving()) return
 
-    GuttingApply(killer, entity, event, killer.mainHandItem)
-    GuttingApply(killer, entity, event, killer.offHandItem)
+    GuttingApply(killer, /** @type {Internal.LivingEntity} */ (/** @type {unknown} */ (entity)), event, effectSource)
 }
 
 /**
@@ -26,14 +26,14 @@ function GuttingEntityLoot(customData, event) {
  * @param {Internal.LivingEntity} killer 击杀者
  * @param {Internal.LivingEntity} entity 被击杀实体
  * @param {*} ctx LootJS 上下文（取 loot）
- * @param {Internal.ItemStack} stack 该手物品
+ * @param {{stack: Internal.ItemStack, level: number}} effectSource 效果来源
  */
-function GuttingApply(killer, entity, ctx, stack) {
+function GuttingApply(killer, entity, ctx, effectSource) {
+    let stack = effectSource.stack
     if (!stack || stack.isEmpty()) return
     /**@type {Internal.ModularItem} */
     let modularItem = stack.getItem()
-    if (!TetraJSUtils.isModularItem(modularItem)) return
-    let effectLevel = modularItem.getEffectLevel(stack, 'kubejs:gutting')
+    let effectLevel = effectSource.level
     if (effectLevel <= 0) return
 
     let guaranteed = entity.hasEffect('chestcavity:surgical_anesthesia')
@@ -56,5 +56,5 @@ function GuttingApply(killer, entity, ctx, stack) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:gutting')
-        .addOnlyStrategy('entity_loot', GuttingEntityLoot)
+        .addOnlyStrategy('entity_loot', GuttingEntityLoot, ['mainhand', 'offhand'])
 )

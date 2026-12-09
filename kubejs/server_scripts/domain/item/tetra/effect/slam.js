@@ -11,9 +11,9 @@ function SlamGroundParticlesAt(level, px, py, pz, radius) {
     if (level.isClientSide()) return
     let bpoClass = $BlockParticleOption
     let typesClass = $ParticleTypes
-    let mth = $Mth
+
     let sl = level
-    let sampleY = mth.floor(py) - 1
+    let sampleY = Math.floor(py) - 1
     let colCache = new Map()
     let colOption = (bx, bz) => {
         let key = bx + ',' + bz
@@ -25,16 +25,14 @@ function SlamGroundParticlesAt(level, px, py, pz, radius) {
         }
         return opt
     }
-    let pi = 3.141592653589793
-    let count = mth.floor(pi * radius * radius)
-    let rand = new $JavaRandom()
+    let count = Math.floor(Math.PI * radius * radius)
     for (let pass = 0; pass < 8; pass++) {
         for (let i = 0; i < count; i++) {
-            let angle = rand.nextFloat() * 2 * pi
-            let dist = mth.sqrt(rand.nextFloat()) * radius
-            let sx = px + mth.cos(angle) * dist
-            let sz = pz + mth.sin(angle) * dist
-            sl.sendParticles(colOption(mth.floor(sx), mth.floor(sz)),
+            let angle = Math.random() * 2 * Math.PI
+            let dist = Math.sqrt(Math.random()) * radius
+            let sx = px + Math.cos(angle) * dist
+            let sz = pz + Math.sin(angle) * dist
+            sl.sendParticles(colOption(Math.floor(sx), Math.floor(sz)),
                 sx, py, sz, 1, 0, 0, 0, 0)
         }
     }
@@ -48,33 +46,40 @@ function SlamGroundParticles(target, radius) {
     SlamGroundParticlesAt(target.level, target.getX(), target.getY() + 0.25, target.getZ(), radius)
 }
 
-/** 只识别这次伤害的砸地溅射身份，供防递归和震荡联动共用。
- * @param {Internal.DamageSource} source
- * @returns {boolean}
+/**
+ * 对砸地范围内的目标结算与原版横扫类似的玩家攻击溅射。
+ * @param {Internal.Player} player
+ * @param {Internal.LivingEntity[]} victims
+ * @param {number} splashAmount
  */
-function SlamIsSplash(source) {
-    let data = TetraAttackData(source)
-    return data != null && data.getString('kind') == 'slam_splash'
+function SlamDealSplash(player, victims, splashAmount) {
+    let splashSource = player.damageSources().playerAttack(player)
+    let kbBonus = $EnchantmentHelper.getKnockbackBonus(player)
+    for (let i = 0; i < victims.length; i++) {
+        let victim = victims[i]
+        if (!victim.isAlive()) continue
+        victim.attack(splashSource, splashAmount)
+        if (kbBonus > 0) {
+            victim.knockback(kbBonus * 0.5,
+                player.x - victim.x, player.z - victim.z)
+        }
+    }
 }
 
 /**
  * @param {Object} customData
- * @param {Internal.LivingHurtEvent} event
+ * @param {Internal.HurtEnemyEventJS} event
+ * @param {{stack: Internal.ItemStack, level: number, efficiency: number}} effectSource
  */
-function SlamEntityDoDamage(customData, event, effectSource) {
-
-    let target = event.entity
-    if (SlamIsSplash(event.source)) return
-
-    /**@type {Internal.LivingEntity} */
-    let sourceEntity = event.source.actual
-    if (!sourceEntity || !sourceEntity.isLiving()) return
-    if (!TetraAttackIsMelee(event, sourceEntity)) return
-    if (!TetraAttackFullCharge(event, sourceEntity)) return
+function SlamItemHurtEnemy(customData, event, effectSource) {
+    let player = event.attacker
+    if (!player.isPlayer() || !IsFullChargeAttck(player) || !player.onGround() || player.isSprinting()) return
+    if (!event.stack.equals(effectSource.stack)) return
 
     if (effectSource.level <= 0 || effectSource.efficiency <= 0) return
 
-    let splashAmount = event.amount * effectSource.level / 100
+    let target = event.target
+    let splashAmount = player.getAttribute('minecraft:generic.attack_damage').getValue() * effectSource.level / 100
     if (splashAmount <= 0) return
 
     let level = target.level
@@ -86,37 +91,24 @@ function SlamEntityDoDamage(customData, event, effectSource) {
         'minecraft:entity.zombie.attack_iron_door', target.getSoundSource(), 1, 1)
 
     let victims = GetLivingWithinRadiusVec3d(level, center, effectSource.efficiency,
-        (lvl, e) => e != target && e != sourceEntity)
+        (lvl, e) => e != target && e != player)
     if (victims.length == 0) return
 
-    let sourceId = sourceEntity.isPlayer() ? 'kubejs:player_attack' : 'kubejs:mob_attack'
-    let splashSource = TetraAttackSource(level, sourceId, sourceEntity, 'slam_splash')
-
-    level.server.scheduleInTicks(1, () => {
-        let kbBonus = $EnchantmentHelper.getKnockbackBonus(sourceEntity)
-        for (let i = 0; i < victims.length; i++) {
-            let victim = victims[i]
-            if (!victim.isAlive()) continue
-            victim.attack(splashSource, splashAmount)
-            if (kbBonus > 0) {
-                victim.knockback(kbBonus * 0.5,
-                    sourceEntity.x - victim.x, sourceEntity.z - victim.z)
-            }
-        }
-    })
+    SlamDealSplash(player, victims, splashAmount)
 }
 
 /**
  * @param {Object} customData
  * @param {Internal.BlockLeftClickedEventJS} event
+ * @param {{stack: Internal.ItemStack, level: number, efficiency: number}} effectSource
  */
-function SlamBlockLeftClicked(customData, event) {
+function SlamBlockLeftClicked(customData, event, effectSource) {
     let player = event.player
     if (!player) return
-    let stack = player.getMainHandItem()
-    if (stack.isEmpty() || !TetraJSUtils.isModularItem(stack.getItem())) return
-    let slamLv = stack.getItem().getEffectLevel(stack, 'kubejs:slam')
-    let slamEff = stack.getItem().getEffectEfficiency(stack, 'kubejs:slam')
+    let stack = effectSource.stack
+    if (!stack || stack.isEmpty() || !TetraJSUtils.isModularItem(stack.getItem())) return
+    let slamLv = effectSource.level
+    let slamEff = effectSource.efficiency
     if (slamLv <= 0 || slamEff <= 0) return
     if (stack.getItem().getEffectLevel(stack, 'kubejs:trueslam') < 1) return
     if (!IsFullChargeAttck(player)) return
@@ -139,23 +131,11 @@ function SlamBlockLeftClicked(customData, event) {
         (lvl, e) => e != player)
     if (victims.length == 0) return
 
-    let splashSource = TetraAttackSource(level, 'kubejs:player_attack', player, 'slam_splash')
-    level.server.scheduleInTicks(1, () => {
-        let kbBonus = $EnchantmentHelper.getKnockbackBonus(player)
-        for (let i = 0; i < victims.length; i++) {
-            let victim = victims[i]
-            if (!victim.isAlive()) continue
-            victim.attack(splashSource, splash)
-            if (kbBonus > 0) {
-                victim.knockback(kbBonus * 0.5,
-                    player.x - victim.x, player.z - victim.z)
-            }
-        }
-    })
+    SlamDealSplash(player, victims, splash)
 }
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:slam')
-        .addOnlyStrategy('entity_do_damage', SlamEntityDoDamage)
-        .addOnlyStrategy('block_left_clicked', SlamBlockLeftClicked)
+        .addOnlyStrategy('item_hurt_enemy', SlamItemHurtEnemy, ['mainhand'])
+        .addOnlyStrategy('block_left_clicked', SlamBlockLeftClicked, ['mainhand'])
 )

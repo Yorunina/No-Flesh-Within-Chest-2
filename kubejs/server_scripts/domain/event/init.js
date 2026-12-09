@@ -12,10 +12,13 @@ const OrganStrategyMap = {}
 const TetraOrganEffectStrategyMap = {}
 
 /**
- * Tetra weapon effect key -> event -> priority strategies
- * @type {Object<string, TetraEffectStrategyModel>}
+ * Tetra weapon strategies by effect ID and by event (in registration order).
+ * @type {{byEffect: Object<string, TetraEffectStrategyModel>, byEvent: Object<string, TetraEffectStrategyModel[]>}}
  */
-const TetraEffectStrategyMap = {}
+const TetraEffectStrategyMap = {
+    byEffect: {},
+    byEvent: {},
+}
 
 /**
  * Champion affix -> event -> strategy functions
@@ -59,10 +62,16 @@ function RegistryTetraOrganEffectStrategy(strategyModel) {
  * @param {TetraEffectStrategyModel} strategyModel
  */
 function RegistryTetraEffectStrategy(strategyModel) {
-    if (TetraEffectStrategyMap[strategyModel.effectId]) {
-        throw new Error('Duplicate Tetra effect strategy: ' + strategyModel.effectId)
+    const { byEffect, byEvent } = TetraEffectStrategyMap
+    const effectId = strategyModel.effectId
+    if (byEffect[effectId]) {
+        throw new Error('Duplicate Tetra effect strategy: ' + effectId)
     }
-    TetraEffectStrategyMap[strategyModel.effectId] = strategyModel
+    byEffect[effectId] = strategyModel
+    Object.keys(strategyModel.strategyMap).forEach(eventId => {
+        if (!byEvent[eventId]) byEvent[eventId] = []
+        byEvent[eventId].push(strategyModel)
+    })
 }
 
 /**

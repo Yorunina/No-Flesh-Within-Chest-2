@@ -2,21 +2,17 @@
 /**
  * @param {Object} customData
  * @param {Internal.BlockBrokenEventJS} event
+ * @param {{level: number, efficiency: number}} effectSource
  */
-function BlockScryBlockBroken(customData, event) {
+function BlockScryBlockBroken(customData, event, effectSource) {
     const player = event.player
     const block = event.block
     const level = event.level
     if (!player || level.isClientSide()) return
     if (!player.isCrouching()) return
 
-    let heldItem = player.mainHandItem
-    /**@type {Internal.ModularItem} */
-    let modularItem = heldItem.getItem()
-    if (!TetraJSUtils.isModularItem(modularItem)) return
-
-    let effectLevel = modularItem.getEffectLevel(heldItem, 'kubejs:block_scry')
-    let effectEfficiency = modularItem.getEffectEfficiency(heldItem, 'kubejs:block_scry')
+    let effectLevel = effectSource.level
+    let effectEfficiency = effectSource.efficiency
     if (effectLevel <= 0 && effectEfficiency <= 0) return
     if (!TetraWearHelper.canUseEnergy(player)) return
     if (TetraWearHelper.getCurrent(player) < 1) return
@@ -49,5 +45,5 @@ function BlockScryBlockBroken(customData, event) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:block_scry')
-        .addOnlyStrategy('block_broken', BlockScryBlockBroken)
+        .addOnlyStrategy('block_broken', BlockScryBlockBroken, ['mainhand'])
 )

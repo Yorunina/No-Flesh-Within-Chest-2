@@ -8,7 +8,6 @@ function BurnsEntityDoDamage(customData, event, effectSource) {
     /**@type {Internal.LivingEntity} */
     const sourceEntity = event.source.actual
     const targetEntity = event.entity
-    if (!sourceEntity || !sourceEntity.isLiving()) return
     if (sourceEntity.isPlayer() && !TetraAttackFullCharge(event, sourceEntity)) return
     if (effectSource.efficiency <= 0 || effectSource.level <= 0) return
     if (effectSource.level >= 10) {
@@ -20,6 +19,6 @@ function BurnsEntityDoDamage(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:burns')
-        .addStrategy('entity_damage_first', BurnsEntityDoDamage)
+        .addOnlyStrategy('entity_damage_first', BurnsEntityDoDamage, ['mainhand', 'offhand'])
 )
 

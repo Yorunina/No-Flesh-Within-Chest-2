@@ -3,29 +3,18 @@
 let SHOCKWAVE_BLAST_MANA_COST = 40
 
 /**
- * @param {Object} customData
- * @param {Internal.CreateThrownItemEventJS} event
- */
-function ShockwaveBlastCreateThrownItem(customData, event) {
-    let stack = event.item
-    if (stack.getItem().getEffectLevel(stack, 'kubejs:shockwave_blast') <= 0) return
-    event.projectile.persistentData.putDouble('kubejs:thrown_attack',
-        event.player.getAttribute('minecraft:generic.attack_damage').getValue())
-}
-
-/**
  * 调用前已确认物品为模块化物品且冲击波等级大于 0。
  * @param {Internal.Player} player
- * @param {Internal.Projectile} projectile
- * @param {Internal.ItemStack} stack
+ * @param {{stack: Internal.ItemStack, level: number, efficiency: number}} effectSource
  * @param {number} cx
  * @param {number} cy
  * @param {number} cz
  */
-function ShockwaveBlastCast(player, projectile, stack, cx, cy, cz) {
-    /** @type {Internal.ModularItem} */
-    let modularItem = stack.getItem()
+function ShockwaveBlastCast(player, effectSource, cx, cy, cz) {
     if (!player.isCreative() && !(player.isInWaterOrRain() || player.level.isThundering())) {
+        let stack = effectSource.stack
+        /** @type {Internal.ModularItem} */
+        let modularItem = stack.getItem()
         let md = $MagicData.getPlayerMagicData(player)
         let mana = md.getMana()
         let reduction = modularItem.getEffectLevel(stack, 'kubejs:magic_reduction')
@@ -34,16 +23,12 @@ function ShockwaveBlastCast(player, projectile, stack, cx, cy, cz) {
         md.setMana(mana - cost)
     }
     let pd = player.persistentData
-    let lvl = modularItem.getEffectLevel(stack, 'kubejs:shockwave_blast')
-    let eff = modularItem.getEffectEfficiency(stack, 'kubejs:shockwave_blast')
-    let attack = projectile.persistentData.contains('kubejs:thrown_attack')
-        ? projectile.persistentData.getDouble('kubejs:thrown_attack')
-        : player.getAttribute('minecraft:generic.attack_damage').getValue()
-    let damage = Math.max(1, Math.floor(attack * lvl / 100))
+    let attack = player.getAttribute('minecraft:generic.attack_damage').getValue()
+    let damage = Math.max(1, Math.floor(attack * effectSource.level / 100))
     if (player.level.isThundering()) { damage *= 2 }
     else if (player.isInWaterOrRain()) { damage = Math.floor(damage * 1.2) }
     pd.putDouble('shockwave_blast_damage', damage)
-    if (eff > 0) pd.putInt('shockwave_blast_radius', eff)
+    pd.putInt('shockwave_blast_radius', Math.max(1, effectSource.efficiency))
     pd.putDouble('shockwave_blast_x', cx)
     pd.putDouble('shockwave_blast_y', cy)
     pd.putDouble('shockwave_blast_z', cz)
@@ -57,8 +42,10 @@ function ShockwaveBlastCast(player, projectile, stack, cx, cy, cz) {
 /**
  * @param {Object} customData
  * @param {Internal.ProjectileImpactEvent} event
+ * @param {{stack: Internal.ItemStack, level: number, efficiency: number}} effectSource
  */
-function ShockwaveBlastProjectileImpact(customData, event) {
+function ShockwaveBlastProjectileImpact(customData, event, effectSource) {
+    if (effectSource.level <= 0) return
     let projectile = event.projectile
     if (!projectile) return
     let result = event.rayTraceResult
@@ -72,23 +59,19 @@ function ShockwaveBlastProjectileImpact(customData, event) {
     let projectileData = projectile.persistentData
     if (projectileData.getBoolean('kubejs:shockwave_blast_fired')) return
 
-    let stack = GetTetraProjectileItem(projectile, player)
-    let item = stack.getItem()
-    if (!TetraJSUtils.isModularItem(item) || item.getEffectLevel(stack, 'kubejs:shockwave_blast') <= 0) return
     projectileData.putBoolean('kubejs:shockwave_blast_fired', true)
 
     if (result.type == $HitResultType.ENTITY) {
         let bc = result.getEntity().getBoundingBox().getCenter()
-        ShockwaveBlastCast(player, projectile, stack, bc.x(), bc.y(), bc.z())
+        ShockwaveBlastCast(player, effectSource, bc.x(), bc.y(), bc.z())
     } else if (result.type == $HitResultType.BLOCK) {
         let pos = result.getBlockPos()
         let cy = result.getDirection() == $Direction.DOWN ? pos.y : pos.y + 1
-        ShockwaveBlastCast(player, projectile, stack, pos.x + 0.5, cy, pos.z + 0.5)
+        ShockwaveBlastCast(player, effectSource, pos.x + 0.5, cy, pos.z + 0.5)
     }
 }
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:shockwave_blast')
-        .addOnlyStrategy('create_thrown_item', ShockwaveBlastCreateThrownItem)
-        .addOnlyStrategy('projectile_impact', ShockwaveBlastProjectileImpact)
+        .addOnlyStrategy('projectile_impact', ShockwaveBlastProjectileImpact, ['projectile'])
 )

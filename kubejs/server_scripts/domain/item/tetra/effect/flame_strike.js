@@ -7,7 +7,6 @@ function FlameStrikeEntityFinalDamage(customData, event, effectSource) {
     /**@type {Internal.LivingEntity} */
     const sourceEntity = event.source.actual
     const targetEntity = event.entity
-    if (!sourceEntity || !sourceEntity.isLiving()) return
     if (sourceEntity.isPlayer() && !TetraAttackFullCharge(event, sourceEntity)) return
     if (effectSource.efficiency <= 0 || effectSource.level <= 0) return
     let fireTicks = targetEntity.getRemainingFireTicks()
@@ -21,5 +20,5 @@ function FlameStrikeEntityFinalDamage(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:flame_strike')
-        .addOnlyStrategy('entity_final_damage', FlameStrikeEntityFinalDamage)
+        .addOnlyStrategy('entity_final_damage', FlameStrikeEntityFinalDamage, ['mainhand', 'offhand'])
 )

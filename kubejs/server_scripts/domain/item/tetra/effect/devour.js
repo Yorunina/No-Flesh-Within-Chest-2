@@ -4,8 +4,7 @@
  * @param {Internal.LivingDeathEvent} event
  */
 function DevourEntityKill(customData, event, effectSource) {
-    let sourceEntity = event.source.actual
-    if (!sourceEntity || !sourceEntity.isLiving()) return
+    let sourceEntity = customData.killer
 
     if (effectSource.level <= 0) return
 
@@ -13,13 +12,10 @@ function DevourEntityKill(customData, event, effectSource) {
     if (effectSource.efficiency > 0 && target.maxHealth < effectSource.efficiency) return
     let level = target.level
 
-    let VIGOR_ID = 'irons_spellbooks:vigor'
-    let inst = sourceEntity.getEffect(VIGOR_ID)
-    let curAmp = inst ? inst.getAmplifier() : -1
-    if (sourceEntity.maxHealth >= 4 * (curAmp + 1) + 2 * effectSource.level) {
-        sourceEntity.potionEffects.add(VIGOR_ID, 3600, curAmp + effectSource.level, false, true)
-    } else if (inst) {
-        sourceEntity.potionEffects.add(VIGOR_ID, 3600, curAmp, false, true)
+    const absorption = sourceEntity.getAbsorptionAmount()
+    const absorptionCap = sourceEntity.maxHealth * 2
+    if (absorption < absorptionCap) {
+        sourceEntity.setAbsorptionAmount(Math.min(absorption + effectSource.level * 2, absorptionCap))
     }
 
     let spawnJaw = (pos) => {
@@ -46,5 +42,5 @@ function DevourEntityKill(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:devour')
-        .addOnlyStrategy('entity_kill', DevourEntityKill)
+        .addOnlyStrategy('entity_kill', DevourEntityKill, ['mainhand', 'offhand'])
 )

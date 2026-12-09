@@ -12,16 +12,6 @@ function TetraAttackFullCharge(event, sourceEntity) {
     return !sourceEntity.isPlayer() || IsFullChargeAttck(sourceEntity)
 }
 
-/** 原生直接近战，或明确继承近战资格的追击。 */
-function TetraAttackIsMelee(event, sourceEntity) {
-    let data = TetraAttackData(event.source)
-    if (data && data.contains('melee')) return data.getBoolean('melee')
-    let actual = event.source.actual
-    if (!actual || !actual.equals(sourceEntity)) return false
-    return sourceEntity.isPlayer() ? event.source.is($DamageTypes.PLAYER_ATTACK)
-        : event.source.is($DamageTypes.MOB_ATTACK) || event.source.is($DamageTypes.MOB_ATTACK_NO_AGGRO)
-}
-
 /** 创建带派生身份的来源；具体伤害规则由 startup 定义和数据包决定。 */
 function TetraAttackSource(level, id, sourceEntity, kind) {
     let source = MAADamageSources.create(level, id, sourceEntity)

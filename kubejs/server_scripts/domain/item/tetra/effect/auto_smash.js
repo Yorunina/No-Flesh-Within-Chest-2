@@ -2,18 +2,15 @@
 /**
  * @param {Object} customData
  * @param {Internal.LootContextJS} event
+ * @param {Object} effectSource
  */
-function AutoSmashBlockLoot(customData, event) {
+function AutoSmashBlockLoot(customData, event, effectSource) {
     const entity = event.entity
     if (!entity || !entity.isLiving()) return
     const level = event.level
     const block = event.destroyedBlock
     if (!block) return
-    let heldItem = entity.mainHandItem
-    /**@type {Internal.ModularItem} */
-    let modularItem = heldItem.getItem()
-    if (!TetraJSUtils.isModularItem(modularItem)) return
-    let effectLevel = modularItem.getEffectLevel(heldItem, 'kubejs:auto_smash')
+    let effectLevel = effectSource.level
     if (effectLevel <= 0) return
     let newLoot = []
     event.loot.forEach(pItem => {
@@ -28,7 +25,10 @@ function AutoSmashBlockLoot(customData, event) {
         for (let i = 0; i < pItem.getCount(); i++) {
             /**@type {Internal.ItemStack[]} */
             let pResult = curshingRecipe.get().rollResults()
-            if (pResult.length <= 0) return
+            if (pResult.length <= 0) {
+                newLoot.push(pItem.copyWithCount(1))
+                continue
+            }
             newLoot = newLoot.concat(pResult)
         }
     })
@@ -40,5 +40,5 @@ function AutoSmashBlockLoot(customData, event) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:auto_smash')
-        .addOnlyStrategy('block_loot', AutoSmashBlockLoot)
+        .addOnlyStrategy('block_loot', AutoSmashBlockLoot, ['mainhand', 'offhand'])
 )
