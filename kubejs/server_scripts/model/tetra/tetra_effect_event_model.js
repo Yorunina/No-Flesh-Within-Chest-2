@@ -32,8 +32,9 @@ TetraEffectEventModel.prototype = {
      * @param {Internal.Entity} entity effect 来源实体
      * @param {Object} customData 本次分发的临时数据
      * @param {any[]} args 事件及附加参数
+     * @param {boolean} [selectionOnly]
      */
-    run: function (entity, customData, args) {
+    run: function (entity, customData, args, selectionOnly) {
         let event = args[0]
         let projectileStack = null
         if (entity instanceof $Projectile) {
@@ -42,7 +43,7 @@ TetraEffectEventModel.prototype = {
         }
         if (!entity || !entity.isLiving()) return
         let eventArgs = [customData].concat(args)
-        this.inits.forEach(init => {
+        if (!selectionOnly) this.inits.forEach(init => {
             init.apply(null, eventArgs)
         })
 
@@ -85,7 +86,7 @@ TetraEffectEventModel.prototype = {
             return b.getPriority() - a.getPriority() || a.order - b.order
         })
         for (let model of strategyFuncList) {
-            if (event && event.isCanceled && event.isCanceled()) break
+            if (selectionOnly ? event.isDamageTypeSelected() : event && event.isCanceled && event.isCanceled()) break
             let func = model.getFunc()
             let strategyArgs = model.getArgs()
             try {
@@ -94,7 +95,7 @@ TetraEffectEventModel.prototype = {
                 HandleStrategyError(err, this.eventId, func.name)
             }
         }
-        this.defers.forEach(defer => {
+        if (!selectionOnly) this.defers.forEach(defer => {
             defer.apply(null, eventArgs)
         })
     },

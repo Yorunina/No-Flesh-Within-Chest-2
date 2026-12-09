@@ -27,8 +27,9 @@ OrganEventModel.prototype = {
      * @param {Internal.Entity} entity
      * @param {OrganEventCustomData} customData
      * @param {any[]} args
+     * @param {boolean} [selectionOnly]
      */
-    run: function (entity, customData, args) {
+    run: function (entity, customData, args, selectionOnly) {
         let event = args[0]
         let optional = $ChestCavityEntity.of(entity)
         if (!optional.isPresent()) return
@@ -36,7 +37,7 @@ OrganEventModel.prototype = {
         let ccInstance = ccEntity.getChestCavityInstance()
         if (!ccInstance) return
         args.unshift(customData)
-        this.inits.forEach(init => {
+        if (!selectionOnly) this.inits.forEach(init => {
             init.apply(null, args)
         })
         let ccInv = ccInstance.inventory
@@ -81,7 +82,7 @@ OrganEventModel.prototype = {
                     return b.getPriority() - a.getPriority()
                 })
                 for (let model of strategyFuncList) {
-                    if (event && event.isCanceled && event.isCanceled()) break
+                    if (selectionOnly ? event.isDamageTypeSelected() : event && event.isCanceled && event.isCanceled()) break
                     let func = model.getFunc()
                     let strategyArgs = model.getArgs()
                     if (this.eventId == 'chest_cavity_update') {
@@ -95,10 +96,10 @@ OrganEventModel.prototype = {
                     }
                 }
             }
-            ExcretionSlotEvent(customData, ccInstance)
+            if (!selectionOnly) ExcretionSlotEvent(customData, ccInstance)
         }
 
-        this.defers.forEach(defer => {
+        if (!selectionOnly) this.defers.forEach(defer => {
             defer.apply(null, args)
         })
     }

@@ -1,4 +1,8 @@
 // priority: 100
+MAAEvents.damageTypeConversion(/** @param {Internal.DamageTypeConversionEventJS} event */ event => {
+    EntityDamageTypeConversion(event)
+})
+
 /**
  * 造成伤害前节点，必须先于器官和普通造伤效果执行。
  * receiveCanceled=false 使前置阶段已经取消的伤害不会进入后续普通阶段。
