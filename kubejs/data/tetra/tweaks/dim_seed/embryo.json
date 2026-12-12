@@ -1,0 +1,8 @@
+[
+  {"improvement": "seed_sea_level", "key": "seed_sea_level", "steps": 16, "properties": {}},
+  {"improvement": "seed_height1", "key": "seed_height1", "steps": 8, "properties": {}},
+  {"improvement": "seed_height2", "key": "seed_height2", "steps": 16, "properties": {}},
+  {"improvement": "seed_height3", "key": "seed_height3", "steps": 16, "properties": {}},
+  {"improvement": "seed_height4", "key": "seed_height4", "steps": 16, "properties": {}},
+  {"improvement": "seed_height5", "key": "seed_height5", "steps": 16, "properties": {}}
+]

@@ -39,12 +39,19 @@ ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:dim_seed')
                 ;['natural_ores', 'dungeons', 'village', 'coliseum'].forEach(field => {
                     if (values[field]) result.push(t('dim_seed.' + field))
                 })
-                ;['attempts', 'size', 'density', 'sea_level'].forEach(field => {
+                if (values.ore) {
+                    result.push(t('dim_seed.attempts', String(values.attempts === undefined ? 8 : values.attempts)))
+                    result.push(t('dim_seed.size', String(values.size === undefined ? 8 : values.size)))
+                }
+                ;['density', 'sea_level'].forEach(field => {
                     if (values[field]) result.push(t('dim_seed.' + field, String(values[field])))
                 })
             }
-            if (values.mavity) result.push(t('dim_seed.mavity.' + values.mavity))
-            if (values.time_scale) result.push(t('dim_seed.time.' + values.time_scale))
+            ;['mavity', 'time_scale'].forEach(field => {
+                if (values[field] === undefined) return
+                var multiplier = Number(Number(values[field]).toPrecision(12))
+                result.push(t('dim_seed.' + field, String(multiplier)))
+            })
             if (values.color !== undefined) result.push(t('dim_seed.color.' + values.color))
             result.push(t('dim_seed.use').gray())
             return result

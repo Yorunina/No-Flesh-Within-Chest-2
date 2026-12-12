@@ -7,6 +7,7 @@
   "improvements": [
     "tetra:dim_seed/substrate/"
   ],
+  "tweakKey": "tetra:dim_seed/substrate",
   "variants": [
     {
       "key": "seed/layered",

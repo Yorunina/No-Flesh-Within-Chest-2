@@ -35,6 +35,23 @@
       },
       {
         "type": "tetra:schematic",
+        "schematic": "dim_seed/factor"
+      },
+      {
+        "type": "tetra:and",
+        "requirements": [
+          {
+            "type": "tetra:slot",
+            "slot": "dim_seed/factor"
+          },
+          {
+            "type": "tetra:schematic",
+            "schematic": "remove"
+          }
+        ]
+      },
+      {
+        "type": "tetra:schematic",
         "schematic": "dim_seed/retract1"
       },
       {

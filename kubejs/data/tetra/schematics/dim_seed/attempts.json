@@ -14,11 +14,10 @@
   "requirement": {"type": "tetra:and", "requirements": [
     {"type": "tetra:module", "module": "dim_seed/substrate"},
     {"type": "tetrajs:other_module", "slot": "dim_seed/embryo", "requirement": {"type": "tetra:or", "requirements": [{"type": "tetra:module", "module": "dim_seed/embryo", "variant": "seed/continent"}, {"type": "tetra:module", "module": "dim_seed/embryo", "variant": "seed/islands"}]}},
-    {"type": "tetrajs:all_improvement", "improvement": "seed_ore", "level": 0}
+    {"type": "tetrajs:all_improvement", "improvement": "seed_ore", "level": 0},
+    {"type": "tetra:not", "requirement": {"type": "tetrajs:all_improvement", "improvement": "seed_attempts", "level": 6}}
   ]},
   "outcomes": [
-    {"material": {"items": ["minecraft:copper_ingot"], "count": 1}, "improvements": {"seed_attempts": 1}},
-    {"material": {"items": ["minecraft:copper_block"], "count": 1}, "improvements": {"seed_attempts": 2}},
-    {"material": {"items": ["minecraft:paper"], "count": 1}, "improvements": {"seed_attempts": 1}, "hidden": true}
+    {"material": {"items": ["minecraft:copper_ingot"], "count": 1}, "improvements": {}}
   ]
 }

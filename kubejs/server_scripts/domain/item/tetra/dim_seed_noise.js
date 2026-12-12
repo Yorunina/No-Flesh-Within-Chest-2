@@ -5,7 +5,7 @@
     if (!flat) throw new Error('Missing flat seed definition')
     var shared = flat.getParameters()
     var enabled = { type: 'integer', enum: [1] }
-    var upgrade = { type: 'integer', enum: [1, 2] }
+    var oreCount = { type: 'integer', min: 8, max: 32 }
 
     /** @param {any} rule @param {string} body */
     function replaceRock(rule, body) {
@@ -26,11 +26,11 @@
             surface: { type: 'block', tag: shared.surface.tag },
             body: { type: 'block', tag: 'kubejs:dimension_body_blocks' },
             ore: { type: 'block', tag: 'kubejs:dimension_ore_blocks' },
-            natural_ores: enabled, attempts: upgrade, size: upgrade,
-            dungeons: enabled, village: enabled, coliseum: enabled, density: upgrade,
+            natural_ores: enabled, attempts: oreCount, size: oreCount,
+            dungeons: enabled, village: enabled, coliseum: enabled, density: { type: 'integer', enum: [1, 2] },
             mavity: shared.mavity, time_scale: shared.time_scale, color: shared.color
         }
-        if (!islands) parameters.sea_level = { type: 'integer', enum: [32, 96] }
+        if (!islands) parameters.sea_level = { type: 'integer', min: 32, max: 96 }
         RegisterDimensionDefinitionModel(new DimensionDefinitionModel({
             id: islands ? 'dim_seed/islands' : 'dim_seed/continent',
             dimension: { type: 'minecraft:overworld', generator: { type: 'minecraft:noise' } },
@@ -77,8 +77,8 @@
                 }
                 if (values.ore) {
                     rules.ore = values.ore
-                    rules.attempts = [8, 12, 16][values.attempts || 0]
-                    rules.size = [8, 12, 16][values.size || 0]
+                    rules.attempts = values.attempts || 8
+                    rules.size = values.size || 8
                 }
             }
         }))

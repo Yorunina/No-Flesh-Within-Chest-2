@@ -44,11 +44,43 @@
     "level": 2
   },
   {
+    "key": "seed_attempts",
+    "level": 3
+  },
+  {
+    "key": "seed_attempts",
+    "level": 4
+  },
+  {
+    "key": "seed_attempts",
+    "level": 5
+  },
+  {
+    "key": "seed_attempts",
+    "level": 6
+  },
+  {
     "key": "seed_size",
     "level": 1
   },
   {
     "key": "seed_size",
     "level": 2
+  },
+  {
+    "key": "seed_size",
+    "level": 3
+  },
+  {
+    "key": "seed_size",
+    "level": 4
+  },
+  {
+    "key": "seed_size",
+    "level": 5
+  },
+  {
+    "key": "seed_size",
+    "level": 6
   }
 ]

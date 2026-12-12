@@ -5,11 +5,11 @@
     var defaultSurface = 'minecraft:grass_block'
     var defaultBiome = 'minecraft:plains'
     var body = [
-        { block: 'minecraft:dirt', height: 4, heights: [1, 2, 4, 8, 16] },
-        { block: 'minecraft:stone', height: 32, heights: [4, 8, 16, 32, 64] },
-        { block: 'minecraft:deepslate', height: 64, heights: [8, 16, 32, 64, 128] },
-        { block: 'minecraft:stone', height: 16, heights: [4, 8, 16, 32, 64] },
-        { block: 'minecraft:stone', height: 16, heights: [4, 8, 16, 32, 64] }
+        { block: 'minecraft:dirt', height: 4, maxHeight: 16 },
+        { block: 'minecraft:stone', height: 32, maxHeight: 64 },
+        { block: 'minecraft:deepslate', height: 64, maxHeight: 128 },
+        { block: 'minecraft:stone', height: 16, maxHeight: 64 },
+        { block: 'minecraft:stone', height: 16, maxHeight: 64 }
     ]
 
     /**
@@ -57,14 +57,14 @@
             }
         },
         mavity: {
-            type: 'number', enum: [0.1, 0.4, 1.5, 2],
+            type: 'number', min: 0.1, max: 2,
             /** @param {any} draft @param {number} value */
             apply: function (draft, value) {
                 draft.options.mavity = value
             }
         },
         time_scale: {
-            type: 'number', enum: [0.5, 2],
+            type: 'number', min: 0.5, max: 2,
             /** @param {any} draft @param {number} value */
             apply: function (draft, value) {
                 draft.options.time_scale = value
@@ -81,7 +81,7 @@
     // Apply body defaults during assembly so explicit values for inactive layers remain detectable.
     for (var i = 0; i < body.length; i++) {
         parameters['block' + (i + 1)] = { type: 'block', tag: 'kubejs:dimension_body_blocks' }
-        parameters['height' + (i + 1)] = { type: 'integer', enum: body[i].heights }
+        parameters['height' + (i + 1)] = { type: 'integer', min: 1, max: body[i].maxHeight }
     }
 
     RegisterDimensionDefinitionModel(new DimensionDefinitionModel({
