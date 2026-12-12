@@ -3,6 +3,19 @@
   "requirement": {
     "type": "tetra:or",
     "requirements": [
+      {"type": "tetra:schematic", "schematic": "dim_seed/embryo"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/continent"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/islands"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/sea_level"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/body"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/ore"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/natural_ores"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/attempts"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/size"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/dungeons"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/village"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/coliseum"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/density"},
       {
         "type": "tetra:schematic",
         "schematic": "dim_seed/substrate"

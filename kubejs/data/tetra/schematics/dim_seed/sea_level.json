@@ -1,0 +1,20 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/embryo"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "rarity": "hone",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
+    "textureX": 32,
+    "textureY": 32
+  },
+  "requirement": {"type": "tetra:module", "module": "dim_seed/embryo", "variant": "seed/continent"},
+  "outcomes": [
+    {"material": {"items": ["minecraft:sand"], "count": 1}, "improvements": {"seed_sea_level": 1}},
+    {"material": {"items": ["minecraft:kelp"], "count": 1}, "improvements": {"seed_sea_level": 2}},
+    {"material": {"items": ["minecraft:paper"], "count": 1}, "improvements": {"seed_sea_level": 1}, "hidden": true}
+  ]
+}

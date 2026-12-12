@@ -12,8 +12,22 @@
     "textureY": 16
   },
   "requirement": {
-    "type": "tetra:module",
-    "module": "dim_seed/substrate"
+    "type": "tetra:and",
+    "requirements": [
+      {
+        "type": "tetra:module",
+        "module": "dim_seed/substrate"
+      },
+      {
+        "type": "tetrajs:other_module",
+        "slot": "dim_seed/embryo",
+        "requirement": {
+          "type": "tetra:module",
+          "module": "dim_seed/embryo",
+          "variant": "seed/flat"
+        }
+      }
+    ]
   },
   "outcomes": [
     {

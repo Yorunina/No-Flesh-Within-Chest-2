@@ -22,6 +22,36 @@
           "location": "tetra:item/module/dim_seed/embryo"
         }
       ]
+    },
+    {
+      "key": "seed/continent",
+      "durability": 100,
+      "integrity": 0,
+      "glyph": {
+        "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
+        "textureX": 0,
+        "textureY": 32
+      },
+      "models": [
+        {
+          "location": "tetra:item/module/dim_seed/embryo"
+        }
+      ]
+    },
+    {
+      "key": "seed/islands",
+      "durability": 100,
+      "integrity": 0,
+      "glyph": {
+        "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
+        "textureX": 16,
+        "textureY": 32
+      },
+      "models": [
+        {
+          "location": "tetra:item/module/dim_seed/embryo"
+        }
+      ]
     }
   ]
 }

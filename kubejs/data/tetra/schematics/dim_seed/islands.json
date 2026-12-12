@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/embryo"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
+    "textureX": 16,
+    "textureY": 32
+  },
+  "requirement": {"type": "tetra:not", "requirement": {"type": "tetra:module", "module": "dim_seed/embryo", "variant": "seed/islands"}},
+  "outcomes": [
+    {"material": {"items": ["minecraft:feather"], "count": 1}, "moduleKey": "dim_seed/embryo", "moduleVariant": "seed/islands"}
+  ]
+}

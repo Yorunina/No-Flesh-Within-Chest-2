@@ -22,5 +22,33 @@
   {
     "key": "seed_block5",
     "level": 1
+  },
+  {
+    "key": "seed_body",
+    "level": 1
+  },
+  {
+    "key": "seed_ore",
+    "level": 1
+  },
+  {
+    "key": "seed_natural_ores",
+    "level": 1
+  },
+  {
+    "key": "seed_attempts",
+    "level": 1
+  },
+  {
+    "key": "seed_attempts",
+    "level": 2
+  },
+  {
+    "key": "seed_size",
+    "level": 1
+  },
+  {
+    "key": "seed_size",
+    "level": 2
   }
 ]

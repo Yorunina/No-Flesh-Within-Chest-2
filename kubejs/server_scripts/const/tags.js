@@ -3,7 +3,34 @@ const DrygmyBlacklistTag = $TagKey.create($Registries.ENTITY_TYPE, 'ars_nouveau:
 const RelicsBossTagKey = $TagKey.create($Registries.ENTITY_TYPE, 'kubejs:relics_boss')
 const RelicsBossPartTagKey = $TagKey.create($Registries.ENTITY_TYPE, 'kubejs:relics_boss_part')
 const WoodBlockTag = $TagKey.create($Registries.BLOCK, 'minecraft:logs')
+
+const DimensionSeedOreBlocks = [
+    'minecraft:coal_ore',
+    'minecraft:copper_ore',
+    'minecraft:iron_ore'
+]
+
+const DimensionSeedBlocks = [
+    'minecraft:andesite',
+    'minecraft:blackstone',
+    'minecraft:calcite',
+    'minecraft:deepslate',
+    'minecraft:dirt',
+    'minecraft:grass_block',
+    'minecraft:moss_block',
+    'minecraft:stone'
+]
+
+/** @param {Internal.TagEventJS} event */
+function registerDimensionSeedTags(event) {
+    event.removeAll('kubejs:dimension_ore_blocks').add(DimensionSeedOreBlocks)
+    event.removeAll('kubejs:dimension_surface_blocks').add(DimensionSeedBlocks)
+    event.removeAll('kubejs:dimension_body_blocks').add(DimensionSeedBlocks)
+}
+
 ServerEvents.tags('item', event => {
+    registerDimensionSeedTags(event)
+
     event.remove('curios:waist', ['cataclysm:belt_of_beginner'])
     event.remove('curios:rings', ['cataclysm:ring_of_grudged'])
 
@@ -73,6 +100,8 @@ ServerEvents.tags('entity_type', event => {
 
 
 ServerEvents.tags('block', event => {
+    registerDimensionSeedTags(event)
+
     event.add('kubejs:chair_block', [
         'refurbished_furniture:oak_chair', 'refurbished_furniture:spruce_chair', 'refurbished_furniture:birch_chair', 'refurbished_furniture:jungle_chair', 'refurbished_furniture:acacia_chair', 'refurbished_furniture:dark_oak_chair', 'refurbished_furniture:mangrove_chair', 'refurbished_furniture:cherry_chair', 'refurbished_furniture:crimson_chair', 'refurbished_furniture:warped_chair', '#kaleidoscope_cookery:chair', 'candlelight:crimson_chair', 'candlelight:cherry_chair', 'candlelight:chair', 'candlelight:oak_chair', 'candlelight:dark_oak_chair', 'candlelight:acacia_chair', 'candlelight:jungle_chair', 'candlelight:birch_chair', 'candlelight:spruce_chair', 'candlelight:warped_chair', 'candlelight:mangrove_chair', 'candlelight:bamboo_chair', 'bakery:iron_chair'
     ])

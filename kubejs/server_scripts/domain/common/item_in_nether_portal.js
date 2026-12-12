@@ -47,8 +47,10 @@ InfinityEvents.itemInPortal(event => {
     if (itemId === 'kubejs:dim_seed') {
         var failure = 'dim_seed.failed'
         try {
-            var values = /** @type {any} */ (global).readDimSeed(itemStack)
-            if (itemStack.getCount() === 1 && DimensionDefinitionAssembler.createPortal(/** @type {any} */ (level), pos, 'dim_seed/flat', values)) {
+            var seed = /** @type {any} */ (global)
+            var model = 'dim_seed/' + seed.dimSeedCore(itemStack)
+            var values = seed.readDimSeed(itemStack)
+            if (itemStack.getCount() === 1 && DimensionDefinitionAssembler.createPortal(/** @type {any} */ (level), pos, model, values)) {
                 itemEntity.discard()
                 return
             }

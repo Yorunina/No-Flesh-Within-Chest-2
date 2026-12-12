@@ -14,7 +14,8 @@
     "type": "tetra:not",
     "requirement": {
       "type": "tetra:module",
-      "module": "dim_seed/embryo"
+      "module": "dim_seed/embryo",
+      "variant": "seed/flat"
     }
   },
   "outcomes": [

@@ -9,57 +9,106 @@ StartupEvents.registry('item', event => {
 })
 
 /** @type {Record<string, string>} */
-const DimSeedVariants = { embryo: 'flat', imprint: 'single', substrate: 'layered', factor: 'environment' }
+const DimSeedVariants = { imprint: 'single', substrate: 'layered', factor: 'environment' }
+const DimSeedCores = ['flat', 'continent', 'islands']
 const DimSeedHeights = [4, 8, 16, 32, 64]
 /** @type {Record<string, Record<string, (number|string)[]>>} */
-const DimSeedChoices = {
+const DimSeedCommonChoices = {
+    imprint: { biome: ['minecraft:plains', 'minecraft:desert', 'minecraft:forest', 'minecraft:cherry_grove', 'minecraft:mushroom_fields'] },
+    substrate: { surface: [] },
+    factor: { mavity: [0.1, 0.4, 1.5, 2], time_scale: [0.5, 2], color: [16711680, 16766720] }
+}
+/** @type {Record<string, Record<string, (number|string)[]>>} */
+const DimSeedFlatChoices = {
     embryo: {
         layers: [4, 5], height1: [1, 2, 4, 8, 16], height2: DimSeedHeights,
         height3: [8, 16, 32, 64, 128], height4: DimSeedHeights, height5: DimSeedHeights
     },
-    imprint: { biome: ['minecraft:plains', 'minecraft:desert', 'minecraft:forest', 'minecraft:cherry_grove', 'minecraft:mushroom_fields'] },
-    substrate: { surface: [], block1: [], block2: [], block3: [], block4: [], block5: [] },
-    factor: { mavity: [0.1, 0.4, 1.5, 2], time_scale: [0.5, 2], color: [16711680, 16766720] }
+    substrate: { block1: [], block2: [], block3: [], block4: [], block5: [] }
+}
+/** @type {Record<string, Record<string, (number|string)[]>>} */
+const DimSeedTerrainChoices = {
+    imprint: { dungeons: [1], village: [1], coliseum: [1], density: [1, 2] },
+    substrate: { body: [], ore: [], natural_ores: [1], attempts: [1, 2], size: [1, 2] }
+}
+const DimSeedSeaLevel = [32, 96]
+const DimSeedStructureFields = ['village', 'coliseum']
+const DimSeedBlockItem = Java.loadClass('net.minecraft.world.item.BlockItem')
+const DimSeedBlockRegistry = Java.loadClass('net.minecraftforge.registries.ForgeRegistries').BLOCKS
+
+/** @param {Internal.ItemStack} stack */
+function ReadDimSeedCore(stack) {
+    if (!stack || String(stack.getId()) !== 'kubejs:dim_seed' || !TetraJSUtils.isModularItem(stack.getItem())) throw new Error('Missing seed')
+    var tag = stack.nbt
+    if (!tag || String(tag.getString('dim_seed/embryo')) !== 'dim_seed/embryo') throw new Error('Missing seed embryo')
+    var variant = String(tag.getString('dim_seed/embryo_material'))
+    var core = variant.substring(5)
+    if (!variant.startsWith('seed/') || DimSeedCores.indexOf(core) < 0) throw new Error('Invalid module: embryo')
+    return core
 }
 
 /** @param {Internal.ItemStack} stack */
 function ReadDimSeed(stack) {
-    var tag = stack.nbt
-    if (!tag || String(stack.getId()) !== 'kubejs:dim_seed' || !TetraJSUtils.isModularItem(stack.getItem())) throw new Error('Missing seed')
+    var core = ReadDimSeedCore(stack)
+    var tag = stack.getOrCreateTag()
+    var terrain = core === 'flat' ? DimSeedFlatChoices : DimSeedTerrainChoices
     /** @type {Record<string, string|number>} */
     var result = {}
     Object.keys(DimSeedVariants).forEach(name => {
         var slot = 'dim_seed/' + name
-        if (name !== 'embryo' && !tag.contains(slot) && !tag.contains(slot + '_material')) return
+        if (!tag.contains(slot) && !tag.contains(slot + '_material')) return
         if (String(tag.getString(slot)) !== slot || String(tag.getString(slot + '_material')) !== 'seed/' + DimSeedVariants[name]) {
             throw new Error('Invalid module: ' + name)
         }
     })
+    if (tag.contains('dim_seed_blocks') && !tag.contains('dim_seed_blocks', 10)) throw new Error('Invalid seed blocks')
     var blocks = tag.getCompound('dim_seed_blocks')
     tag.getAllKeys().forEach(raw => {
         var key = String(raw)
         if (!key.startsWith('dim_seed/')) return
         var pair = key.substring(9).split(':seed_')
-        var choices = DimSeedChoices[pair.length === 1 ? pair[0].replace(/_material$/, '') : pair[0]]
-        if (!choices || pair.length > 2) throw new Error('Invalid slot: ' + key)
+        var name = pair[0]
+        var module = pair.length === 1 ? name.replace(/_material$/, '') : name
+        if ((module !== 'embryo' && !Object.prototype.hasOwnProperty.call(DimSeedVariants, module)) || pair.length > 2) throw new Error('Invalid slot: ' + key)
         if (pair.length === 1) return
         var field = pair[1]
         var level = tag.getInt(key)
-        var values = choices[field]
-        if (!tag.contains('dim_seed/' + pair[0]) || !Array.isArray(values) || !tag.contains(key, 3) || level < 1) {
+        var values = core === 'continent' && name === 'embryo' && field === 'sea_level' ? DimSeedSeaLevel
+            : (DimSeedCommonChoices[name] || {})[field] || (terrain[name] || {})[field]
+        if (!tag.contains('dim_seed/' + name) || !Array.isArray(values) || !tag.contains(key, 3) || level < 1) {
             throw new Error('Invalid improvement: ' + key)
         }
-        var value = pair[0] === 'substrate' && level === 1 ? String(blocks.getString(field)) : values[level - 1]
+        var value = values[level - 1]
+        if (values.length === 0 && level === 1) {
+            value = String(blocks.getString(field))
+            if (!/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(value)) throw new Error('Invalid block: ' + field)
+        }
         if (!value) throw new Error('Invalid value: ' + key)
         result[field] = value
     })
-    blocks.getAllKeys().forEach(key => {
-        if (!DimSeedChoices.substrate[key] || !result[key]) throw new Error('Orphan block: ' + key)
+    blocks.getAllKeys().forEach(raw => {
+        var key = String(raw)
+        var values = DimSeedCommonChoices.substrate[key] || terrain.substrate[key]
+        if (!Array.isArray(values) || values.length !== 0 || !result[key]) throw new Error('Orphan block: ' + key)
     })
+    if (!result.ore && (result.attempts || result.size)) throw new Error('Missing ore sample')
+    if (result.density && !DimSeedStructureFields.some(field => result[field])) throw new Error('Missing structure')
     return result
 }
 
-Object.assign(global, { readDimSeed: ReadDimSeed })
+Object.assign(global, { readDimSeed: ReadDimSeed, dimSeedCore: ReadDimSeedCore })
+
+/** @param {Internal.CompoundTag} tag @param {Internal.CompoundTag} blocks @param {string} core */
+function ClearDimSeedIncompatibleChoices(tag, blocks, core) {
+    var incompatible = core === 'flat' ? DimSeedTerrainChoices : DimSeedFlatChoices
+    Object.keys(incompatible).forEach(slot => {
+        Object.keys(incompatible[slot]).forEach(field => {
+            tag.remove('dim_seed/' + slot + ':seed_' + field)
+            if (incompatible[slot][field].length === 0) blocks.remove(field)
+        })
+    })
+    if (core !== 'continent') tag.remove('dim_seed/embryo:seed_sea_level')
+}
 
 TetraCustomCraftingEffect.register('dim_seed', ctx => {
     var stack = ctx.upgradedStack()
@@ -71,16 +120,33 @@ TetraCustomCraftingEffect.register('dim_seed', ctx => {
         if (slot === 'dim_seed/substrate') tag.remove('dim_seed_blocks')
         return
     }
-    var field = key === 'dim_seed/retract1' ? 'layers' : key.substring(9)
-    var input = String(ctx.preMaterials()[0].getId())
     var blocks = tag.getCompound('dim_seed_blocks')
-    if (input === 'minecraft:paper') {
-        tag.remove(slot + ':seed_' + field)
-        if (slot !== 'dim_seed/substrate') return
-        blocks.remove(field)
-    } else if (slot === 'dim_seed/substrate') {
-        blocks.putString(field, input)
-    } else return
+    if (key === 'dim_seed/embryo' || key === 'dim_seed/continent' || key === 'dim_seed/islands') {
+        ClearDimSeedIncompatibleChoices(tag, blocks, ReadDimSeedCore(stack))
+    } else {
+        var field = key === 'dim_seed/retract1' ? 'layers' : key.substring(9)
+        var input = ctx.preMaterials()[0]
+        var choices = DimSeedCommonChoices.substrate[field] || DimSeedFlatChoices.substrate[field] || DimSeedTerrainChoices.substrate[field]
+        var blockField = slot === 'dim_seed/substrate' && Array.isArray(choices) && choices.length === 0
+        if (String(input.getId()) === 'minecraft:paper') {
+            tag.remove(slot + ':seed_' + field)
+            if (field === 'ore') {
+                tag.remove(slot + ':seed_attempts')
+                tag.remove(slot + ':seed_size')
+            }
+            if (DimSeedStructureFields.indexOf(field) >= 0 && !DimSeedStructureFields.some(name => tag.contains(slot + ':seed_' + name))) {
+                tag.remove(slot + ':seed_density')
+            }
+            if (!blockField) return
+            blocks.remove(field)
+        } else if (blockField) {
+            var item = input.getItem()
+            if (!(item instanceof DimSeedBlockItem)) return
+            var id = DimSeedBlockRegistry.getKey(item.getBlock())
+            if (!id) return
+            blocks.putString(field, String(id))
+        } else return
+    }
     if (blocks.isEmpty()) tag.remove('dim_seed_blocks')
     else tag.put('dim_seed_blocks', /** @type {any} */ (blocks))
 })

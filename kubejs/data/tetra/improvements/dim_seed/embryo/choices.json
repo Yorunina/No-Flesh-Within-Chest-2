@@ -106,5 +106,13 @@
   {
     "key": "seed_height5",
     "level": 5
+  },
+  {
+    "key": "seed_sea_level",
+    "level": 1
+  },
+  {
+    "key": "seed_sea_level",
+    "level": 2
   }
 ]

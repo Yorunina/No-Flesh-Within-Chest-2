@@ -1,0 +1,22 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/substrate"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "rarity": "hone",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
+    "textureX": 56,
+    "textureY": 32
+  },
+  "requirement": {"type": "tetra:and", "requirements": [
+    {"type": "tetra:module", "module": "dim_seed/substrate"},
+    {"type": "tetrajs:other_module", "slot": "dim_seed/embryo", "requirement": {"type": "tetra:or", "requirements": [{"type": "tetra:module", "module": "dim_seed/embryo", "variant": "seed/continent"}, {"type": "tetra:module", "module": "dim_seed/embryo", "variant": "seed/islands"}]}}
+  ]},
+  "outcomes": [
+    {"material": {"items": ["minecraft:raw_iron"], "count": 1}, "improvements": {"seed_natural_ores": 1}},
+    {"material": {"items": ["minecraft:paper"], "count": 1}, "improvements": {"seed_natural_ores": 1}, "hidden": true}
+  ]
+}

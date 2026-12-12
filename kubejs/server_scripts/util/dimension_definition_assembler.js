@@ -34,6 +34,7 @@ const DimensionDefinitionAssembler = (function () {
     }
 
     var ALLOWED_OPTION_KEYS = {
+        seed_worldgen: true,
         portal_color: true,
         mavity: true,
         time_scale: true,

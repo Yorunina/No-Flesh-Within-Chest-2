@@ -22,6 +22,15 @@
         "type": "tetrajs:all_improvement",
         "improvement": "seed_layers",
         "level": 0
+      },
+      {
+        "type": "tetrajs:other_module",
+        "slot": "dim_seed/embryo",
+        "requirement": {
+          "type": "tetra:module",
+          "module": "dim_seed/embryo",
+          "variant": "seed/flat"
+        }
       }
     ]
   },

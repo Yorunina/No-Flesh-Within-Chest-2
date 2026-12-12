@@ -1,0 +1,24 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/substrate"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "rarity": "hone",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
+    "textureX": 64,
+    "textureY": 32
+  },
+  "requirement": {"type": "tetra:and", "requirements": [
+    {"type": "tetra:module", "module": "dim_seed/substrate"},
+    {"type": "tetrajs:other_module", "slot": "dim_seed/embryo", "requirement": {"type": "tetra:or", "requirements": [{"type": "tetra:module", "module": "dim_seed/embryo", "variant": "seed/continent"}, {"type": "tetra:module", "module": "dim_seed/embryo", "variant": "seed/islands"}]}},
+    {"type": "tetrajs:all_improvement", "improvement": "seed_ore", "level": 0}
+  ]},
+  "outcomes": [
+    {"material": {"items": ["minecraft:copper_ingot"], "count": 1}, "improvements": {"seed_attempts": 1}},
+    {"material": {"items": ["minecraft:copper_block"], "count": 1}, "improvements": {"seed_attempts": 2}},
+    {"material": {"items": ["minecraft:paper"], "count": 1}, "improvements": {"seed_attempts": 1}, "hidden": true}
+  ]
+}

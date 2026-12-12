@@ -4,22 +4,44 @@ ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:dim_seed')
     .addShift((text, item) => {
         var t = Text.translatable
         try {
-            var values = /** @type {any} */ (global).readDimSeed(item)
-            var layers = values.layers || 3
-            var result = [t('dim_seed.profile', String(layers), t('biome.' + (values.biome || 'minecraft:plains').replace(':', '.')))]
-            var defaults = ['grass_block', 'dirt', 'stone', 'deepslate', 'stone', 'stone']
-            var heights = [1, 4, 32, 64, 16, 16]
-            for (var i = 0; i < defaults.length; i++) {
-                var block = values[i === 0 ? 'surface' : 'block' + i]
-                var height = values['height' + i]
-                if (i > layers) {
-                    if (block !== undefined || height !== undefined) return [t('dim_seed.invalid')]
-                    continue
+            var seed = /** @type {any} */ (global)
+            var core = seed.dimSeedCore(item)
+            var values = seed.readDimSeed(item)
+            var biome = values.biome || (core === 'continent' ? null : 'minecraft:plains')
+            var biomeName = biome ? t('biome.' + biome.replace(':', '.')) : t('dim_seed.biome.natural')
+            var result = []
+            if (core === 'flat') {
+                var layers = values.layers || 3
+                result.push(t('dim_seed.profile', String(layers), biomeName))
+                var defaults = ['grass_block', 'dirt', 'stone', 'deepslate', 'stone', 'stone']
+                var heights = [1, 4, 32, 64, 16, 16]
+                for (var i = 0; i < defaults.length; i++) {
+                    var block = values[i === 0 ? 'surface' : 'block' + i]
+                    var height = values['height' + i]
+                    if (i > layers) {
+                        if (block !== undefined || height !== undefined) return [t('dim_seed.invalid')]
+                        continue
+                    }
+                    var stack = Item.of(block || 'minecraft:' + defaults[i])
+                    if (stack.isEmpty()) return [t('dim_seed.invalid')]
+                    result.push(t('dim_seed.stratum', t('dim_seed.layer.' + i), stack.getHoverName(), String(height || heights[i])))
                 }
-                if (block && !/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(block)) return [t('dim_seed.invalid')]
-                var stack = Item.of(block || 'minecraft:' + defaults[i])
-                if (stack.isEmpty()) return [t('dim_seed.invalid')]
-                result.push(t('dim_seed.stratum', t('dim_seed.layer.' + i), stack.getHoverName(), String(height || heights[i])))
+            } else {
+                result.push(t('dim_seed.terrain_profile', t('dim_seed.core.' + core), biomeName))
+                var samples = ['surface', 'body', 'ore']
+                for (var i = 0; i < samples.length; i++) {
+                    var field = samples[i]
+                    if (!values[field]) continue
+                    var stack = Item.of(values[field])
+                    if (stack.isEmpty()) return [t('dim_seed.invalid')]
+                    result.push(t('dim_seed.' + field, stack.getHoverName()))
+                }
+                ;['natural_ores', 'dungeons', 'village', 'coliseum'].forEach(field => {
+                    if (values[field]) result.push(t('dim_seed.' + field))
+                })
+                ;['attempts', 'size', 'density', 'sea_level'].forEach(field => {
+                    if (values[field]) result.push(t('dim_seed.' + field, String(values[field])))
+                })
             }
             if (values.mavity) result.push(t('dim_seed.mavity.' + values.mavity))
             if (values.time_scale) result.push(t('dim_seed.time.' + values.time_scale))

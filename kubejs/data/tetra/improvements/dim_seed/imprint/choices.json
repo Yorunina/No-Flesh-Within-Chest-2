@@ -18,5 +18,25 @@
   {
     "key": "seed_biome",
     "level": 5
+  },
+  {
+    "key": "seed_dungeons",
+    "level": 1
+  },
+  {
+    "key": "seed_village",
+    "level": 1
+  },
+  {
+    "key": "seed_coliseum",
+    "level": 1
+  },
+  {
+    "key": "seed_density",
+    "level": 1
+  },
+  {
+    "key": "seed_density",
+    "level": 2
   }
 ]
