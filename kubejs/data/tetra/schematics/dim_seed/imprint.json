@@ -1,0 +1,44 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/imprint"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureX": 16,
+    "textureY": 0
+  },
+  "requirement": {
+    "type": "tetra:and",
+    "requirements": [
+      {
+        "type": "tetra:not",
+        "requirement": {
+          "type": "tetra:module",
+          "module": "dim_seed/imprint"
+        }
+      },
+      {
+        "type": "tetrajs:other_module",
+        "slot": "dim_seed/embryo",
+        "requirement": {
+          "type": "tetra:module",
+          "module": "dim_seed/embryo"
+        }
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "minecraft:vine"
+        ],
+        "count": 1
+      },
+      "moduleKey": "dim_seed/imprint",
+      "moduleVariant": "seed/single"
+    }
+  ]
+}

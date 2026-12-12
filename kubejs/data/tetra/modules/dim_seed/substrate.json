@@ -1,0 +1,26 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/substrate"
+  ],
+  "type": "tetra:basic_major_module",
+  "improvements": [
+    "tetra:dim_seed/substrate/"
+  ],
+  "variants": [
+    {
+      "key": "seed/layered",
+      "durability": 0,
+      "integrity": 0,
+      "glyph": {
+        "textureX": 32,
+        "textureY": 32
+      },
+      "models": [
+        {
+          "location": "tetra:item/module/dim_seed/substrate"
+        }
+      ]
+    }
+  ]
+}

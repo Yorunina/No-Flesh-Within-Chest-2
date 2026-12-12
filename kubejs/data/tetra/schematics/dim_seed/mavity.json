@@ -1,0 +1,73 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/factor"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "glyph": {
+    "textureX": 64,
+    "textureY": 32
+  },
+  "requirement": {
+    "type": "tetra:module",
+    "module": "dim_seed/factor"
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "minecraft:phantom_membrane"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_mavity": 1
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:feather"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_mavity": 2
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:iron_block"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_mavity": 3
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:obsidian"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_mavity": 4
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:paper"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_mavity": 1
+      }
+    }
+  ]
+}

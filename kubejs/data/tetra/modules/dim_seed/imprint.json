@@ -1,0 +1,26 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/imprint"
+  ],
+  "type": "tetra:basic_major_module",
+  "improvements": [
+    "tetra:dim_seed/imprint/"
+  ],
+  "variants": [
+    {
+      "key": "seed/single",
+      "durability": 0,
+      "integrity": 0,
+      "glyph": {
+        "textureX": 16,
+        "textureY": 32
+      },
+      "models": [
+        {
+          "location": "tetra:item/module/dim_seed/imprint"
+        }
+      ]
+    }
+  ]
+}

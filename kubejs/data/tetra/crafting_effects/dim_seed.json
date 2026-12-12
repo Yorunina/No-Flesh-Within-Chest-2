@@ -1,0 +1,95 @@
+{
+  "replace": true,
+  "requirement": {
+    "type": "tetra:or",
+    "requirements": [
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/substrate"
+      },
+      {
+        "type": "tetra:and",
+        "requirements": [
+          {
+            "type": "tetra:slot",
+            "slot": "dim_seed/substrate"
+          },
+          {
+            "type": "tetra:schematic",
+            "schematic": "remove"
+          }
+        ]
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/retract1"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/surface"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/height1"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/block1"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/height2"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/block2"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/height3"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/block3"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/height4"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/block4"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/height5"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/block5"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/biome"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/mavity"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/time_scale"
+      },
+      {
+        "type": "tetra:schematic",
+        "schematic": "dim_seed/color"
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "type": "tetrajs:custom",
+      "key": "dim_seed"
+    }
+  ]
+}

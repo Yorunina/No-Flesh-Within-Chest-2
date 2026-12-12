@@ -1,0 +1,84 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/embryo"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "glyph": {
+    "textureX": 16,
+    "textureY": 16
+  },
+  "requirement": {
+    "type": "tetra:module",
+    "module": "dim_seed/embryo"
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "minecraft:flint"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_height1": 1
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:quartz"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_height1": 2
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:copper_ingot"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_height1": 3
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:iron_ingot"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_height1": 4
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:gold_ingot"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_height1": 5
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:paper"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_height1": 1
+      }
+    }
+  ]
+}

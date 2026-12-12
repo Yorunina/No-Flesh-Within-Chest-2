@@ -1,0 +1,51 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/factor"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "glyph": {
+    "textureX": 80,
+    "textureY": 32
+  },
+  "requirement": {
+    "type": "tetra:module",
+    "module": "dim_seed/factor"
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "minecraft:clock"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_time_scale": 1
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:glowstone_dust"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_time_scale": 2
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:paper"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_time_scale": 1
+      }
+    }
+  ]
+}

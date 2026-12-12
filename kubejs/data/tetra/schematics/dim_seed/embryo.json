@@ -1,0 +1,31 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/embryo"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureX": 0,
+    "textureY": 0
+  },
+  "requirement": {
+    "type": "tetra:not",
+    "requirement": {
+      "type": "tetra:module",
+      "module": "dim_seed/embryo"
+    }
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "minecraft:wheat_seeds"
+        ],
+        "count": 1
+      },
+      "moduleKey": "dim_seed/embryo",
+      "moduleVariant": "seed/flat"
+    }
+  ]
+}

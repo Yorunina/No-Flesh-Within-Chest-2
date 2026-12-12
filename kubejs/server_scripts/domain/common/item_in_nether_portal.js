@@ -44,6 +44,23 @@ InfinityEvents.itemInPortal(event => {
     if (level.isClientSide()) return
     const itemId = String(itemStack.getId())
     const pos = event.getPos()
+    if (itemId === 'kubejs:dim_seed') {
+        var failure = 'dim_seed.failed'
+        try {
+            var values = /** @type {any} */ (global).readDimSeed(itemStack)
+            if (itemStack.getCount() === 1 && DimensionDefinitionAssembler.createPortal(/** @type {any} */ (level), pos, 'dim_seed/flat', values)) {
+                itemEntity.discard()
+                return
+            }
+        } catch (error) {
+            failure = 'dim_seed.invalid'
+            console.warn('Dimension seed rejected: ' + error)
+        }
+        itemEntity.setPortalCooldown(100)
+        var owner = itemEntity.getOwner()
+        if (owner && owner.isPlayer()) owner.tell(/** @type {any} */ (Text.translatable(failure)))
+        return
+    }
     if (itemStack.is('kubejs:key_to_infinity')) {
         let nameString = GetInfinityKeyDim(itemStack)
         itemEntity.remove('changed_dimension')

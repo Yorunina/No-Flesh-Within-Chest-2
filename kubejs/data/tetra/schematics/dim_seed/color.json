@@ -1,0 +1,51 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/factor"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "glyph": {
+    "textureX": 96,
+    "textureY": 32
+  },
+  "requirement": {
+    "type": "tetra:module",
+    "module": "dim_seed/factor"
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "minecraft:red_dye"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_color": 1
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:yellow_dye"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_color": 2
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:paper"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_color": 1
+      }
+    }
+  ]
+}

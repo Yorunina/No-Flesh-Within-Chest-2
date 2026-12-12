@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "kubejs:key_to_infinity"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    }
+  ],
+  "result": {
+    "item": "kubejs:dim_seed",
+    "count": 1,
+    "nbt": {
+      "dim_seed/embryo": "dim_seed/embryo",
+      "dim_seed/embryo_material": "seed/flat"
+    }
+  }
+}

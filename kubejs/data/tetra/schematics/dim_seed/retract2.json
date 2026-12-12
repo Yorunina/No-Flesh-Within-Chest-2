@@ -1,0 +1,55 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/embryo"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "glyph": {
+    "textureX": 112,
+    "textureY": 0
+  },
+  "requirement": {
+    "type": "tetra:and",
+    "requirements": [
+      {
+        "type": "tetra:module",
+        "module": "dim_seed/embryo"
+      },
+      {
+        "type": "tetrajs:all_improvement",
+        "improvement": "seed_layers",
+        "level": 2
+      },
+      {
+        "type": "tetra:not",
+        "requirement": {
+          "type": "tetrajs:all_improvement",
+          "improvement": "seed_height5",
+          "level": 0
+        }
+      },
+      {
+        "type": "tetra:not",
+        "requirement": {
+          "type": "tetrajs:all_improvement",
+          "improvement": "seed_block5",
+          "level": 0
+        }
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "minecraft:paper"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_layers": 1
+      }
+    }
+  ]
+}

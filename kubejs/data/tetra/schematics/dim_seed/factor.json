@@ -1,0 +1,44 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/factor"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureX": 48,
+    "textureY": 0
+  },
+  "requirement": {
+    "type": "tetra:and",
+    "requirements": [
+      {
+        "type": "tetra:not",
+        "requirement": {
+          "type": "tetra:module",
+          "module": "dim_seed/factor"
+        }
+      },
+      {
+        "type": "tetrajs:other_module",
+        "slot": "dim_seed/embryo",
+        "requirement": {
+          "type": "tetra:module",
+          "module": "dim_seed/embryo"
+        }
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "minecraft:echo_shard"
+        ],
+        "count": 1
+      },
+      "moduleKey": "dim_seed/factor",
+      "moduleVariant": "seed/environment"
+    }
+  ]
+}

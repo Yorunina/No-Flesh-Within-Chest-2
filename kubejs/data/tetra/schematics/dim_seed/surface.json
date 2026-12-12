@@ -1,0 +1,38 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/substrate"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "glyph": {
+    "textureX": 0,
+    "textureY": 16
+  },
+  "requirement": {
+    "type": "tetra:module",
+    "module": "dim_seed/substrate"
+  },
+  "outcomes": [
+    {
+      "material": {
+        "tag": "kubejs:dimension_surface_blocks",
+        "count": 1
+      },
+      "improvements": {
+        "seed_surface": 1
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:paper"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_surface": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "replace": true,
+  "slots": [
+    "dim_seed/imprint"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "glyph": {
+    "textureX": 48,
+    "textureY": 32
+  },
+  "requirement": {
+    "type": "tetra:module",
+    "module": "dim_seed/imprint"
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "minecraft:wheat"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_biome": 1
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:cactus"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_biome": 2
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:oak_sapling"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_biome": 3
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:cherry_sapling"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_biome": 4
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:red_mushroom"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_biome": 5
+      }
+    },
+    {
+      "material": {
+        "items": [
+          "minecraft:paper"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "seed_biome": 1
+      }
+    }
+  ]
+}
