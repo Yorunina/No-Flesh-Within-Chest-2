@@ -5,9 +5,11 @@
   ],
   "materialSlotCount": 1,
   "displayType": "minor",
+  "rarity": "hone",
   "glyph": {
-    "textureX": 32,
-    "textureY": 32
+    "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
+    "textureX": 80,
+    "textureY": 16
   },
   "requirement": {
     "type": "tetra:and",

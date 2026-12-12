@@ -4,10 +4,12 @@
     "dim_seed/factor"
   ],
   "materialSlotCount": 1,
-  "displayType": "minor",
+  "displayType": "improvement",
+  "rarity": "hone",
   "glyph": {
-    "textureX": 80,
-    "textureY": 32
+    "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
+    "textureX": 128,
+    "textureY": 0
   },
   "requirement": {
     "type": "tetra:module",

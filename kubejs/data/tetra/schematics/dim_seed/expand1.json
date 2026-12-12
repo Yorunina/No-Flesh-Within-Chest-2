@@ -4,8 +4,10 @@
     "dim_seed/embryo"
   ],
   "materialSlotCount": 1,
-  "displayType": "minor",
+  "displayType": "improvement",
+  "rarity": "temporary",
   "glyph": {
+    "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
     "textureX": 64,
     "textureY": 0
   },

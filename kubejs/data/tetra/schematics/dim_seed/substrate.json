@@ -6,6 +6,7 @@
   "materialSlotCount": 1,
   "displayType": "major",
   "glyph": {
+    "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
     "textureX": 32,
     "textureY": 0
   },

@@ -4,10 +4,12 @@
     "dim_seed/imprint"
   ],
   "materialSlotCount": 1,
-  "displayType": "minor",
+  "displayType": "improvement",
+  "rarity": "hone",
   "glyph": {
-    "textureX": 48,
-    "textureY": 32
+    "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
+    "textureX": 96,
+    "textureY": 0
   },
   "requirement": {
     "type": "tetra:module",

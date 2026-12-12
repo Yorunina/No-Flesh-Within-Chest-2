@@ -2,10 +2,10 @@
 StartupEvents.registry('item', event => {
     event.create('kubejs:dim_seed', 'TetraJS:BaseModularItem')
         .tjs$isCanHone(false)
-        .tjs$addMajorSlot('dim_seed/embryo', -18, -18, true)
-        .tjs$addMajorSlot('dim_seed/imprint', 18, -18, false)
-        .tjs$addMajorSlot('dim_seed/substrate', -18, 18, false)
-        .tjs$addMajorSlot('dim_seed/factor', 18, 18, false)
+        .tjs$addMajorSlot('dim_seed/embryo', -14, 0, true)
+        .tjs$addMajorSlot('dim_seed/imprint', 4, 0, false)
+        .tjs$addMajorSlot('dim_seed/substrate', -14, 18, false)
+        .tjs$addMajorSlot('dim_seed/factor', 4, 18, false)
 })
 
 /** @type {Record<string, string>} */

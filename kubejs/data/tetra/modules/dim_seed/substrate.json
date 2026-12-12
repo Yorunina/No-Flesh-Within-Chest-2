@@ -13,8 +13,9 @@
       "durability": 0,
       "integrity": 0,
       "glyph": {
+        "textureLocation": "tetra:textures/gui/dim_seed_glyph.png",
         "textureX": 32,
-        "textureY": 32
+        "textureY": 0
       },
       "models": [
         {
