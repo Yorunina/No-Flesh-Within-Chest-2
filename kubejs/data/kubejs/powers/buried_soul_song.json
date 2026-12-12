@@ -1,0 +1,14 @@
+{
+    "type": "chestcavity:init_chest_cavity",
+    "inventory_type": "kubejs:dead_undead",
+    "organs": [
+        {"slot": 0, "item": "kubejs:rotten_rib"},
+        {"slot": 2, "item": "kubejs:rotten_spine"},
+        {"slot": 4, "item": "kubejs:rotten_rib"},
+        {"slot": 6, "item": "kubejs:rotten_rib"},
+        {"slot": 8, "item": "kubejs:soul_cage"},
+        {"slot": 10, "item": "kubejs:rotten_rib"},
+        {"slot": 12, "item": "kubejs:rotten_rib"},
+        {"slot": 14, "item": "kubejs:rotten_rib"}
+    ]
+}

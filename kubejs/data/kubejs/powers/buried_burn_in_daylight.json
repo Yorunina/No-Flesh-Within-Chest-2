@@ -1,0 +1,17 @@
+{
+    "type": "apoli:burn",
+    "burn_duration": 6,
+    "condition": {
+        "type": "apoli:and",
+        "conditions": [
+            {
+                "type": "apoli:exposed_to_sun"
+            },
+            {
+                "type": "apoli:invisible",
+                "inverted": true
+            }
+        ]
+    },
+    "interval": 20
+}

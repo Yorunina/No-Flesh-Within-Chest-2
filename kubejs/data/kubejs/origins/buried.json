@@ -2,11 +2,14 @@
     "powers": [
         "kubejs:buried_no_regen",
         "kubejs:buried_no_hunger",
+        "kubejs:buried_burn_in_daylight",
         "kubejs:buried_no_poison",
         "kubejs:buried_no_drowning",
-        "origins:burn_in_daylight"
+        "kubejs:buried_soul_song",
+        "kubejs:buried_lock"
     ],
     "icon": {
+        "texture": "kubejs:textures/gui/origin/buried.png",
         "item": "kubejs:soul_cage"
     },
     "impact": 3,
