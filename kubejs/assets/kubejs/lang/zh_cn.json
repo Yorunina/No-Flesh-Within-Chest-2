@@ -1809,6 +1809,8 @@
     "power.kubejs.buried_no_poison.description": "你免疫中毒效果；已有的中毒效果不会被清除。",
     "power.kubejs.buried_no_drowning.name": "不会溺死",
     "power.kubejs.buried_no_drowning.description": "你在水下不会消耗氧气。",
+    "power.kubejs.prevent_chest_cavity_replacement.name": "胸腔固化",
+    "power.kubejs.prevent_chest_cavity_replacement.description": "手术盒和胸腔注射器无法替换你的胸腔。",
     "_comment.status_msg": "状态信息",
     "status_msg.chestcavity.chestopener.fail.obstructed": "无法对穿戴护甲的目标开胸",
     "status_msg.chestcavity.chestopener.fail.healthy": "无法对过于健康的目标开胸",

@@ -29,6 +29,7 @@ function RegistryChestCavityInjection(typeName, typeLocation) {
             .use((level, player, hand) => {
                 if (player instanceof $DeployerFakePlayer) return false
                 if (level.isClientSide()) return true
+                if (!ChestCavityUtils.canReplaceChestCavity(player, player.getItemInHand(hand))) return false
                 if (player.isPlayer()) player.triggerAnimation('kubejs:inject_animation', 3.25, 'linear', true, true)
                 return true
             })
@@ -38,7 +39,8 @@ function RegistryChestCavityInjection(typeName, typeLocation) {
                 return itemstack
             })
             .finishUsing((itemstack, level, entity) => {
-                if (level.isClientSide()) return Item.empty
+                if (level.isClientSide()) return itemstack
+                if (!ChestCavityUtils.canReplaceChestCavity(entity, itemstack)) return itemstack
                 entity.chestCavityInstance.setInventoryType(typeLocation)
                 return Item.empty
             })

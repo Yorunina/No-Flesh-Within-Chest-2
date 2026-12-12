@@ -1810,6 +1810,8 @@
     "power.kubejs.buried_no_poison.description": "You are immune to Poison; existing Poison effects are not removed.",
     "power.kubejs.buried_no_drowning.name": "Undrownable",
     "power.kubejs.buried_no_drowning.description": "You do not consume oxygen underwater.",
+    "power.kubejs.prevent_chest_cavity_replacement.name": "Fixed Chest Cavity",
+    "power.kubejs.prevent_chest_cavity_replacement.description": "Surgical boxes and chest cavity injections cannot replace your chest cavity.",
     "_comment.status_msg": "Status messages",
     "status_msg.chestcavity.chestopener.fail.obstructed": "Cannot chest-open a target wearing armor",
     "status_msg.chestcavity.chestopener.fail.healthy": "Cannot chest-open a target that is too healthy",
