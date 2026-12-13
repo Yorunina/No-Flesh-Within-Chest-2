@@ -11,6 +11,7 @@ StartupEvents.registry('item', event => {
 /** @type {Record<string, string>} */
 const DimSeedVariants = { imprint: 'single', substrate: 'layered', factor: 'environment' }
 const DimSeedCores = ['flat', 'continent', 'islands']
+const DimSeedIslandTweaks = ['island_scale', 'island_density', 'island_thickness', 'island_spread']
 const DimSeedOreLimits = [12, 16, 20, 24, 28, 32]
 /** @type {Record<string, {slot: string, steps: number, base: number}>} */
 const DimSeedTweaks = {
@@ -84,17 +85,23 @@ function ReadDimSeed(stack) {
         if (!key.startsWith('dim_seed/')) return
         var pair = key.substring(9).split(':seed_')
         var name = pair[0]
+        var field = pair[1]
         if (name.endsWith('_tweak')) {
-            var tweak = DimSeedTweaks[pair[1]]
-            if (pair.length !== 2 || !tweak || name !== tweak.slot + '_tweak' || !tag.contains(key, 3)
-                || Math.abs(tag.getInt(key)) > tweak.steps) throw new Error('Invalid tweak: ' + key)
-            tweaks[pair[1]] = tag.getInt(key)
+            if (pair.length !== 2 || !tag.contains(key, 3)) throw new Error('Invalid tweak: ' + key)
+            var step = tag.getInt(key)
+            if (DimSeedIslandTweaks.indexOf(field) >= 0) {
+                if (core !== 'islands' || name !== 'embryo_tweak' || Math.abs(step) > 4) throw new Error('Invalid tweak: ' + key)
+                result[field] = step
+                return
+            }
+            var tweak = DimSeedTweaks[field]
+            if (!tweak || name !== tweak.slot + '_tweak' || Math.abs(step) > tweak.steps) throw new Error('Invalid tweak: ' + key)
+            tweaks[field] = step
             return
         }
         var module = pair.length === 1 ? name.replace(/_material$/, '') : name
         if ((module !== 'embryo' && !Object.prototype.hasOwnProperty.call(DimSeedVariants, module)) || pair.length > 2) throw new Error('Invalid slot: ' + key)
         if (pair.length === 1) return
-        var field = pair[1]
         var level = tag.getInt(key)
         var values = core === 'continent' && name === 'embryo' && field === 'sea_level' ? DimSeedSeaLevel
             : (DimSeedCommonChoices[name] || {})[field] || (terrain[name] || {})[field]
@@ -158,6 +165,7 @@ TetraCustomCraftingEffect.register('dim_seed', ctx => {
         Object.keys(DimSeedTweaks).forEach(field => {
             if ('dim_seed/' + DimSeedTweaks[field].slot === slot) tag.remove(slot + '_tweak:seed_' + field)
         })
+        if (slot === 'dim_seed/embryo') DimSeedIslandTweaks.forEach(field => tag.remove(slot + '_tweak:seed_' + field))
         if (slot === 'dim_seed/substrate') tag.remove('dim_seed_blocks')
         if (!replaceCore) return
     }

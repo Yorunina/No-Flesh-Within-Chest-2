@@ -28,6 +28,14 @@ ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:dim_seed')
                 }
             } else {
                 result.push(t('dim_seed.terrain_profile', t('dim_seed.core.' + core), biomeName))
+                if (core === 'islands') {
+                    ;['island_scale', 'island_density', 'island_thickness', 'island_spread'].forEach(field => {
+                        var step = values[field] || 0
+                        var label = t('tetra.tweak.seed_' + field + '.label')
+                        result.push(step === 0 ? t('dim_seed.island_step.default', label)
+                            : t('dim_seed.island_step', label, step > 0 ? '+' + step : String(step)))
+                    })
+                }
                 var samples = ['surface', 'body', 'ore']
                 for (var i = 0; i < samples.length; i++) {
                     var field = samples[i]

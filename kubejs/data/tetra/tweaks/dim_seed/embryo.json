@@ -4,5 +4,9 @@
   {"improvement": "seed_height2", "key": "seed_height2", "steps": 16, "properties": {}},
   {"improvement": "seed_height3", "key": "seed_height3", "steps": 16, "properties": {}},
   {"improvement": "seed_height4", "key": "seed_height4", "steps": 16, "properties": {}},
-  {"improvement": "seed_height5", "key": "seed_height5", "steps": 16, "properties": {}}
+  {"improvement": "seed_height5", "key": "seed_height5", "steps": 16, "properties": {}},
+  {"variant": "seed/islands", "key": "seed_island_scale", "steps": 4, "properties": {}},
+  {"variant": "seed/islands", "key": "seed_island_density", "steps": 4, "properties": {}},
+  {"variant": "seed/islands", "key": "seed_island_thickness", "steps": 4, "properties": {}},
+  {"variant": "seed/islands", "key": "seed_island_spread", "steps": 4, "properties": {}}
 ]

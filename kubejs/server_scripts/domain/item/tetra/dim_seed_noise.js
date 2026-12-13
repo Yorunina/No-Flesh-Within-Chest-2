@@ -18,6 +18,33 @@
         }
     }
 
+    /** @param {Record<string, number>} values */
+    function islandDensity(values) {
+        /** @param {any} a @param {any} b */
+        function add(a, b) { return { type: 'minecraft:add', argument1: a, argument2: b } }
+        /** @param {number} factor @param {any} field */
+        function mul(factor, field) { return { type: 'minecraft:mul', argument1: factor, argument2: field } }
+        /** @param {any} field @param {number} limit */
+        function clamp(field, limit) { return { type: 'minecraft:clamp', input: field, min: -limit, max: limit } }
+        /** @param {string} id @param {number} scale */
+        function horizontal(id, scale) {
+            return { type: 'minecraft:cache_2d', argument: { type: 'minecraft:noise', noise: id, xz_scale: scale, y_scale: 0 } }
+        }
+
+        var scale = 256 / (96 * Math.pow(2, values.island_scale / 4))
+        var threshold = 0.16 - 0.032 * values.island_density
+        var thickness = 13 + 2 * values.island_thickness
+        var spread = 10 * (4 + values.island_spread)
+        var footprint = clamp(mul(3, add(-threshold, horizontal('minecraft:pillar_rareness', scale))), 1)
+        var shift = mul(spread, clamp(horizontal('minecraft:cave_layer', scale / 3), 0.65))
+        var height = { type: 'minecraft:y_clamped_gradient', from_y: 0, to_y: 256, from_value: -112, to_value: 144 }
+        var distance = { type: 'minecraft:abs', argument: { type: 'minecraft:half_negative', argument: add(height, shift) } }
+        var detail = clamp(mul(0.45, 'minecraft:end/base_3d_noise'), 0.22)
+        var shape = add(add(footprint, detail), mul(-1 / thickness, distance))
+        var density = { type: 'minecraft:interpolated', argument: { type: 'minecraft:blend_density', argument: shape } }
+        return { type: 'minecraft:squeeze', argument: mul(0.64, density) }
+    }
+
     /** @param {boolean} islands */
     function registerTerrain(islands) {
         /** @type {Record<string, DimensionParameterSpec>} */
@@ -30,7 +57,13 @@
             dungeons: enabled, village: enabled, coliseum: enabled, density: { type: 'integer', enum: [1, 2] },
             mavity: shared.mavity, time_scale: shared.time_scale, color: shared.color
         }
-        if (!islands) parameters.sea_level = { type: 'integer', min: 32, max: 96 }
+        if (islands) {
+            var step = { type: 'integer', min: -4, max: 4, default: 0 }
+            parameters.island_scale = step
+            parameters.island_density = step
+            parameters.island_thickness = step
+            parameters.island_spread = step
+        } else parameters.sea_level = { type: 'integer', min: 32, max: 96 }
         RegisterDimensionDefinitionModel(new DimensionDefinitionModel({
             id: islands ? 'dim_seed/islands' : 'dim_seed/continent',
             dimension: { type: 'minecraft:overworld', generator: { type: 'minecraft:noise' } },
@@ -52,6 +85,7 @@
                     settings.default_fluid = { Name: 'minecraft:air' }
                     settings.sea_level = 0
                     settings.aquifers_enabled = false
+                    settings.noise_router.final_density = islandDensity(values)
                 } else if (values.sea_level) settings.sea_level = values.sea_level
                 if (values.body) {
                     settings.default_block = { Name: values.body }
