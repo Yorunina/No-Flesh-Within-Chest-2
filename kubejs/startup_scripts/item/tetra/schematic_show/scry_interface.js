@@ -3,11 +3,11 @@ TetraCustomRequirement.register('scry_interface', ctx => {
     const player = ctx.player
     const level = ctx.world
     const stack = ctx.targetStack
-    
+
     if (!level || level.isClientSide()) {
         if (AStagesClient.serverAndPlayerHasStage('ftb_genesis_process_done')) return true
     } else {
-        if (AStages.serverAndPlayerHasStage(player, 'ftb_genesis_process_done')) return true
+        if (AStages.serverAndPlayerHasStage('ftb_genesis_process_done', player)) return true
     }
     /**@type {Internal.ModularItem} */
     const modularItem = stack.getItem()
