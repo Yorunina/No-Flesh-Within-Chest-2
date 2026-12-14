@@ -1,11 +1,14 @@
 // priority: 500
 StartupEvents.registry('item', event => {
-    event.create('kubejs:dim_seed', 'TetraJS:BaseModularItem')
+    var seed = event.create('kubejs:dim_seed', 'TetraJS:BaseModularItem')
         .tjs$isCanHone(false)
         .tjs$addMajorSlot('dim_seed/embryo', -14, 0, true)
         .tjs$addMajorSlot('dim_seed/imprint', 4, 0, false)
         .tjs$addMajorSlot('dim_seed/substrate', -14, 18, false)
         .tjs$addMajorSlot('dim_seed/factor', 4, 18, false)
+    // 旧版 Tetra JS 仍可注册全部槽位，仅缺少无模块时的图标和名称兜底。
+    var display = /** @type {{ tjs$emptyModel?: (model: string) => void }} */ (seed)
+    if (display.tjs$emptyModel) display.tjs$emptyModel('kubejs:item/dim_seed_empty')
 })
 
 /** @type {Record<string, string>} */

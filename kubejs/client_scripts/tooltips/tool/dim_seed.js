@@ -1,7 +1,23 @@
 // priority: 800
-ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:dim_seed')
-    .addDefault(Text.translatable('dim_seed.intro').gray())
-    .addShift((text, item) => {
+ItemEvents.tooltip(tooltip => {
+    tooltip.addAdvanced('kubejs:dim_seed', (item, advanced, text) => {
+        if (!tooltip.isShift()) {
+            text.add(1, Text.translatable('dim_seed.intro').gray())
+            return
+        }
+        // Shift 展示实际参数；Ctrl + Shift 保留 Tetra 原生模块与改良等级。
+        if (tooltip.isCtrl()) return
+        var lines = getSeedDetails(item)
+        if (!lines) {
+            text.add(1, Text.translatable('dim_seed.invalid'))
+            return
+        }
+        var modular = /** @type {Internal.ModularItem} */ (item.getItem())
+        text.removeAll(modular.getPartsTooltip(item))
+        text.addAll(1, lines)
+    })
+
+    function getSeedDetails(item) {
         var t = Text.translatable
         try {
             var seed = /** @type {any} */ (global)
@@ -19,11 +35,11 @@ ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:dim_seed')
                     var block = values[i === 0 ? 'surface' : 'block' + i]
                     var height = values['height' + i]
                     if (i > layers) {
-                        if (block !== undefined || height !== undefined) return [t('dim_seed.invalid')]
+                        if (block !== undefined || height !== undefined) return null
                         continue
                     }
                     var stack = Item.of(block || 'minecraft:' + defaults[i])
-                    if (stack.isEmpty()) return [t('dim_seed.invalid')]
+                    if (stack.isEmpty()) return null
                     result.push(t('dim_seed.stratum', t('dim_seed.layer.' + i), stack.getHoverName(), String(height || heights[i])))
                 }
             } else {
@@ -41,12 +57,14 @@ ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:dim_seed')
                     var field = samples[i]
                     if (!values[field]) continue
                     var stack = Item.of(values[field])
-                    if (stack.isEmpty()) return [t('dim_seed.invalid')]
+                    if (stack.isEmpty()) return null
                     result.push(t('dim_seed.' + field, stack.getHoverName()))
                 }
-                ;['natural_ores', 'dungeons', 'village', 'coliseum'].forEach(field => {
-                    if (values[field]) result.push(t('dim_seed.' + field))
-                })
+                var features = ['natural_ores', 'dungeons', 'village', 'coliseum']
+                    .filter(field => values[field]).map(field => t('dim_seed.' + field))
+                for (var i = 0; i < features.length; i += 2) {
+                    result.push(JoinWithSeparator(' · ', features.slice(i, i + 2)))
+                }
                 if (values.ore) {
                     result.push(t('dim_seed.attempts', String(values.attempts === undefined ? 8 : values.attempts)))
                     result.push(t('dim_seed.size', String(values.size === undefined ? 8 : values.size)))
@@ -55,16 +73,19 @@ ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:dim_seed')
                     if (values[field]) result.push(t('dim_seed.' + field, String(values[field])))
                 })
             }
+            /** @type {Internal.MutableComponent[]} */
+            var environment = []
             ;['mavity', 'time_scale'].forEach(field => {
                 if (values[field] === undefined) return
                 var multiplier = Number(Number(values[field]).toPrecision(12))
-                result.push(t('dim_seed.' + field, String(multiplier)))
+                environment.push(t('dim_seed.' + field, String(multiplier)))
             })
+            if (environment.length) result.push(JoinWithSeparator(' · ', environment))
             if (values.color !== undefined) result.push(t('dim_seed.color.' + values.color))
             result.push(t('dim_seed.use').gray())
             return result
         } catch (error) {
-            return [t('dim_seed.invalid')]
+            return null
         }
-    })
-)
+    }
+})
