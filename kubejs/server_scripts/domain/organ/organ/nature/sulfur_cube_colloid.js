@@ -17,7 +17,9 @@ function SulfurCubeColloidBlockRightClicked(customData, event, organItem, organI
     if (event.hand != 'main_hand') return
     if (!player.mainHandItem.isEmpty()) return
     let state = block.getBlockState()
-    let blockSummon = block instanceof $AbstractSkullBlock ? new $AnimHeadSummon(level, state, new $CompoundTag()) : new $AnimBlockSummon(level, state)
+    let blockSummon = state.getBlock() instanceof $AbstractSkullBlock
+        ? new $AnimHeadSummon(level, state, block.entity.saveWithoutMetadata())
+        : new $AnimBlockSummon(level, state)
     blockSummon.setColor(player.getTeamColor())
     blockSummon.setPos(block.getPos())
     blockSummon.setTicksLeft(20 * 300)
@@ -25,7 +27,7 @@ function SulfurCubeColloidBlockRightClicked(customData, event, organItem, organI
     blockSummon.setTame(true)
     blockSummon.tame(player)
     blockSummon.setOwnerID(player.getUuid())
-    level.addFreshEntity(blockSummon)
+    if (!level.addFreshEntity(blockSummon)) return
     level.removeBlock(block.getPos(), false)
 }
 

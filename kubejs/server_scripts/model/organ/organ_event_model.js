@@ -45,7 +45,7 @@ OrganEventModel.prototype = {
         let slotMap = ccInstance.getListenerMap(this.eventId)
         if (slotMap && slotMap.size() > 0) {
             let strategyFuncList = []
-            const onlyEffectMap = new Map()
+            let onlyEffectMap = new Map()
             slotMap.forEach((slotIndex, slotType) => {
                 let curItem = ccInv.getStackInSlot(slotIndex)
                 if (!curItem || curItem.isEmpty()) return
