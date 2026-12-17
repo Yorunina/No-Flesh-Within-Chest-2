@@ -5,9 +5,37 @@
     if (!flat) throw new Error('Missing flat seed definition')
     var shared = flat.getParameters()
     var enabled = { type: 'integer', enum: [1] }
-    /** @type {Record<string, string>} */
-    var sites = /** @type {any} */ (global).dimSeedStructures
     var oreCount = { type: 'integer', min: 8, max: 32 }
+
+    var seed = /** @type {any} */ (global)
+    /** @param {Internal.MinecraftServer} server */
+    function refreshImprints(server) {
+        var sites = new $CompoundTag()
+        var registries = server.registryAccess()
+        var structures = registries.registryOrThrow($Registries.STRUCTURE)
+        registries.registryOrThrow($Registries.STRUCTURE_SET).forEach(set => {
+            set.structures().forEach(entry => {
+                var id = structures.getKey(entry.structure().value())
+                if (id) sites.putBoolean(String(id), true)
+            })
+        })
+        var biomes = new $CompoundTag()
+        registries.registryOrThrow($Registries.BIOME).keySet().forEach(id => biomes.putBoolean(String(id), true))
+        if (sites.equals(seed.getDimSeedSites()) && biomes.equals(seed.getDimSeedBiomes())) return
+        seed.setDimSeedSites(sites)
+        seed.setDimSeedBiomes(biomes)
+        server.getPlayerList().getPlayers().forEach(syncImprints)
+    }
+    /** @param {Player|Internal.ServerPlayer} player */
+    function syncImprints(player) {
+        player.sendData('dim_seed_sites', seed.getDimSeedSites())
+        player.sendData('dim_seed_biomes', seed.getDimSeedBiomes())
+    }
+    ServerEvents.loaded(event => refreshImprints(event.server))
+    LevelEvents.loaded(event => {
+        if (event.server.isReady() && String(event.level.dimension).startsWith('infinity:')) refreshImprints(event.server)
+    })
+    PlayerEvents.loggedIn(event => syncImprints(event.player))
 
     /** @param {any} rule @param {string} body */
     function replaceRock(rule, body) {
@@ -47,19 +75,41 @@
         return { type: 'minecraft:squeeze', argument: mul(0.64, density) }
     }
 
+    /** @param {any} router @param {string[]} ids @param {number} step */
+    function compositeBiomes(router, ids, step) {
+        var scale = 0.5 * Math.pow(2, -step / 2)
+        /** @param {string} noise */
+        function climate(noise) {
+            return { type: 'minecraft:cache_2d', argument: { type: 'minecraft:noise', noise: noise, xz_scale: scale, y_scale: 0 } }
+        }
+        router.temperature = climate('minecraft:surface')
+        router.vegetation = climate('minecraft:surface_secondary')
+        // 沿温湿度平面的单位圆均分，避免群系越多，首尾两项占地越大。
+        var angleStep = 2 * Math.acos(-1) / ids.length
+        var entries = ids.map((id, i) => {
+            if (ids.indexOf(id) !== i) throw new Error('Duplicate biome: ' + id)
+            var angle = angleStep * i
+            return { biome: id, parameters: {
+                temperature: Math.cos(angle), humidity: Math.sin(angle),
+                continentalness: 0, erosion: 0, depth: 0, weirdness: 0, offset: 0
+            } }
+        })
+        return { type: 'minecraft:multi_noise', biomes: entries }
+    }
+
     /** @param {boolean} islands */
     function registerTerrain(islands) {
         /** @type {Record<string, DimensionParameterSpec>} */
         var parameters = {
-            biome: { type: 'biome', enum: shared.biome.enum },
+            biome: { type: 'biome' }, biomes: { type: 'resource_list' },
+            biome_scale: { type: 'integer', min: -4, max: 4, default: 0 },
             surface: { type: 'block', tag: shared.surface.tag },
             body: { type: 'block', tag: 'kubejs:dimension_body_blocks' },
             ore: { type: 'block', tag: 'kubejs:dimension_ore_blocks' },
             natural_ores: enabled, attempts: oreCount, size: oreCount,
-            dungeons: enabled, density: { type: 'integer', enum: [1, 2] },
+            structures: shared.structures, density: shared.density, dungeons: enabled,
             mavity: shared.mavity, time_scale: shared.time_scale, color: shared.color
         }
-        Object.keys(sites).forEach(field => parameters[field] = enabled)
         if (islands) {
             var step = { type: 'integer', min: -4, max: 4, default: 0 }
             parameters.island_scale = step
@@ -74,13 +124,16 @@
             /** @param {any} draft @param {any} values @param {any} context */
             validate: function (draft, values, context) {
                 if (!values.ore && (values.attempts || values.size)) throw new Error('Missing ore sample')
-                var structures = Object.keys(sites).filter(field => values[field]).map(field => sites[field])
+                var structures = values.structures || []
                 if (values.density && !structures.length) throw new Error('Missing structure')
                 var generator = draft.dimension.generator
-                generator.biome_source = values.biome || islands
-                    ? { type: 'minecraft:fixed', biome: values.biome || 'minecraft:plains' }
-                    : { type: 'minecraft:multi_noise', preset: 'minecraft:overworld' }
                 var settings = JSON.parse(String(/** @type {any} */ (InfinityPortalCreator).seedNoiseSettings(context.server, islands)))
+                var biomes = values.biomes || []
+                if (values.biome && biomes.length) throw new Error('Conflicting biome imprints')
+                var biome = values.biome || biomes[0]
+                if (biomes.length > 1) generator.biome_source = compositeBiomes(settings.noise_router, biomes, values.biome_scale)
+                else if (biome || islands) generator.biome_source = { type: 'minecraft:fixed', biome: biome || 'minecraft:plains' }
+                else generator.biome_source = { type: 'minecraft:multi_noise', preset: 'minecraft:overworld' }
                 settings.ore_veins_enabled = !islands && !!values.natural_ores
                 if (islands) {
                     settings.default_fluid = { Name: 'minecraft:air' }

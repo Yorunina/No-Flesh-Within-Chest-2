@@ -17,7 +17,8 @@
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:module",
-          "module": "dim_seed/imprint"
+          "module": "dim_seed/imprint",
+          "variant": "seed/single"
         }
       },
       {

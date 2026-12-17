@@ -71,16 +71,7 @@
         "seed_biome": 5
       }
     },
-    {
-      "material": {
-        "items": [
-          "minecraft:paper"
-        ],
-        "count": 1
-      },
-      "improvements": {
-        "seed_biome": 1
-      }
-    }
+    {"material": {"items": ["exposure:photograph", "exposure:aged_photograph"], "count": 1}, "improvements": {"seed_biome_photo": 1}},
+    {"material": {"items": ["minecraft:paper"], "count": 1}, "improvements": {}}
   ]
 }

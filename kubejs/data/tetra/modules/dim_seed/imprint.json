@@ -7,6 +7,7 @@
   "improvements": [
     "tetra:dim_seed/imprint/"
   ],
+  "tweakKey": "tetra:dim_seed/imprint",
   "variants": [
     {
       "key": "seed/single",
@@ -22,6 +23,13 @@
           "location": "tetra:item/module/dim_seed/imprint"
         }
       ]
+    },
+    {
+      "key": "seed/composite",
+      "durability": 0,
+      "integrity": 0,
+      "glyph": {"textureLocation": "tetra:textures/gui/dim_seed_glyph.png", "textureX": 112, "textureY": 32},
+      "models": [{"location": "tetra:item/module/dim_seed/imprint"}]
     }
   ]
 }

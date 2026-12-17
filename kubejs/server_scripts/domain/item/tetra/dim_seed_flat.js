@@ -50,12 +50,13 @@
         surface: { type: 'block', tag: 'kubejs:dimension_surface_blocks', default: defaultSurface },
         biome: {
             type: 'biome', default: defaultBiome,
-            enum: [defaultBiome, 'minecraft:desert', 'minecraft:forest', 'minecraft:cherry_grove', 'minecraft:mushroom_fields'],
             /** @param {any} draft @param {string} value */
             apply: function (draft, value) {
                 draft.dimension.generator.settings.biome = value
             }
         },
+        structures: { type: 'resource_list' },
+        density: { type: 'integer', enum: [1, 2] },
         mavity: {
             type: 'number', min: 0.1, max: 2,
             /** @param {any} draft @param {number} value */
@@ -99,6 +100,16 @@
                 }
             }
         },
-        parameters: parameters
+        parameters: parameters,
+        /** @param {any} draft @param {any} values */
+        validate: function (draft, values) {
+            if (values.density && !values.structures) throw new Error('Missing structure')
+            if (values.structures) {
+                draft.options.seed_worldgen = {
+                    natural_ores: false, dungeons: false,
+                    structures: values.structures, density: 1 + (values.density || 0)
+                }
+            }
+        }
     }))
 })()

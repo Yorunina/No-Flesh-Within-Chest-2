@@ -1,4 +1,12 @@
 // priority: 800
+NetworkEvents.dataReceived('dim_seed_sites', event => {
+    ;(/** @type {any} */ (global)).setDimSeedSites(event.data)
+})
+
+NetworkEvents.dataReceived('dim_seed_biomes', event => {
+    ;(/** @type {any} */ (global)).setDimSeedBiomes(event.data)
+})
+
 ItemEvents.tooltip(tooltip => {
     var t = Text.translatable
     const violet = Color.of('#d5b3ff')
@@ -9,13 +17,25 @@ ItemEvents.tooltip(tooltip => {
 
     /** @param {string[]} fields */
     function sites(fields) {
-        var names = fields.map(field => t('dim_seed.' + field).white())
-        return t('dim_seed.structures', JoinWithSeparator(' · ', names).color(label)).color(violet)
+        return t('dim_seed.structures', namesOf('structure', fields)).color(violet)
+    }
+
+    /** @param {string} type @param {string[]} fields */
+    function namesOf(type, fields) {
+        var names = fields.slice(0, 3).map(id => {
+            var key = type + '.' + id.replace(/[:/]/g, '.')
+            var name = String(t(key).getString())
+            return Text.of(name === key ? id : name.replace(/^\[[^\]]+\]\s*/, '')).white()
+        })
+        if (fields.length > names.length) names.push(Text.of('+' + (fields.length - names.length)).color(mint))
+        return JoinWithSeparator(' · ', names).color(label)
     }
 
     tooltip.addAdvanced(['exposure:photograph', 'exposure:aged_photograph'], (item, advanced, text) => {
         var fields = seed.readDimSeedPhoto(item)
         text.add(1, fields.length ? sites(fields) : t('dim_seed.no_structures').gray())
+        var biome = seed.readDimSeedPhotoBiome(item)
+        if (biome) text.add(1, t('dim_seed.biome.photo', namesOf('biome', [biome])).color(violet))
     })
 
     tooltip.addAdvanced('kubejs:dim_seed', (item, advanced, text) => {
@@ -58,8 +78,10 @@ ItemEvents.tooltip(tooltip => {
         try {
             var core = seed.dimSeedCore(item)
             var values = seed.readDimSeed(item)
-            var biome = values.biome || (core === 'continent' ? null : 'minecraft:plains')
-            var biomeName = biome ? t('biome.' + biome.replace(':', '.')) : t('dim_seed.biome.natural')
+            var biomes = values.biomes || []
+            var biome = values.biome || biomes[0] || (core === 'continent' ? null : 'minecraft:plains')
+            var biomeName = biome ? namesOf('biome', [biome]) : t('dim_seed.biome.natural')
+            if (biomes.length > 1) biomeName = t('dim_seed.biome.count', number(biomes.length))
             var title = [t('dim_seed.core.' + core).color(violet)]
             var layers = values.layers || 3
             if (core === 'flat') title.push(t('dim_seed.layers', String(layers)).color(violet))
@@ -87,6 +109,10 @@ ItemEvents.tooltip(tooltip => {
                     detail(t('dim_seed.stratum', t('dim_seed.layer.' + i), number(padding + depth), stack.getHoverName().copy().white()))
                 }
             } else {
+                if (biomes.length > 1) {
+                    detail(namesOf('biome', biomes))
+                    detail(t('dim_seed.biome.scale', number(values.biome_scale || 0)))
+                }
                 if (core === 'islands') {
                     var fields = ['island_scale', 'island_density', 'island_thickness', 'island_spread']
                     if (fields.some(field => values[field])) {
@@ -118,10 +144,9 @@ ItemEvents.tooltip(tooltip => {
                 var features = ['natural_ores', 'dungeons']
                     .filter(field => values[field]).map(field => t('dim_seed.' + field).white())
                 if (features.length) result.push(t('dim_seed.features', JoinWithSeparator(' · ', features).color(label)).color(violet))
-                var fields = Object.keys(seed.dimSeedStructures).filter(field => values[field])
-                if (fields.length) result.push(sites(fields))
-                if (values.density) detail(t('dim_seed.density', number(values.density)))
             }
+            if (values.structures) result.push(sites(values.structures))
+            if (values.density) detail(t('dim_seed.density', number(values.density)))
             /** @type {Internal.MutableComponent[]} */
             var environment = []
             ;['mavity', 'time_scale'].forEach(field => {

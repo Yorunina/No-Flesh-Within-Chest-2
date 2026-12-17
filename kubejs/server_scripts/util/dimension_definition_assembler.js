@@ -7,6 +7,7 @@ const DimensionDefinitionAssembler = (function () {
         dimension_type: true,
         status_effect: true,
         resource: true,
+        resource_list: true,
         integer: true,
         number: true,
         boolean: true,
@@ -393,6 +394,10 @@ const DimensionDefinitionAssembler = (function () {
         } else if (paramType === 'resource') {
             if (!isResourceId(value)) {
                 throw new Error('Invalid resource id for parameter ' + name + ': ' + value)
+            }
+        } else if (paramType === 'resource_list') {
+            if (!Array.isArray(value) || !value.length || !value.every(isResourceId)) {
+                throw new Error('Invalid resource list for parameter ' + name)
             }
         } else if (paramType === 'block') {
             validateBlockId(value, definition.tag, context, 'parameter ' + name, false)

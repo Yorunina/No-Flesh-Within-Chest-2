@@ -20,7 +20,15 @@
     "level": 5
   },
   {
+    "key": "seed_biome_photo",
+    "level": 1
+  },
+  {
     "key": "seed_dungeons",
+    "level": 1
+  },
+  {
+    "key": "seed_structures",
     "level": 1
   },
   {

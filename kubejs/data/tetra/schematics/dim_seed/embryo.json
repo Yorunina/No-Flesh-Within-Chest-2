@@ -11,12 +11,13 @@
     "textureY": 0
   },
   "requirement": {
-    "type": "tetra:not",
-    "requirement": {
-      "type": "tetra:module",
-      "module": "dim_seed/embryo",
-      "variant": "seed/flat"
-    }
+    "type": "tetra:and",
+    "requirements": [
+      {"type": "tetra:not", "requirement": {"type": "tetra:module", "module": "dim_seed/embryo", "variant": "seed/flat"}},
+      {"type": "tetrajs:other_module", "slot": "dim_seed/imprint", "requirement": {
+        "type": "tetra:not", "requirement": {"type": "tetra:module", "module": "dim_seed/imprint", "variant": "seed/composite"}
+      }}
+    ]
   },
   "outcomes": [
     {

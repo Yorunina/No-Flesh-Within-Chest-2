@@ -30,9 +30,11 @@ const DimSeedTweaks = {
     time_scale: { slot: 'factor', steps: 10, base: 1 }
 }
 const DimSeedHeights = [4, 8, 16, 32, 64]
+// 与 biome 图纸的 seed_biome 等级一一对应。
+const DimSeedBiomeItems = ['minecraft:wheat', 'minecraft:cactus', 'minecraft:oak_sapling', 'minecraft:cherry_sapling', 'minecraft:red_mushroom']
 /** @type {Record<string, Record<string, (number|string)[]>>} */
 const DimSeedCommonChoices = {
-    imprint: { biome: ['minecraft:plains', 'minecraft:desert', 'minecraft:forest', 'minecraft:cherry_grove', 'minecraft:mushroom_fields'] },
+    imprint: { biome: ['minecraft:plains', 'minecraft:desert', 'minecraft:forest', 'minecraft:cherry_grove', 'minecraft:mushroom_fields'], biome_photo: [1], structures: [1], density: [1, 2] },
     substrate: { surface: [] },
     factor: { mavity: [0.1, 0.4, 1.5, 2], time_scale: [0.5, 2], color: [16711680, 16766720] }
 }
@@ -46,16 +48,19 @@ const DimSeedFlatChoices = {
 }
 /** @type {Record<string, Record<string, (number|string)[]>>} */
 const DimSeedTerrainChoices = {
-    imprint: { dungeons: [1], density: [1, 2] },
+    imprint: { dungeons: [1] },
     substrate: { body: [], ore: [], natural_ores: [1], attempts: DimSeedOreLimits, size: DimSeedOreLimits }
 }
 const DimSeedSeaLevel = [32, 96]
 /** @type {Record<string, string>} */
-const DimSeedStructures = {
+const DimSeedLegacyStructures = {
     village: 'minecraft:village_plains', coliseum: 'dungeons_arise:coliseum', mansion: 'minecraft:mansion'
 }
-const DimSeedStructureFields = Object.keys(DimSeedStructures)
-DimSeedStructureFields.forEach(field => DimSeedTerrainChoices.imprint[field] = [1])
+const DimSeedStructureFields = Object.keys(DimSeedLegacyStructures)
+DimSeedStructureFields.forEach(field => DimSeedCommonChoices.imprint[field] = [1])
+const DimSeedStringTag = Java.loadClass('net.minecraft.nbt.StringTag')
+let DimSeedSites = new $CompoundTag()
+let DimSeedBiomes = new $CompoundTag()
 const DimSeedBlockItem = Java.loadClass('net.minecraft.world.item.BlockItem')
 const DimSeedBlockRegistry = Java.loadClass('net.minecraftforge.registries.ForgeRegistries').BLOCKS
 
@@ -75,12 +80,15 @@ function ReadDimSeed(stack) {
     var core = ReadDimSeedCore(stack)
     var tag = stack.getOrCreateTag()
     var terrain = core === 'flat' ? DimSeedFlatChoices : DimSeedTerrainChoices
-    /** @type {Record<string, string|number>} */
+    /** @type {Record<string, string|number|string[]>} */
     var result = {}
+    var composite = String(tag.getString('dim_seed/imprint_material')) === 'seed/composite'
+    if (composite && core === 'flat') throw new Error('Composite imprint requires terrain')
     Object.keys(DimSeedVariants).forEach(name => {
         var slot = 'dim_seed/' + name
         if (!tag.contains(slot) && !tag.contains(slot + '_material')) return
-        if (String(tag.getString(slot)) !== slot || String(tag.getString(slot + '_material')) !== 'seed/' + DimSeedVariants[name]) {
+        var variant = name === 'imprint' && composite ? 'composite' : DimSeedVariants[name]
+        if (String(tag.getString(slot)) !== slot || String(tag.getString(slot + '_material')) !== 'seed/' + variant) {
             throw new Error('Invalid module: ' + name)
         }
     })
@@ -97,6 +105,11 @@ function ReadDimSeed(stack) {
         if (name.endsWith('_tweak')) {
             if (pair.length !== 2 || !tag.contains(key, 3)) throw new Error('Invalid tweak: ' + key)
             var step = tag.getInt(key)
+            if (field === 'biome_scale') {
+                if (!composite || name !== 'imprint_tweak' || Math.abs(step) > 4) throw new Error('Invalid tweak: ' + key)
+                result.biome_scale = step
+                return
+            }
             if (DimSeedIslandTweaks.indexOf(field) >= 0) {
                 if (core !== 'islands' || name !== 'embryo_tweak' || Math.abs(step) > 4) throw new Error('Invalid tweak: ' + key)
                 result[field] = step
@@ -130,7 +143,45 @@ function ReadDimSeed(stack) {
         if (!Array.isArray(values) || values.length !== 0 || !result[key]) throw new Error('Orphan block: ' + key)
     })
     if (!result.ore && (result.attempts || result.size)) throw new Error('Missing ore sample')
-    if (result.density && !DimSeedStructureFields.some(field => result[field])) throw new Error('Missing structure')
+    if (composite) {
+        if (result.biome || tag.contains('dim_seed_biome')) throw new Error('Unexpected single biome')
+        // getList(key, 8) 会把错误元素类型也读成空列表，先检查原始标签。
+        if (tag.contains('dim_seed_biomes') && !tag.contains('dim_seed_biomes', 9)) throw new Error('Invalid biome list')
+        var list = /** @type {Internal.ListTag} */ (/** @type {unknown} */ (tag.get('dim_seed_biomes')))
+        var count = list ? list.size() : 0
+        if (!!count !== !!result.biome_photo || (count && list.getElementType() !== 8)) throw new Error('Invalid biome imprint')
+        /** @type {string[]} */
+        var biomes = []
+        for (var b = 0; b < count; b++) {
+            var entry = String(list.getString(b))
+            if (!DimSeedBiomes.getBoolean(entry) || biomes.indexOf(entry) >= 0) throw new Error('Invalid biome: ' + entry)
+            biomes.push(entry)
+        }
+        if (biomes.length) result.biomes = biomes
+        delete result.biome_photo
+    } else if (tag.contains('dim_seed_biomes')) {
+        throw new Error('Unexpected composite biomes')
+    } else if (result.biome_photo || tag.contains('dim_seed_biome')) {
+        var biome = String(tag.getString('dim_seed_biome'))
+        if (!result.biome_photo || result.biome || !tag.contains('dim_seed_biome', 8) || !DimSeedBiomes.getBoolean(biome)) {
+            throw new Error('Invalid biome imprint')
+        }
+        result.biome = biome
+        delete result.biome_photo
+    }
+    var structures = DimSeedStructureFields.filter(field => result[field]).map(field => DimSeedLegacyStructures[field])
+    DimSeedStructureFields.forEach(field => delete result[field])
+    if (result.structures || tag.contains('dim_seed_structures')) {
+        var records = tag.getList('dim_seed_structures', 8)
+        if (!result.structures || !records.size()) throw new Error('Invalid structure imprint')
+        for (var i = 0; i < records.size(); i++) {
+            var id = String(records.getString(i))
+            if (!DimSeedSites.contains(id) || structures.indexOf(id) >= 0) throw new Error('Invalid structure: ' + id)
+            structures.push(id)
+        }
+    }
+    if (structures.length) result.structures = structures
+    else if (result.density) throw new Error('Missing structure')
     Object.keys(tweaks).forEach(field => {
         var limit = result[field]
         if (typeof limit !== 'number') throw new Error('Missing improvement: ' + field)
@@ -143,30 +194,94 @@ function ReadDimSeed(stack) {
 }
 
 /** @param {Internal.ItemStack} item */
+function DimSeedPhotoData(item) {
+    if (!item || !item.nbt) return null
+    var id = String(item.getId())
+    if (id !== 'exposure:photograph' && id !== 'exposure:aged_photograph') return null
+    return item.nbt.getCompound('photograph_frame').getCompound('extra_data')
+}
+
+/** @param {Internal.ItemStack} item */
+function ReadDimSeedPhotoBiome(item) {
+    var data = DimSeedPhotoData(item)
+    if (!data || !data.contains('biome', 8)) return ''
+    var id = String(data.getString('biome'))
+    return DimSeedBiomes.getBoolean(id) ? id : ''
+}
+
+/** @param {Internal.ItemStack} item */
 function ReadDimSeedPhoto(item) {
-    if (!item.nbt) return []
-    var records = item.nbt.getCompound('photograph_frame').getCompound('extra_data').getList('structures', 8)
+    var data = DimSeedPhotoData(item)
+    if (!data) return []
+    var records = data.getList('structures', 8)
     /** @type {string[]} */
     var ids = []
-    for (var i = 0; i < records.size(); i++) ids.push(String(records.getString(i)))
-    return DimSeedStructureFields.filter(field => ids.indexOf(DimSeedStructures[field]) >= 0)
+    for (var i = 0; i < records.size(); i++) {
+        var id = String(records.getString(i))
+        if (DimSeedSites.contains(id) && ids.indexOf(id) < 0) ids.push(id)
+    }
+    return ids
 }
 
 Object.assign(global, {
     readDimSeed: ReadDimSeed, dimSeedCore: ReadDimSeedCore,
-    dimSeedStructures: DimSeedStructures, readDimSeedPhoto: ReadDimSeedPhoto
+    readDimSeedPhoto: ReadDimSeedPhoto, readDimSeedPhotoBiome: ReadDimSeedPhotoBiome,
+    getDimSeedBiomes: () => DimSeedBiomes,
+    setDimSeedBiomes: /** @param {Internal.CompoundTag} biomes */ biomes => DimSeedBiomes = biomes,
+    getDimSeedSites: () => DimSeedSites,
+    setDimSeedSites: /** @param {Internal.CompoundTag} sites */ sites => DimSeedSites = sites
 })
 
 const DimSeedRequirement = /** @type {any} */ (TetraCustomRequirement)
-DimSeedRequirement.registerMaterial('dim_seed/structures', /** @param {Internal.ItemStack} stack @param {Internal.ItemStack} input */ (stack, input) => {
-    try {
-        var values = ReadDimSeed(stack)
-        if (ReadDimSeedCore(stack) === 'flat' || !stack.nbt.contains('dim_seed/imprint')) return false
-        if (String(input.getId()) === 'minecraft:paper') return DimSeedStructureFields.some(field => values[field])
-        return ReadDimSeedPhoto(input).some(field => !values[field])
-    } catch (error) {
-        return false
+// 图纸条件控制工作台可见性；实际扣料前也要检查种胚、印记及已有样本。
+/** @param {string} key @param {Internal.ItemStack} stack @param {Internal.ItemStack} input */
+function AcceptDimSeedMaterial(key, stack, input) {
+    if (!stack || String(stack.getId()) !== 'kubejs:dim_seed') return false
+    var tag = stack.nbt
+    // 层状图纸也负责从空白种子安装第一枚种胚。
+    if (key === 'embryo' && (!tag || !tag.contains('dim_seed/embryo'))) {
+        return !tag || (!tag.contains('dim_seed/imprint') && !tag.contains('dim_seed/imprint_material'))
     }
+    var values = ReadDimSeed(stack)
+    var flat = String(tag.getString('dim_seed/embryo_material')) === 'seed/flat'
+    var variant = String(tag.getString('dim_seed/imprint_material'))
+    var composite = variant === 'seed/composite'
+    if (key === 'embryo') return !flat && !composite
+    if (key === 'imprint') return variant !== 'seed/single'
+    if (key === 'composite') return !flat && !composite
+    if (!variant) return false
+
+    var id = String(input.getId())
+    var clear = id === 'minecraft:paper'
+    if (key === 'dungeons') return !flat && (clear ? !!values.dungeons : !values.dungeons)
+    if (key === 'density') {
+        if (!values.structures) return false
+        return clear ? !!values.density : values.density !== (id === 'minecraft:brick' ? 1 : 2)
+    }
+    if (key === 'structures') {
+        var ids = /** @type {string[]} */ (values.structures || [])
+        return clear ? ids.length > 0 : ReadDimSeedPhoto(input).some(site => ids.indexOf(site) < 0)
+    }
+    if (composite) {
+        var biomes = /** @type {string[]} */ (values.biomes || [])
+        if (clear) return biomes.length > 0
+        var entry = ReadDimSeedPhotoBiome(input)
+        return !!entry && biomes.indexOf(entry) < 0
+    }
+    if (clear) return !!values.biome
+    var index = DimSeedBiomeItems.indexOf(id)
+    var biome = index < 0 ? ReadDimSeedPhotoBiome(input) : DimSeedCommonChoices.imprint.biome[index]
+    return !!biome && biome !== values.biome
+}
+
+;['embryo', 'imprint', 'composite', 'biome', 'structures', 'density', 'dungeons'].forEach(key => {
+    DimSeedRequirement.registerMaterial('dim_seed/' + key, /** @param {Internal.ItemStack} stack @param {Internal.ItemStack} input */ (stack, input) => {
+        try {
+            return AcceptDimSeedMaterial(key, stack, input)
+        } catch (error) {
+            return false
+        }
+    })
 })
 
 /** @param {Internal.CompoundTag} tag @param {string} slot @param {string} field */
@@ -194,11 +309,19 @@ TetraCustomCraftingEffect.register('dim_seed', ctx => {
     var key = String(ctx.schematic().getKey())
     var slot = String(ctx.slot())
     var replaceCore = key === 'dim_seed/embryo' || key === 'dim_seed/continent' || key === 'dim_seed/islands'
-    if (key === 'remove' || key === slot || replaceCore) {
+    if (key === 'remove' || key === slot || key === 'dim_seed/composite' || replaceCore) {
         Object.keys(DimSeedTweaks).forEach(field => {
             if ('dim_seed/' + DimSeedTweaks[field].slot === slot) tag.remove(slot + '_tweak:seed_' + field)
         })
         if (slot === 'dim_seed/embryo') DimSeedIslandTweaks.forEach(field => tag.remove(slot + '_tweak:seed_' + field))
+        if (slot === 'dim_seed/imprint') {
+            tag.remove('dim_seed_biome')
+            tag.remove('dim_seed_biomes')
+            tag.remove(slot + '_tweak:seed_biome_scale')
+            tag.remove('dim_seed_structures')
+            Object.keys(DimSeedCommonChoices.imprint).forEach(field => ClearDimSeedChoice(tag, slot, field))
+            Object.keys(DimSeedTerrainChoices.imprint).forEach(field => ClearDimSeedChoice(tag, slot, field))
+        }
         if (slot === 'dim_seed/substrate') tag.remove('dim_seed_blocks')
         if (!replaceCore) return
     }
@@ -210,11 +333,44 @@ TetraCustomCraftingEffect.register('dim_seed', ctx => {
         var input = ctx.preMaterials()[0]
         var choices = DimSeedCommonChoices.substrate[field] || DimSeedFlatChoices.substrate[field] || DimSeedTerrainChoices.substrate[field]
         var blockField = slot === 'dim_seed/substrate' && Array.isArray(choices) && choices.length === 0
+        if (field === 'biome') {
+            var biome = ReadDimSeedPhotoBiome(input)
+            if (String(tag.getString(slot + '_material')) === 'seed/composite') {
+                if (!biome) {
+                    ClearDimSeedChoice(tag, slot, 'biome_photo')
+                    tag.remove('dim_seed_biomes')
+                } else {
+                    var biomes = tag.getList('dim_seed_biomes', 8)
+                    biomes.add(/** @type {any} */ (DimSeedStringTag.valueOf(biome)))
+                    tag.put('dim_seed_biomes', /** @type {any} */ (biomes))
+                }
+            } else if (biome) {
+                ClearDimSeedChoice(tag, slot, 'biome')
+                tag.putString('dim_seed_biome', biome)
+            } else {
+                ClearDimSeedChoice(tag, slot, 'biome_photo')
+                tag.remove('dim_seed_biome')
+                if (String(input.getId()) === 'minecraft:paper') ClearDimSeedChoice(tag, slot, 'biome')
+            }
+            return
+        }
         if (field === 'structures') {
             if (String(input.getId()) === 'minecraft:paper') {
+                tag.remove('dim_seed_structures')
                 DimSeedStructureFields.forEach(name => ClearDimSeedChoice(tag, slot, name))
+                ClearDimSeedChoice(tag, slot, 'structures')
                 ClearDimSeedChoice(tag, slot, 'density')
-            } else ReadDimSeedPhoto(input).forEach(name => tag.putInt(slot + ':seed_' + name, 1))
+            } else {
+                var ids = /** @type {string[]} */ (ReadDimSeed(stack).structures || [])
+                ReadDimSeedPhoto(input).forEach(id => {
+                    if (ids.indexOf(id) < 0) ids.push(id)
+                })
+                var records = new $ListTag()
+                ids.forEach(id => records.add(/** @type {any} */ (DimSeedStringTag.valueOf(id))))
+                DimSeedStructureFields.forEach(name => ClearDimSeedChoice(tag, slot, name))
+                tag.putInt(slot + ':seed_structures', 1)
+                tag.put('dim_seed_structures', /** @type {any} */ (records))
+            }
             return
         }
         if (String(input.getId()) === 'minecraft:paper') {

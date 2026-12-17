@@ -11,10 +11,7 @@
     "textureX": 88,
     "textureY": 32
   },
-  "requirement": {"type": "tetra:and", "requirements": [
-    {"type": "tetra:module", "module": "dim_seed/imprint"},
-    {"type": "tetrajs:other_module", "slot": "dim_seed/embryo", "requirement": {"type": "tetra:or", "requirements": [{"type": "tetra:module", "module": "dim_seed/embryo", "variant": "seed/continent"}, {"type": "tetra:module", "module": "dim_seed/embryo", "variant": "seed/islands"}]}}
-  ]},
+  "requirement": {"type": "tetra:module", "module": "dim_seed/imprint"},
   "outcomes": [
     {"material": {"items": ["exposure:photograph", "exposure:aged_photograph"], "count": 1}, "improvements": {}},
     {"material": {"items": ["minecraft:paper"], "count": 1}, "improvements": {}, "hidden": true}
