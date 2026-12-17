@@ -5,6 +5,19 @@ ItemEvents.tooltip(tooltip => {
     const mint = Color.of('#8de4d2')
     const label = Color.of('#afb2c4')
 
+    var seed = /** @type {any} */ (global)
+
+    /** @param {string[]} fields */
+    function sites(fields) {
+        var names = fields.map(field => t('dim_seed.' + field).white())
+        return t('dim_seed.structures', JoinWithSeparator(' · ', names).color(label)).color(violet)
+    }
+
+    tooltip.addAdvanced(['exposure:photograph', 'exposure:aged_photograph'], (item, advanced, text) => {
+        var fields = seed.readDimSeedPhoto(item)
+        text.add(1, fields.length ? sites(fields) : t('dim_seed.no_structures').gray())
+    })
+
     tooltip.addAdvanced('kubejs:dim_seed', (item, advanced, text) => {
         var details = tooltip.isShift()
         if (details && tooltip.isCtrl()) return
@@ -43,7 +56,6 @@ ItemEvents.tooltip(tooltip => {
     /** @param {Internal.ItemStack} item @param {boolean} details */
     function getSeedDetails(item, details) {
         try {
-            var seed = /** @type {any} */ (global)
             var core = seed.dimSeedCore(item)
             var values = seed.readDimSeed(item)
             var biome = values.biome || (core === 'continent' ? null : 'minecraft:plains')
@@ -103,9 +115,11 @@ ItemEvents.tooltip(tooltip => {
                     result.push(t('dim_seed.ore', ore.getHoverName().copy().white()).color(violet))
                     detail(t('dim_seed.ore_rate', number(values.attempts || 8), number(values.size || 8)))
                 }
-                var features = ['natural_ores', 'dungeons', 'village', 'coliseum']
+                var features = ['natural_ores', 'dungeons']
                     .filter(field => values[field]).map(field => t('dim_seed.' + field).white())
                 if (features.length) result.push(t('dim_seed.features', JoinWithSeparator(' · ', features).color(label)).color(violet))
+                var fields = Object.keys(seed.dimSeedStructures).filter(field => values[field])
+                if (fields.length) result.push(sites(fields))
                 if (values.density) detail(t('dim_seed.density', number(values.density)))
             }
             /** @type {Internal.MutableComponent[]} */

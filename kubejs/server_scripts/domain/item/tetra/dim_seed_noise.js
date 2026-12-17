@@ -5,6 +5,8 @@
     if (!flat) throw new Error('Missing flat seed definition')
     var shared = flat.getParameters()
     var enabled = { type: 'integer', enum: [1] }
+    /** @type {Record<string, string>} */
+    var sites = /** @type {any} */ (global).dimSeedStructures
     var oreCount = { type: 'integer', min: 8, max: 32 }
 
     /** @param {any} rule @param {string} body */
@@ -54,9 +56,10 @@
             body: { type: 'block', tag: 'kubejs:dimension_body_blocks' },
             ore: { type: 'block', tag: 'kubejs:dimension_ore_blocks' },
             natural_ores: enabled, attempts: oreCount, size: oreCount,
-            dungeons: enabled, village: enabled, coliseum: enabled, density: { type: 'integer', enum: [1, 2] },
+            dungeons: enabled, density: { type: 'integer', enum: [1, 2] },
             mavity: shared.mavity, time_scale: shared.time_scale, color: shared.color
         }
+        Object.keys(sites).forEach(field => parameters[field] = enabled)
         if (islands) {
             var step = { type: 'integer', min: -4, max: 4, default: 0 }
             parameters.island_scale = step
@@ -71,9 +74,7 @@
             /** @param {any} draft @param {any} values @param {any} context */
             validate: function (draft, values, context) {
                 if (!values.ore && (values.attempts || values.size)) throw new Error('Missing ore sample')
-                var structures = []
-                if (values.village) structures.push('minecraft:village_plains')
-                if (values.coliseum) structures.push('dungeons_arise:coliseum')
+                var structures = Object.keys(sites).filter(field => values[field]).map(field => sites[field])
                 if (values.density && !structures.length) throw new Error('Missing structure')
                 var generator = draft.dimension.generator
                 generator.biome_source = values.biome || islands

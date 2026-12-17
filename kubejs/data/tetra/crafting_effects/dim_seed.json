@@ -13,8 +13,7 @@
       {"type": "tetra:schematic", "schematic": "dim_seed/attempts"},
       {"type": "tetra:schematic", "schematic": "dim_seed/size"},
       {"type": "tetra:schematic", "schematic": "dim_seed/dungeons"},
-      {"type": "tetra:schematic", "schematic": "dim_seed/village"},
-      {"type": "tetra:schematic", "schematic": "dim_seed/coliseum"},
+      {"type": "tetra:schematic", "schematic": "dim_seed/structures"},
       {"type": "tetra:schematic", "schematic": "dim_seed/density"},
       {
         "type": "tetra:schematic",

@@ -46,11 +46,16 @@ const DimSeedFlatChoices = {
 }
 /** @type {Record<string, Record<string, (number|string)[]>>} */
 const DimSeedTerrainChoices = {
-    imprint: { dungeons: [1], village: [1], coliseum: [1], density: [1, 2] },
+    imprint: { dungeons: [1], density: [1, 2] },
     substrate: { body: [], ore: [], natural_ores: [1], attempts: DimSeedOreLimits, size: DimSeedOreLimits }
 }
 const DimSeedSeaLevel = [32, 96]
-const DimSeedStructureFields = ['village', 'coliseum']
+/** @type {Record<string, string>} */
+const DimSeedStructures = {
+    village: 'minecraft:village_plains', coliseum: 'dungeons_arise:coliseum', mansion: 'minecraft:mansion'
+}
+const DimSeedStructureFields = Object.keys(DimSeedStructures)
+DimSeedStructureFields.forEach(field => DimSeedTerrainChoices.imprint[field] = [1])
 const DimSeedBlockItem = Java.loadClass('net.minecraft.world.item.BlockItem')
 const DimSeedBlockRegistry = Java.loadClass('net.minecraftforge.registries.ForgeRegistries').BLOCKS
 
@@ -137,7 +142,32 @@ function ReadDimSeed(stack) {
     return result
 }
 
-Object.assign(global, { readDimSeed: ReadDimSeed, dimSeedCore: ReadDimSeedCore })
+/** @param {Internal.ItemStack} item */
+function ReadDimSeedPhoto(item) {
+    if (!item.nbt) return []
+    var records = item.nbt.getCompound('photograph_frame').getCompound('extra_data').getList('structures', 8)
+    /** @type {string[]} */
+    var ids = []
+    for (var i = 0; i < records.size(); i++) ids.push(String(records.getString(i)))
+    return DimSeedStructureFields.filter(field => ids.indexOf(DimSeedStructures[field]) >= 0)
+}
+
+Object.assign(global, {
+    readDimSeed: ReadDimSeed, dimSeedCore: ReadDimSeedCore,
+    dimSeedStructures: DimSeedStructures, readDimSeedPhoto: ReadDimSeedPhoto
+})
+
+const DimSeedRequirement = /** @type {any} */ (TetraCustomRequirement)
+DimSeedRequirement.registerMaterial('dim_seed/structures', /** @param {Internal.ItemStack} stack @param {Internal.ItemStack} input */ (stack, input) => {
+    try {
+        var values = ReadDimSeed(stack)
+        if (ReadDimSeedCore(stack) === 'flat' || !stack.nbt.contains('dim_seed/imprint')) return false
+        if (String(input.getId()) === 'minecraft:paper') return DimSeedStructureFields.some(field => values[field])
+        return ReadDimSeedPhoto(input).some(field => !values[field])
+    } catch (error) {
+        return false
+    }
+})
 
 /** @param {Internal.CompoundTag} tag @param {string} slot @param {string} field */
 function ClearDimSeedChoice(tag, slot, field) {
@@ -180,14 +210,18 @@ TetraCustomCraftingEffect.register('dim_seed', ctx => {
         var input = ctx.preMaterials()[0]
         var choices = DimSeedCommonChoices.substrate[field] || DimSeedFlatChoices.substrate[field] || DimSeedTerrainChoices.substrate[field]
         var blockField = slot === 'dim_seed/substrate' && Array.isArray(choices) && choices.length === 0
+        if (field === 'structures') {
+            if (String(input.getId()) === 'minecraft:paper') {
+                DimSeedStructureFields.forEach(name => ClearDimSeedChoice(tag, slot, name))
+                ClearDimSeedChoice(tag, slot, 'density')
+            } else ReadDimSeedPhoto(input).forEach(name => tag.putInt(slot + ':seed_' + name, 1))
+            return
+        }
         if (String(input.getId()) === 'minecraft:paper') {
             ClearDimSeedChoice(tag, slot, field)
             if (field === 'ore') {
                 ClearDimSeedChoice(tag, slot, 'attempts')
                 ClearDimSeedChoice(tag, slot, 'size')
-            }
-            if (DimSeedStructureFields.indexOf(field) >= 0 && !DimSeedStructureFields.some(name => tag.contains(slot + ':seed_' + name))) {
-                tag.remove(slot + ':seed_density')
             }
             if (!blockField) return
             blocks.remove(field)
