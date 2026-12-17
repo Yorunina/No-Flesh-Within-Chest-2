@@ -1,7 +1,7 @@
 {
   "id": "ponderer:eternal_altar",
   "items": [
-    "kubejs:eternal_altar"
+    "mbd2:eternal_altar"
   ],
   "title": {
     "en_us": "Eternal Altar",
@@ -28,13 +28,12 @@
             0.44102365566946133
           ],
           "direction": "up",
-          "block": "kubejs:eternal_altar",
+          "block": "mbd2:eternal_altar",
           "blockPos": [
             0,
             0,
             0
           ],
-          "nbt": "{ForgeCaps:{\"astages:owners\":{owner:[I;-224672219,1723023954,-2042640788,-662891648]}},componentManager:{active:0b,data_component:{},fuel:0,items:[{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"input_auxiliary\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"input_awake\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"input_extractant\"}],maxFuel:0,radius:1},craftingManager:{phase:\"STARTING\",recipeProgressTime:0.0d,type:\"custommachinery:machine\"},machineID:\"kubejs:eternal_altar\",message:'{\"text\":\"\"}',ownerID:\"f29bc625-66b3-4252-863f-c66cd87d1380\",ownerName:'{\"text\":\"YoruNina\"}',status:\"idle\",x:0,y:0,z:0}",
           "whileSneaking": false,
           "enableNbt": true
         },
@@ -47,9 +46,7 @@
           "attachKeyFrame": true,
           "interfaceSlots": [
             {
-              "slotIndex": 37,
-              "slotX": 83,
-              "slotY": 58,
+              "slotIndex": 1,
               "ingredientId": "kubejs:gateways_awake_stone_1",
               "ingredientKind": "item"
             }
@@ -96,8 +93,8 @@
             "zh_cn": "这里就是阶级展示槽，控制怪物属性，阶级越高难度越高"
           },
           "point": [
-            0.926,
-            0.952,
+            0.8791,
+            0.5735,
             0.0
           ],
           "placeNearTarget": true
@@ -110,16 +107,12 @@
           "type": "change_interface_slot",
           "interfaceSlots": [
             {
-              "slotIndex": 36,
-              "slotX": 43,
-              "slotY": 19,
+              "slotIndex": 0,
               "ingredientId": "kubejs:gateways_auxiliary_material_1",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 38,
-              "slotX": 123,
-              "slotY": 19,
+              "slotIndex": 2,
               "ingredientId": "kubejs:gateways_extractant_material_1",
               "ingredientKind": "item"
             }
@@ -132,8 +125,8 @@
             "zh_cn": "在进度条结束前，你可以往其他两个槽位中补充萃取和辅助材料"
           },
           "point": [
-            0.017,
-            1.233,
+            0.0,
+            0.763,
             0.0
           ],
           "placeNearTarget": true
@@ -149,8 +142,8 @@
             "zh_cn": "辅助材料不会被消耗，可以用于修正祭坛类型和混乱度"
           },
           "point": [
-            -0.437,
-            0.937,
+            -0.4396,
+            0.7441,
             0.0
           ],
           "placeNearTarget": true
@@ -196,8 +189,8 @@
             "zh_cn": "萃取材料会消耗耐久度，增加门扉被压制后的战利品"
           },
           "point": [
-            0.432,
-            0.913,
+            0.4396,
+            0.7441,
             0.0
           ],
           "placeNearTarget": true

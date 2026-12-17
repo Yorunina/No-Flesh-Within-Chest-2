@@ -157,7 +157,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.sequenced_assembly(
         [
-            Item.of('kubejs:world_computer')
+            Item.of('mbd2:world_computer')
         ],
         'create:brass_block',
         [

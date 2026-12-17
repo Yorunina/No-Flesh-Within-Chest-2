@@ -353,7 +353,7 @@
 				""
 				"{ftbquests.chapter.2F127C50E2FDB1F0.quest61CC83511416B246.description5}"
 			]
-			icon: "kubejs:eternal_altar"
+			icon: "mbd2:eternal_altar"
 			id: "61CC83511416B246"
 			subtitle: "{ftbquests.chapter.2F127C50E2FDB1F0.quest61CC83511416B246.subtitle}"
 			tasks: [{

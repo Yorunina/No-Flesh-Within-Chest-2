@@ -2070,7 +2070,7 @@
 			subtitle: "{ftbquests.chapter.1E3D245239215530.quest56D4ED795F1CFC15.subtitle}"
 			tasks: [{
 				id: "31FD6E8596151559"
-				item: "kubejs:world_computer"
+				item: "mbd2:world_computer"
 				type: "item"
 			}]
 			title: "{ftbquests.chapter.1E3D245239215530.quest56D4ED795F1CFC15.title}"
@@ -2132,7 +2132,7 @@
 			shape: "circle"
 			subtitle: "{ftbquests.chapter.1E3D245239215530.quest7F2EB186A1EAC2AC.subtitle}"
 			tasks: [{
-				icon: "kubejs:world_computer"
+				icon: "mbd2:world_computer"
 				id: "174026B5CABD1263"
 				isServer: false
 				stage: "ftb_world_computer_1"
@@ -2359,7 +2359,7 @@
 				""
 				"{ftbquests.chapter.1E3D245239215530.quest133A28D884F01479.description4}"
 			]
-			icon: "kubejs:world_computer"
+			icon: "mbd2:world_computer"
 			id: "133A28D884F01479"
 			rewards: [
 				{

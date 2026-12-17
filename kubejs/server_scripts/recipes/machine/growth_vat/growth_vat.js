@@ -1,6 +1,6 @@
 // priority: 500
 /**
- * @param {Player} owner 
+ * @param {Player} owner
  */
 function IncrGrowthVatRuns(owner) {
     if (!owner) return
@@ -9,34 +9,46 @@ function IncrGrowthVatRuns(owner) {
 
 const GrowthVatOutputSlotsList = ['slot_1', 'slot_2', 'slot_3', 'slot_4', 'slot_5', 'slot_6']
 ServerEvents.recipes(event => {
-    event.recipes.custommachinery.custom_machine('kubejs:growth_vat', 900)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:growth_vat/r05', 'check', ctx => {
             const machine = ctx.getMachine()
-            let fluid = machine.getFluidStored('nutrient_solution')
-            if (fluid.getAmount() < 250) return ctx.error()
+            if (machine.getFluidAmount() < 250) return false
+            let fluid = Fluid.of(machine.getFluidId(), machine.getFluidAmount())
+            if (fluid.hasTag('kubejs:nutrients_fluid') && fluid.getAmount() >= 250) return ctx.success()
+            return ctx.error('')
+        })
+    MBDWork.on('mbd2:growth_vat/r05', 'finish', ctx => {
+            const machine = ctx.getMachine()
+            if (machine.getFluidAmount() < 250) return false
+            let fluid = Fluid.of(machine.getFluidId(), machine.getFluidAmount())
             GrowthVatOutputSlotsList.forEach(pSlotId => {
                 let item = machine.getItemStored(pSlotId)
                 if (!item || item.isEmpty()) return
                 UnformedTumorGrowth(machine, item, pSlotId)
             })
-            IncrGrowthVatRuns(machine.owner)
+            IncrGrowthVatRuns(machine.getOwner())
             machine.removeFluidFromTank('nutrient_solution', 250, false)
             return ctx.success()
         })
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:growth_vat",
+        duration: 900,
+        scripted: true,
+        priority: 95,
+        inputs: [{"slot": 3, "item": "kubejs:simple_culture_medium", "anyNbt": true, "consume": false}],
+        outputs: []
+    }).id('mbd2:growth_vat/r05')
+
+    MBDWork.on('mbd2:growth_vat/r06', 'check', ctx => {
             const machine = ctx.getMachine()
-            let fluid = machine.getFluidStored('nutrient_solution')
+            if (machine.getFluidAmount() < 250) return false
+            let fluid = Fluid.of(machine.getFluidId(), machine.getFluidAmount())
             if (fluid.hasTag('kubejs:nutrients_fluid') && fluid.getAmount() >= 250) return ctx.success()
             return ctx.error('')
         })
-        .requireItem('kubejs:simple_culture_medium', 'input_slot', false)
-        .resetOnError()
-
-    event.recipes.custommachinery.custom_machine('kubejs:growth_vat', 900)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:growth_vat/r06', 'finish', ctx => {
             const machine = ctx.getMachine()
-            let fluid = machine.getFluidStored('nutrient_solution')
-            if (fluid.getAmount() < 250) return ctx.error()
+            if (machine.getFluidAmount() < 250) return false
+            let fluid = Fluid.of(machine.getFluidId(), machine.getFluidAmount())
             GrowthVatOutputSlotsList.forEach(pSlotId => {
                 let item = machine.getItemStored(pSlotId)
                 if (!item || item.isEmpty()) {
@@ -45,49 +57,60 @@ ServerEvents.recipes(event => {
                     UnformedTumorGrowth(machine, item, pSlotId)
                 }
             })
-            IncrGrowthVatRuns(machine.owner)
+            IncrGrowthVatRuns(machine.getOwner())
             machine.removeFluidFromTank('nutrient_solution', 250, false)
             return ctx.success()
         })
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:growth_vat",
+        duration: 900,
+        scripted: true,
+        priority: 94,
+        inputs: [{"slot": 3, "item": "kubejs:culture_medium", "anyNbt": true, "consume": false}],
+        outputs: []
+    }).id('mbd2:growth_vat/r06')
+
+    MBDWork.on('mbd2:growth_vat/r07', 'check', ctx => {
             const machine = ctx.getMachine()
-            let fluid = machine.getFluidStored('nutrient_solution')
+            if (machine.getFluidAmount() < 250) return false
+            let fluid = Fluid.of(machine.getFluidId(), machine.getFluidAmount())
             if (fluid.hasTag('kubejs:nutrients_fluid') && fluid.getAmount() >= 250) return ctx.success()
             return ctx.error('')
         })
-        .requireItem('kubejs:culture_medium', 'input_slot', false)
-        .resetOnError()
-
-
-    event.recipes.custommachinery.custom_machine('kubejs:growth_vat', 900)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:growth_vat/r07', 'finish', ctx => {
             const machine = ctx.getMachine()
-            let fluid = machine.getFluidStored('nutrient_solution')
-            if (fluid.getAmount() < 250) return ctx.error()
+            if (machine.getFluidAmount() < 250) return false
+            let fluid = Fluid.of(machine.getFluidId(), machine.getFluidAmount())
             GrowthVatOutputSlotsList.forEach(pSlotId => {
                 let item = machine.getItemStored(pSlotId)
                 if (item && !item.isEmpty()) {
                     UnformedTumorMutationGrowth(machine, fluid, item, pSlotId)
                 }
             })
-            IncrGrowthVatRuns(machine.owner)
+            IncrGrowthVatRuns(machine.getOwner())
             machine.removeFluidFromTank('nutrient_solution', 250, false)
             return ctx.success()
         })
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:growth_vat",
+        duration: 900,
+        scripted: true,
+        priority: 93,
+        inputs: [{"slot": 3, "item": "kubejs:mutation_culture_medium", "anyNbt": true, "consume": false}],
+        outputs: []
+    }).id('mbd2:growth_vat/r07')
+
+    MBDWork.on('mbd2:growth_vat/r08', 'check', ctx => {
             const machine = ctx.getMachine()
-            let fluid = machine.getFluidStored('nutrient_solution')
+            if (machine.getFluidAmount() < 250) return false
+            let fluid = Fluid.of(machine.getFluidId(), machine.getFluidAmount())
             if (fluid.hasTag('kubejs:nutrients_fluid') && fluid.getAmount() >= 250) return ctx.success()
             return ctx.error('')
         })
-        .requireItem('kubejs:mutation_culture_medium', 'input_slot', false)
-        .resetOnError()
-
-    event.recipes.custommachinery.custom_machine('kubejs:growth_vat', 900)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:growth_vat/r08', 'finish', ctx => {
             const machine = ctx.getMachine()
-            let fluid = machine.getFluidStored('nutrient_solution')
-            if (fluid.getAmount() < 250) return ctx.error()
+            if (machine.getFluidAmount() < 250) return false
+            let fluid = Fluid.of(machine.getFluidId(), machine.getFluidAmount())
             /**@type {Internal.ItemStack[]} */
             let outputItems = []
             let emptySlots = []
@@ -108,25 +131,30 @@ ServerEvents.recipes(event => {
                     machine.setItemStored(pSlotId, pOutput)
                 }
             })
-            IncrGrowthVatRuns(machine.owner)
+            IncrGrowthVatRuns(machine.getOwner())
             machine.removeFluidFromTank('nutrient_solution', 250, false)
             return ctx.success()
         })
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:growth_vat",
+        duration: 900,
+        scripted: true,
+        priority: 92,
+        inputs: [{"slot": 3, "item": "kubejs:proliferation_culture_medium", "anyNbt": true, "consume": false}],
+        outputs: []
+    }).id('mbd2:growth_vat/r08')
+
+    MBDWork.on('mbd2:growth_vat/r09', 'check', ctx => {
             const machine = ctx.getMachine()
-            let fluid = machine.getFluidStored('nutrient_solution')
+            if (machine.getFluidAmount() < 250) return false
+            let fluid = Fluid.of(machine.getFluidId(), machine.getFluidAmount())
             if (fluid.hasTag('kubejs:nutrients_fluid') && fluid.getAmount() >= 250) return ctx.success()
             return ctx.error('')
         })
-        .requireItem('kubejs:proliferation_culture_medium', 'input_slot', false)
-        .resetOnError()
-
-
-    event.recipes.custommachinery.custom_machine('kubejs:growth_vat', 900)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:growth_vat/r09', 'finish', ctx => {
             const machine = ctx.getMachine()
-            let fluid = machine.getFluidStored('nutrient_solution')
-            if (fluid.getAmount() < 250) return ctx.error()
+            if (machine.getFluidAmount() < 250) return false
+            let fluid = Fluid.of(machine.getFluidId(), machine.getFluidAmount())
             let unformedTumorList = []
             GrowthVatOutputSlotsList.forEach(pSlotId => {
                 let item = machine.getItemStored(pSlotId)
@@ -135,16 +163,17 @@ ServerEvents.recipes(event => {
                 unformedTumorList.push({ item: item, slotId: pSlotId })
             })
             MixUnformedTumorAttri(machine, fluid, unformedTumorList)
-            IncrGrowthVatRuns(machine.owner)
+            IncrGrowthVatRuns(machine.getOwner())
             machine.removeFluidFromTank('nutrient_solution', 250, false)
             return ctx.success()
         })
-        .requireFunctionToStart(ctx => {
-            const machine = ctx.getMachine()
-            let fluid = machine.getFluidStored('nutrient_solution')
-            if (fluid.hasTag('kubejs:nutrients_fluid') && fluid.getAmount() >= 250) return ctx.success()
-            return ctx.error('')
-        })
-        .requireItem('kubejs:mixed_culture_medium', 'input_slot', false)
-        .resetOnError()
+    event.custom({
+        type: "mbd2:growth_vat",
+        duration: 900,
+        scripted: true,
+        priority: 91,
+        inputs: [{"slot": 3, "item": "kubejs:mixed_culture_medium", "anyNbt": true, "consume": false}],
+        outputs: []
+    }).id('mbd2:growth_vat/r09')
+
 })

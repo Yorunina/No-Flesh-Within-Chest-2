@@ -2,27 +2,7 @@
 const MantleEnergyExtractorMaxDepth = 10000
 ServerEvents.recipes(event => {
     // 低深度默认配方
-    event.recipes.custommachinery.custom_machine('kubejs:mantle_energy_extractor', 600)
-        .produceItem('kubejs:flame_fragment', 'output_flame')
-        .requireFunctionOnEnd(ctx => {
-            const machine = ctx.getMachine()
-            const data = machine.getData()
-            const depthBar = data.getInt('depth_bar')
-            data.putInt('depth_bar', Math.min(depthBar + 1, MantleEnergyExtractorMaxDepth))
-            const outputExtract = machine.getItemStored('output_extract')
-            const inputTarget = machine.getItemStored('input_target')
-            if (!validMantleInputTarget(inputTarget, depthBar)) return ctx.success()
-            let outputItem = inputTarget.withCount(1)
-            if (!outputExtract || outputExtract.isEmpty()) {
-                machine.setItemStored('output_extract', outputItem)
-            } else if (outputExtract.is(outputItem) && outputExtract.getCount() < outputItem.getMaxStackSize()) {
-                machine.setItemStored('output_extract', outputItem.withCount(Math.min(outputExtract.getCount() + 1, outputItem.getMaxStackSize())))
-            }
-            return ctx.success()
-        })
-        .requireSourcePerTick(8)
-        .requireSource(250)
-        .requireFunctionToStart(ctx => {
+    MBDWork.on('mbd2:mantle_energy_extractor/r10', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const block = ctx.getBlock()
@@ -31,6 +11,8 @@ ServerEvents.recipes(event => {
             const server = level.getServer()
             if (HadUnderEternalWinter(server)) return ctx.error('')
             let inputTarget = machine.getItemStored('input_target')
+            let secondary = machine.getItemStored('output_extract')
+            if (!secondary.isEmpty() && validMantleInputTarget(inputTarget, machine.getData().getInt('depth_bar')) && (!secondary.is(inputTarget) || secondary.getCount() >= secondary.getMaxStackSize())) return false
             if (inputTarget.is('kubejs:flame_crystal')) {
                 return ctx.error('')
             }
@@ -46,11 +28,59 @@ ServerEvents.recipes(event => {
             }
             return ctx.error('')
         })
-        .resetOnError()
+    MBDWork.on('mbd2:mantle_energy_extractor/r10', 'finish', ctx => {
+            const machine = ctx.getMachine()
+            const data = machine.getData()
+            const depthBar = data.getInt('depth_bar')
+            data.putInt('depth_bar', Math.min(depthBar + 1, MantleEnergyExtractorMaxDepth))
+            const outputExtract = machine.getItemStored('output_extract')
+            const inputTarget = machine.getItemStored('input_target')
+            if (!validMantleInputTarget(inputTarget, depthBar)) return ctx.success()
+            let outputItem = inputTarget.withCount(1)
+            if (!outputExtract || outputExtract.isEmpty()) {
+                machine.setItemStored('output_extract', outputItem)
+            } else if (outputExtract.is(outputItem) && outputExtract.getCount() < outputItem.getMaxStackSize()) {
+                machine.setItemStored('output_extract', outputItem.withCount(Math.min(outputExtract.getCount() + 1, outputItem.getMaxStackSize())))
+            }
+            return ctx.success()
+        })
+    event.custom({
+        type: "mbd2:mantle_energy_extractor",
+        duration: 600,
+        scripted: true,
+        priority: 90,
+        inputs: [],
+        outputs: [{"slot": 1, "item": "kubejs:flame_fragment"}],
+        sourcePerTick: 8,
+        sourceStart: 250
+    }).id('mbd2:mantle_energy_extractor/r10')
 
-    // 高深度钻取配方
-    event.recipes.custommachinery.custom_machine('kubejs:mantle_energy_extractor', 1200)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:mantle_energy_extractor/r11', 'check', ctx => {
+            const machine = ctx.getMachine()
+            const block = ctx.getBlock()
+            /**@type {Internal.ServerLevel} */
+            const level = block.getLevel()
+            const server = level.getServer()
+            if (HadUnderEternalWinter(server)) return ctx.error('')
+            let inputTarget = machine.getItemStored('input_target')
+            let secondary = machine.getItemStored('output_extract')
+            if (!secondary.isEmpty() && validMantleInputTarget(inputTarget, machine.getData().getInt('depth_bar'))) return false
+            if (inputTarget.is('kubejs:flame_crystal')) {
+                return ctx.error('')
+            }
+
+            const pos = block.getPos()
+            const biome = level.getBiome(pos).get()
+            const biomeTemp = biome.getTemperature(pos)
+            if (biomeTemp <= -0.5) return ctx.error('')
+
+            let crystal = machine.getItemStored('input_crystal')
+            if (crystal && crystal.is('kubejs:source_focus_crystal')) {
+                return ctx.success()
+            }
+            return ctx.error('')
+        })
+    MBDWork.on('mbd2:mantle_energy_extractor/r11', 'finish', ctx => {
             const machine = ctx.getMachine()
             let crystal = machine.getItemStored('input_crystal')
             if (!crystal || !crystal.is('kubejs:source_focus_crystal')) return ctx.error('')
@@ -63,7 +93,7 @@ ServerEvents.recipes(event => {
             const depthBar = Math.round(data.getFloat('depth_bar'))
             data.putInt('depth_bar', Math.min(depthBar + 200, MantleEnergyExtractorMaxDepth))
             if (Math.random() < 0.1) {
-                machine.setItemStored('input_crystal', 'kubejs:exhausted_source_focus_crystal')
+                machine.setItemStored('input_crystal', Item.of('kubejs:exhausted_source_focus_crystal'))
             }
             const biome = level.getBiome(pos).get()
             const biomeTemp = biome.getBaseTemperature()
@@ -84,18 +114,24 @@ ServerEvents.recipes(event => {
             }
             return ctx.success()
         })
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:mantle_energy_extractor",
+        duration: 1200,
+        scripted: true,
+        priority: 89,
+        inputs: [],
+        outputs: [{"slot": 1, "item": "kubejs:flame_crystal"}],
+        sourcePerTick: 16,
+        sourceStart: 1000
+    }).id('mbd2:mantle_energy_extractor/r11')
+
+    MBDWork.on('mbd2:mantle_energy_extractor/r12', 'check', ctx => {
             const machine = ctx.getMachine()
             const block = ctx.getBlock()
             /**@type {Internal.ServerLevel} */
             const level = block.getLevel()
-            const server = level.getServer()
-            if (HadUnderEternalWinter(server)) return ctx.error('')
-            let inputTarget = machine.getItemStored('input_target')
-            if (inputTarget.is('kubejs:flame_crystal')) {
-                return ctx.error('')
-            }
 
+            if (HadUnderEternalWinter(level.getServer())) return false
             const pos = block.getPos()
             const biome = level.getBiome(pos).get()
             const biomeTemp = biome.getTemperature(pos)
@@ -107,31 +143,7 @@ ServerEvents.recipes(event => {
             }
             return ctx.error('')
         })
-        .produceItem('kubejs:flame_crystal', 'output_flame')
-        .requireSourcePerTick(16)
-        .requireSource(1000)
-        .resetOnError()
-
-    // 深钻配方
-    event.recipes.custommachinery.custom_machine('kubejs:mantle_energy_extractor', 200)
-        .requireFunctionToStart(ctx => {
-            const machine = ctx.getMachine()
-            const block = ctx.getBlock()
-            /**@type {Internal.ServerLevel} */
-            const level = block.getLevel()
-
-            const pos = block.getPos()
-            const biome = level.getBiome(pos).get()
-            const biomeTemp = biome.getTemperature(pos)
-            if (biomeTemp <= -0.5) return ctx.error('')
-
-            let crystal = machine.getItemStored('input_crystal')
-            if (crystal && crystal.is('kubejs:source_focus_crystal')) {
-                return ctx.success()
-            }
-            return ctx.error('')
-        })
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:mantle_energy_extractor/r12', 'finish', ctx => {
             const machine = ctx.getMachine()
             const block = ctx.getBlock()
             /**@type {Internal.ServerLevel} */
@@ -142,7 +154,7 @@ ServerEvents.recipes(event => {
             let crystal = machine.getItemStored('input_crystal')
             if (!crystal || !crystal.is('kubejs:source_focus_crystal')) return ctx.error('')
             if (Math.random() < 0.1) {
-                machine.setItemStored('input_crystal', 'kubejs:exhausted_source_focus_crystal')
+                machine.setItemStored('input_crystal', Item.of('kubejs:exhausted_source_focus_crystal'))
             }
             const pos = block.getPos()
             const biome = level.getBiome(pos).get()
@@ -158,16 +170,23 @@ ServerEvents.recipes(event => {
 
             return ctx.success()
         })
-        .requireItem('kubejs:flame_crystal', 'input_target')
-        .requireSourcePerTick(8)
-        .requireSource(1000)
-        .resetOnError()
+    event.custom({
+        type: "mbd2:mantle_energy_extractor",
+        duration: 200,
+        scripted: true,
+        priority: 88,
+        inputs: [{"slot": 1, "item": "kubejs:flame_crystal", "anyNbt": true}],
+        outputs: [],
+        sourcePerTick: 8,
+        sourceStart: 1000
+    }).id('mbd2:mantle_energy_extractor/r12')
+
 })
 
 /**
- * 
- * @param {Internal.ItemStack} input 
- * @param {number} depth 
+ *
+ * @param {Internal.ItemStack} input
+ * @param {number} depth
  */
 function validMantleInputTarget(input, depth) {
     // 禁用容器复制
@@ -192,8 +211,8 @@ function validMantleInputTarget(input, depth) {
 
 
 /**
- * 
- * @param {number} baseTemp 
+ *
+ * @param {number} baseTemp
  * @returns {String}
  */
 function getBiome2LowerTemperature(baseTemp) {

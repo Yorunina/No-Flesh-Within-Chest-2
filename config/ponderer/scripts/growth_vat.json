@@ -1,7 +1,7 @@
 {
   "id": "ponderer:growth_vat",
   "items": [
-    "kubejs:growth_vat"
+    "mbd2:growth_vat"
   ],
   "title": {
     "en_us": "Growth Vat",
@@ -28,13 +28,12 @@
             0.6061892055500522
           ],
           "direction": "up",
-          "block": "kubejs:growth_vat",
+          "block": "mbd2:growth_vat",
           "blockPos": [
             0,
             0,
             0
           ],
-          "nbt": "{ForgeCaps:{\"astages:owners\":{owner:[I;-224672219,1723023954,-2042640788,-662891648]}},componentManager:{active:0b,data_component:{},fluids:[{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},id:\"nutrient_solution\"}],fuel:0,items:[{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"plugin_1\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"plugin_2\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"plugin_3\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"input_slot\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_1\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_2\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_3\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_4\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_5\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_6\"}],maxFuel:0,radius:1},craftingManager:{phase:\"STARTING\",recipeProgressTime:0.0d,type:\"custommachinery:machine\"},machineID:\"kubejs:growth_vat\",message:'{\"text\":\"\"}',ownerID:\"f29bc625-66b3-4252-863f-c66cd87d1380\",ownerName:'{\"text\":\"YoruNina\"}',status:\"idle\",x:0,y:0,z:0}",
           "whileSneaking": false,
           "enableNbt": true
         },
@@ -98,44 +97,32 @@
           "attachKeyFrame": true,
           "interfaceSlots": [
             {
-              "slotIndex": 40,
-              "slotX": 71,
-              "slotY": 18,
+              "slotIndex": 4,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 41,
-              "slotX": 95,
-              "slotY": 18,
+              "slotIndex": 5,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 42,
-              "slotX": 59,
-              "slotY": 38,
+              "slotIndex": 6,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 43,
-              "slotX": 107,
-              "slotY": 38,
+              "slotIndex": 7,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 44,
-              "slotX": 71,
-              "slotY": 58,
+              "slotIndex": 8,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 45,
-              "slotX": 95,
-              "slotY": 58,
+              "slotIndex": 9,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             }
@@ -179,51 +166,37 @@
           "type": "change_interface_slot",
           "interfaceSlots": [
             {
-              "slotIndex": 39,
-              "slotX": 83,
-              "slotY": 38,
+              "slotIndex": 3,
               "ingredientId": "kubejs:simple_culture_medium",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 40,
-              "slotX": 71,
-              "slotY": 18,
+              "slotIndex": 4,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 41,
-              "slotX": 95,
-              "slotY": 18,
+              "slotIndex": 5,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 42,
-              "slotX": 59,
-              "slotY": 38,
+              "slotIndex": 6,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 43,
-              "slotX": 107,
-              "slotY": 38,
+              "slotIndex": 7,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 44,
-              "slotX": 71,
-              "slotY": 58,
+              "slotIndex": 8,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 45,
-              "slotX": 95,
-              "slotY": 58,
+              "slotIndex": 9,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             }
@@ -253,8 +226,8 @@
             "zh_cn": "等待加工条结束后"
           },
           "point": [
-            -0.898,
-            0.365,
+            -0.8619,
+            0.4524,
             0.0
           ],
           "placeNearTarget": true
@@ -267,51 +240,37 @@
           "type": "change_interface_slot",
           "interfaceSlots": [
             {
-              "slotIndex": 39,
-              "slotX": 83,
-              "slotY": 38,
+              "slotIndex": 3,
               "ingredientId": "kubejs:simple_culture_medium",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 40,
-              "slotX": 71,
-              "slotY": 18,
+              "slotIndex": 4,
               "ingredientId": "kubejs:tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 41,
-              "slotX": 95,
-              "slotY": 18,
+              "slotIndex": 5,
               "ingredientId": "kubejs:tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 42,
-              "slotX": 59,
-              "slotY": 38,
+              "slotIndex": 6,
               "ingredientId": "kubejs:tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 43,
-              "slotX": 107,
-              "slotY": 38,
+              "slotIndex": 7,
               "ingredientId": "kubejs:tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 44,
-              "slotX": 71,
-              "slotY": 58,
+              "slotIndex": 8,
               "ingredientId": "kubejs:tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 45,
-              "slotX": 95,
-              "slotY": 58,
+              "slotIndex": 9,
               "ingredientId": "kubejs:tumor",
               "ingredientKind": "item"
             }
@@ -346,13 +305,12 @@
             0.6028863772305968
           ],
           "direction": "up",
-          "block": "kubejs:growth_vat",
+          "block": "mbd2:growth_vat",
           "blockPos": [
             0,
             0,
             0
           ],
-          "nbt": "{ForgeCaps:{\"astages:owners\":{owner:[I;-224672219,1723023954,-2042640788,-662891648]}},componentManager:{active:0b,data_component:{},fluids:[{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},id:\"nutrient_solution\"}],fuel:0,items:[{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"plugin_1\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"plugin_2\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"plugin_3\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"input_slot\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_1\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_2\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_3\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_4\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_5\"},{config:{BACK:2b,BOTTOM:2b,FRONT:2b,LEFT:2b,RIGHT:2b,TOP:2b,input:0b,output:0b},slotID:\"slot_6\"}],maxFuel:0,radius:1},craftingManager:{phase:\"STARTING\",recipeProgressTime:0.0d,type:\"custommachinery:machine\"},machineID:\"kubejs:growth_vat\",message:'{\"text\":\"\"}',ownerID:\"f29bc625-66b3-4252-863f-c66cd87d1380\",ownerName:'{\"text\":\"YoruNina\"}',status:\"idle\",x:0,y:0,z:0}",
           "whileSneaking": false,
           "enableNbt": true
         },
@@ -378,9 +336,7 @@
           "type": "change_interface_slot",
           "interfaceSlots": [
             {
-              "slotIndex": 39,
-              "slotX": 83,
-              "slotY": 38,
+              "slotIndex": 3,
               "ingredientId": "kubejs:culture_medium",
               "ingredientKind": "item"
             }
@@ -394,9 +350,7 @@
           "type": "change_interface_slot",
           "interfaceSlots": [
             {
-              "slotIndex": 39,
-              "slotX": 83,
-              "slotY": 38,
+              "slotIndex": 3,
               "ingredientId": "kubejs:mutation_culture_medium",
               "ingredientKind": "item"
             }
@@ -410,9 +364,7 @@
           "type": "change_interface_slot",
           "interfaceSlots": [
             {
-              "slotIndex": 39,
-              "slotX": 83,
-              "slotY": 38,
+              "slotIndex": 3,
               "ingredientId": "kubejs:mixed_culture_medium",
               "ingredientKind": "item"
             }
@@ -426,9 +378,7 @@
           "type": "change_interface_slot",
           "interfaceSlots": [
             {
-              "slotIndex": 39,
-              "slotX": 83,
-              "slotY": 38,
+              "slotIndex": 3,
               "ingredientId": "kubejs:proliferation_culture_medium",
               "ingredientKind": "item"
             }
@@ -442,9 +392,7 @@
           "type": "change_interface_slot",
           "interfaceSlots": [
             {
-              "slotIndex": 39,
-              "slotX": 83,
-              "slotY": 38,
+              "slotIndex": 3,
               "ingredientId": "kubejs:culture_medium",
               "ingredientKind": "item"
             }
@@ -471,44 +419,32 @@
           "type": "change_interface_slot",
           "interfaceSlots": [
             {
-              "slotIndex": 40,
-              "slotX": 71,
-              "slotY": 18,
+              "slotIndex": 4,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 41,
-              "slotX": 95,
-              "slotY": 18,
+              "slotIndex": 5,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 42,
-              "slotX": 59,
-              "slotY": 38,
+              "slotIndex": 6,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 43,
-              "slotX": 107,
-              "slotY": 38,
+              "slotIndex": 7,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 44,
-              "slotX": 71,
-              "slotY": 58,
+              "slotIndex": 8,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 45,
-              "slotX": 95,
-              "slotY": 58,
+              "slotIndex": 9,
               "ingredientId": "kubejs:unformed_tumor",
               "ingredientKind": "item"
             }
@@ -553,51 +489,37 @@
           "type": "change_interface_slot",
           "interfaceSlots": [
             {
-              "slotIndex": 39,
-              "slotX": 83,
-              "slotY": 38,
+              "slotIndex": 3,
               "ingredientId": "kubejs:mutation_culture_medium",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 40,
-              "slotX": 71,
-              "slotY": 18,
+              "slotIndex": 4,
               "ingredientId": "kubejs:tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 41,
-              "slotX": 95,
-              "slotY": 18,
+              "slotIndex": 5,
               "ingredientId": "kubejs:rosy_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 42,
-              "slotX": 59,
-              "slotY": 38,
+              "slotIndex": 6,
               "ingredientId": "kubejs:rosy_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 43,
-              "slotX": 107,
-              "slotY": 38,
+              "slotIndex": 7,
               "ingredientId": "kubejs:rosy_tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 44,
-              "slotX": 71,
-              "slotY": 58,
+              "slotIndex": 8,
               "ingredientId": "kubejs:tumor",
               "ingredientKind": "item"
             },
             {
-              "slotIndex": 45,
-              "slotX": 95,
-              "slotY": 58,
+              "slotIndex": 9,
               "ingredientId": "kubejs:tumor",
               "ingredientKind": "item"
             }

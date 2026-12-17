@@ -76,7 +76,7 @@
 				"laggy": true,
 				"float": true,
 				"top": true,
-				"Name": "kubejs:eternal_altar",
+				"Name": "mbd2:eternal_altar",
 				"full": true
 			}
 		},
@@ -96,7 +96,7 @@
 				"laggy": true,
 				"float": true,
 				"top": true,
-				"Name": "kubejs:growth_vat",
+				"Name": "mbd2:growth_vat",
 				"full": true
 			}
 		},
@@ -116,7 +116,7 @@
 				"laggy": true,
 				"float": true,
 				"top": true,
-				"Name": "kubejs:mantle_energy_extractor",
+				"Name": "mbd2:mantle_energy_extractor",
 				"full": true
 			}
 		},
@@ -176,7 +176,7 @@
 				"laggy": true,
 				"float": true,
 				"top": true,
-				"Name": "kubejs:world_computer",
+				"Name": "mbd2:world_computer",
 				"full": true
 			}
 		},

@@ -4,8 +4,15 @@ RegistryArtificalTicketConvertConfig(new ArtificalTicketConvertConfigModel()
     .setResult((machine, player, levelIndicator, chaosIndicator, typeIndicator, rewardList) => new GatewayStackReward(Item.of('kubejs:eternal_miracle_ticket')))
 )
 ServerEvents.recipes(event => {
-    event.recipes.custommachinery.custom_machine('kubejs:eternal_altar', 200)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:eternal_altar/r03', 'check', ctx => {
+            const block = ctx.getBlock()
+            const level = block.getLevel()
+            const gatewayPos = block.getPos().above()
+            let entityList = GetEntityWithinRadius(level, gatewayPos, 1, (pLevel, pEntity) => pEntity instanceof $GatewayEntity)
+            if (entityList.length > 0) return ctx.error('')
+            return ctx.success()
+        })
+    MBDWork.on('mbd2:eternal_altar/r03', 'finish', ctx => {
             const block = ctx.getBlock()
             const level = block.getLevel()
             const gatewayPos = block.getPos().above()
@@ -115,14 +122,13 @@ ServerEvents.recipes(event => {
             level.playSound(null, gatewayPos.getX(), gatewayPos.getY(), gatewayPos.getZ(), 'block.bell.use', player.getSoundSource(), 1, 1)
             return ctx.success()
         })
-        .requireFunctionToStart(ctx => {
-            const block = ctx.getBlock()
-            const level = block.getLevel()
-            const gatewayPos = block.getPos().above()
-            let entityList = GetEntityWithinRadius(level, gatewayPos, 1, (pLevel, pEntity) => pEntity instanceof $GatewayEntity)
-            if (entityList.length > 0) return ctx.error('')
-            return ctx.success()
-        })
-        .requireItem(Item.of('kubejs:eternal_miracle_ticket'), 'input_awake')
-        .resetOnError()
+    event.custom({
+        type: "mbd2:eternal_altar",
+        duration: 200,
+        scripted: true,
+        priority: 97,
+        inputs: [{"slot": 1, "item": "kubejs:eternal_miracle_ticket", "anyNbt": true}],
+        outputs: []
+    }).id('mbd2:eternal_altar/r03')
+
 })

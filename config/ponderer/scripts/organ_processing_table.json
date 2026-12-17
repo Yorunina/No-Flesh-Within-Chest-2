@@ -1,7 +1,7 @@
 {
   "id": "ponderer:advance_organ_processing_table",
   "items": [
-    "kubejs:organ_processing_table"
+    "mbd2:organ_processing_table"
   ],
   "title": {
     "zh_cn": "器官加工台",
@@ -71,7 +71,7 @@
         {
           "type": "set_block",
           "direction": "down",
-          "block": "kubejs:organ_processing_table",
+          "block": "mbd2:organ_processing_table",
           "blockProperties": {
             "facing": "north"
           },
@@ -80,7 +80,6 @@
             2,
             2
           ],
-          "nbt": "{ForgeCaps:{\"astages:owners\":{owner:[I;566633197,1968981626,-1582855271,-301581909]}},componentManager:{active:0b,data_component:{},fuel:0,items:[{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"input_1\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"input_2\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"input_3\"},{config:{BACK:1b,BOTTOM:1b,FRONT:1b,LEFT:1b,RIGHT:1b,TOP:1b,input:0b,output:0b},slotID:\"output_1\"}],maxFuel:0,radius:1},craftingManager:{phase:\"STARTING\",recipeProgressTime:0.0d,type:\"custommachinery:machine\"},machineID:\"kubejs:organ_processing_table\",message:'{\"text\":\"\"}',ownerID:\"21c622ed-755c-467a-a1a7-8b99ee0639ab\",ownerName:'{\"text\":\"six_ears\"}',status:\"running\"}",
           "spawnParticles": false,
           "immediateDisplay": false,
           "smartDisplay": false,
@@ -120,7 +119,7 @@
           ],
           "direction": "right",
           "action": "right",
-          "item": "kubejs:organ_processing_table"
+          "item": "mbd2:organ_processing_table"
         },
         {
           "type": "idle",
@@ -135,7 +134,7 @@
             1.0
           ],
           "direction": "south",
-          "block": "kubejs:organ_processing_table",
+          "block": "mbd2:organ_processing_table",
           "blockProperties": {
             "facing": "south"
           },
@@ -156,9 +155,7 @@
           "attachKeyFrame": true,
           "interfaceSlots": [
             {
-              "slotIndex": 39,
-              "slotX": 16,
-              "slotY": 48,
+              "slotIndex": 2,
               "ingredientId": "biomancy:nutrient_paste",
               "ingredientKind": "item"
             }
@@ -172,8 +169,8 @@
             "en_us": "Provide Nutrient Paste"
           },
           "point": [
-            -0.605,
-            0.334,
+            -0.7273,
+            0.3253,
             0.0
           ],
           "placeNearTarget": true
@@ -190,8 +187,8 @@
             "en_us": "Provide Input Item"
           },
           "point": [
-            -0.031,
-            0.551,
+            -0.1818,
+            0.6867,
             0.0
           ],
           "placeNearTarget": true
@@ -208,8 +205,8 @@
             "en_us": "Waiting..."
           },
           "point": [
-            0.699,
-            0.548,
+            0.5795,
+            0.5422,
             0.0
           ],
           "placeNearTarget": true
@@ -479,7 +476,7 @@
         {
           "type": "set_block",
           "direction": "down",
-          "block": "kubejs:organ_processing_table",
+          "block": "mbd2:organ_processing_table",
           "blockProperties": {
             "facing": "north"
           },
@@ -488,7 +485,6 @@
             2,
             6
           ],
-          "nbt": "{ForgeCaps:{\"astages:owners\":{owner:[I;566633197,1968981626,-1582855271,-301581909]}},componentManager:{active:0b,data_component:{},fuel:0,items:[{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"input_1\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"input_2\"},{config:{BACK:0b,BOTTOM:0b,FRONT:0b,LEFT:0b,RIGHT:0b,TOP:0b,input:0b,output:0b},slotID:\"input_3\"},{config:{BACK:1b,BOTTOM:1b,FRONT:1b,LEFT:1b,RIGHT:1b,TOP:1b,input:0b,output:0b},slotID:\"output_1\"}],maxFuel:0,radius:1},craftingManager:{phase:\"STARTING\",recipeProgressTime:0.0d,type:\"custommachinery:machine\"},machineID:\"kubejs:organ_processing_table\",message:'{\"text\":\"\"}',ownerID:\"21c622ed-755c-467a-a1a7-8b99ee0639ab\",ownerName:'{\"text\":\"six_ears\"}',status:\"running\"}",
           "spawnParticles": false,
           "immediateDisplay": false,
           "smartDisplay": false,

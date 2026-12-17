@@ -6,24 +6,27 @@ const WorldTokenCreativeList = ['create:creative_blaze_cake', 'create:creative_m
 const WorldTokenTetraList = ['kubejs:genesis_slate', 'kubejs:genesis_pillar']
 
 ServerEvents.recipes(event => {
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 3600)
-        .requireFunctionToStart(ctx => ProcessWorldTokenTetraRecipe(ctx, false))
-        .requireFunctionOnStart(ctx => ProcessWorldTokenTetraRecipe(ctx, false))
-        .requireFunctionOnEnd(ctx => ProcessWorldTokenTetraRecipe(ctx, true))
-        .requireStructure(WorldComputerMachineStructure, WorldComputerMachineStructureMapping)
-        .requireItem(Item.of('kubejs:reverse_causality_chip', 16), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound', 16), 'input_2')
-        .requireItem(Item.of('kubejs:world_token_tetra'), 'input_1', false)
-        // 保留结束阶段，输出受阻时清空输出栏即可继续，不重置已扣料的加工。
+    MBDWork.on('mbd2:world_computer/r37', 'check', ctx => ProcessWorldTokenTetraRecipe(ctx, false))
+    MBDWork.on('mbd2:world_computer/r37', 'start', ctx => ProcessWorldTokenTetraRecipe(ctx, false))
+    MBDWork.on('mbd2:world_computer/r37', 'finish', ctx => ProcessWorldTokenTetraRecipe(ctx, true))
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 3600,
+        scripted: true,
+        priority: 63,
+        inputs: [{"slot": 2, "item": "kubejs:reverse_causality_chip", "count": 16, "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "count": 16, "anyNbt": true}, {"slot": 0, "item": "kubejs:world_token_tetra", "anyNbt": true, "consume": false}],
+        outputs: [],
+        jei: true,
+        structure: mbd2Pattern(WorldComputerMachineStructure, WorldComputerMachineStructureMapping)
+    }).id('mbd2:world_computer/r37')
 
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 3600)
-        .requireFunctionOnStart(ctx => {
+    MBDWork.on('mbd2:world_computer/r38', 'start', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             data.putInt('resource_bar', 512)
             return ctx.success()
         })
-        .requireFunctionEachTick(ctx => {
+    MBDWork.on('mbd2:world_computer/r38', 'tick', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let resourceBar = data.getInt('resource_bar')
@@ -35,8 +38,7 @@ ServerEvents.recipes(event => {
             }
             return ctx.success()
         })
-        .requireSU(128)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:world_computer/r38', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let resourceBar = data.getInt('resource_bar')
@@ -44,23 +46,26 @@ ServerEvents.recipes(event => {
             if (Math.random() < Math.pow(resourceBar / 1000000, 2)) {
                 return ctx.success()
             }
-            return ctx.error('')
+            return ctx.miss()
         })
-        .requireItem(Item.of('kubejs:reverse_causality_chip'), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound'), 'input_2')
-        .requireItem(Item.of('kubejs:circuit_board'), 'input_1')
-        .produceItem(Item.of('kubejs:world_renderer', 1), 'output_1')
-        .resetOnError()
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 3600,
+        scripted: true,
+        priority: 62,
+        inputs: [{"slot": 2, "item": "kubejs:reverse_causality_chip", "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "anyNbt": true}, {"slot": 0, "item": "kubejs:circuit_board", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:world_renderer"}],
+        jei: true,
+        minRPM: 128
+    }).id('mbd2:world_computer/r38')
 
-
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 3600)
-        .requireFunctionOnStart(ctx => {
+    MBDWork.on('mbd2:world_computer/r39', 'start', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             data.putInt('resource_bar', 1024)
             return ctx.success()
         })
-        .requireFunctionEachTick(ctx => {
+    MBDWork.on('mbd2:world_computer/r39', 'tick', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let needUpdate = false
@@ -72,7 +77,7 @@ ServerEvents.recipes(event => {
                 machine.setItemStored('input_2', Item.empty)
                 needUpdate = true
             }
-            if (ctx.remainingTime % 20 == 0) {
+            if (ctx.getRemainingTime() % 20 == 0) {
                 resourceBar = Math.floor(resourceBar * 0.98)
                 needUpdate = true
             }
@@ -81,8 +86,7 @@ ServerEvents.recipes(event => {
             }
             return ctx.success()
         })
-        .requireSU(128)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:world_computer/r39', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let resourceBar = data.getInt('resource_bar')
@@ -90,23 +94,30 @@ ServerEvents.recipes(event => {
             if (Math.random() < Math.pow(resourceBar / 1000000, 2)) {
                 return ctx.success()
             }
-            return ctx.error('')
+            return ctx.miss()
         })
-        .requireItem(Item.of('kubejs:reverse_causality_chip'), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound'), 'input_2')
-        .requireItem(Item.of('kubejs:data_bus'), 'input_1')
-        .produceItem(Item.of('kubejs:data_compressor', 1), 'output_1')
-        .resetOnError()
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 3600,
+        scripted: true,
+        priority: 61,
+        inputs: [{"slot": 2, "item": "kubejs:reverse_causality_chip", "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "anyNbt": true}, {"slot": 0, "item": "kubejs:data_bus", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:data_compressor"}],
+        jei: true,
+        minRPM: 128
+    }).id('mbd2:world_computer/r39')
 
-
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 3600)
-        .requireFunctionOnStart(ctx => {
+    MBDWork.on('mbd2:world_computer/r40', 'check', ctx => {
+        return ctx.getRemainingTime() < 3600 || ctx.getItemStored('input_2').getCount() >= 16
+    })
+    MBDWork.on('mbd2:world_computer/r40', 'start', ctx => {
+            ctx.getItemStored('input_2').shrink(15)
             const machine = ctx.getMachine()
             const data = machine.getData()
             data.putInt('resource_bar', 8192)
             return ctx.success()
         })
-        .requireFunctionEachTick(ctx => {
+    MBDWork.on('mbd2:world_computer/r40', 'tick', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let needUpdate = false
@@ -118,11 +129,11 @@ ServerEvents.recipes(event => {
                 machine.setItemStored('input_2', Item.empty)
                 needUpdate = true
             }
-            if (ctx.remainingTime % 20 == 0) {
+            if (ctx.getRemainingTime() % 20 == 0) {
                 resourceBar = Math.floor(resourceBar - 1024)
                 if (resourceBar <= 0) {
                     data.putInt('resource_bar', 0)
-                    return ctx.error('')
+                    return ctx.abortBatch()
                 }
                 needUpdate = true
             }
@@ -131,8 +142,7 @@ ServerEvents.recipes(event => {
             }
             return ctx.success()
         })
-        .requireSU(128)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:world_computer/r40', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let resourceBar = data.getInt('resource_bar')
@@ -140,16 +150,30 @@ ServerEvents.recipes(event => {
             if (Math.random() < Math.pow(resourceBar / 1000000, 2)) {
                 return ctx.success()
             }
-            return ctx.error('')
+            return ctx.miss()
         })
-        .requireItem(Item.of('kubejs:reverse_causality_chip'), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound', 16), 'input_2')
-        .requireItem(Item.of('biomancy:flesh'), 'input_1')
-        .produceItem(Item.of('kubejs:cerebral_brain_processor', 1), 'output_1')
-        .resetOnError()
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 3600,
+        scripted: true,
+        priority: 60,
+        inputs: [{"slot": 2, "item": "kubejs:reverse_causality_chip", "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "count": 1, "anyNbt": true}, {"slot": 0, "item": "biomancy:flesh", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:cerebral_brain_processor"}],
+        jei: true,
+        minRPM: 128
+    }).id('mbd2:world_computer/r40')
 
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 3600)
-        .requireFunctionEachTick(ctx => {
+    MBDWork.on('mbd2:world_computer/r41', 'start', ctx => {
+            const machine = ctx.getMachine()
+            const data = machine.getData()
+            const tile = ctx.getTile()
+            const block = ctx.getBlock()
+            const level = block.getLevel()
+            tile.setPowerLevel(0)
+            data.putInt('resource_bar', 1024)
+            return ctx.success()
+        })
+    MBDWork.on('mbd2:world_computer/r41', 'tick', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const tile = ctx.getTile()
@@ -164,30 +188,17 @@ ServerEvents.recipes(event => {
                 machine.setItemStored('input_2', Item.empty)
                 needUpdate = true
             }
-            if (ctx.remainingTime % 20 == 0) {
+            if (ctx.getRemainingTime() % 20 == 0) {
                 resourceBar = Math.floor(resourceBar * 0.99)
                 needUpdate = true
             }
             if (needUpdate) {
                 data.putInt('resource_bar', Math.min(resourceBar, 1000000))
                 tile.setPowerLevel(Math.floor(resourceBar / 1000000 * 16))
-                level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
             }
             return ctx.success()
         })
-        .requireFunctionOnStart(ctx => {
-            const machine = ctx.getMachine()
-            const data = machine.getData()
-            const tile = ctx.getTile()
-            const block = ctx.getBlock()
-            const level = block.getLevel()
-            tile.setPowerLevel(0)
-            level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
-            data.putInt('resource_bar', 1024)
-            return ctx.success()
-        })
-        .requireSU(128)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:world_computer/r41', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const tile = ctx.getTile()
@@ -196,21 +207,34 @@ ServerEvents.recipes(event => {
             let resourceBar = data.getInt('resource_bar')
             data.putInt('resource_bar', 0)
             tile.setPowerLevel(0)
-            level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
             if (Math.random() < Math.pow((resourceBar > 500000) ? (2 - resourceBar / 500000) : (resourceBar / 500000), 2)) {
                 return ctx.success()
             }
-            return ctx.error('')
+            return ctx.miss()
         })
-        .requireItem(Item.of('kubejs:reverse_causality_chip'), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound'), 'input_2')
-        .requireItem(Item.of('createprism:brass_glass_casing'), 'input_1')
-        .produceItem(Item.of('kubejs:void_diffraction_vault', 1), 'output_1')
-        .resetOnError()
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 3600,
+        scripted: true,
+        priority: 59,
+        inputs: [{"slot": 2, "item": "kubejs:reverse_causality_chip", "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "anyNbt": true}, {"slot": 0, "item": "createprism:brass_glass_casing", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:void_diffraction_vault"}],
+        jei: true,
+        minRPM: 128
+    }).id('mbd2:world_computer/r41')
 
-
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 3600)
-        .requireFunctionEachTick(ctx => {
+    MBDWork.on('mbd2:world_computer/r42', 'start', ctx => {
+            const machine = ctx.getMachine()
+            const data = machine.getData()
+            const tile = ctx.getTile()
+            const block = ctx.getBlock()
+            const level = block.getLevel()
+            tile.setPowerLevel(0)
+            data.putInt('resource_bar', 2048)
+            data.putInt('target_resource', Math.floor(Math.random() * 1000000))
+            return ctx.success()
+        })
+    MBDWork.on('mbd2:world_computer/r42', 'tick', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const tile = ctx.getTile()
@@ -225,7 +249,7 @@ ServerEvents.recipes(event => {
                 machine.setItemStored('input_2', Item.empty)
                 needUpdate = true
             }
-            if (ctx.remainingTime % 20 == 0) {
+            if (ctx.getRemainingTime() % 20 == 0) {
                 resourceBar = Math.floor(resourceBar * 0.99)
                 needUpdate = true
             }
@@ -233,24 +257,10 @@ ServerEvents.recipes(event => {
                 let targetResource = data.getInt('target_resource')
                 data.putInt('resource_bar', Math.min(resourceBar, 1000000))
                 tile.setPowerLevel(Math.floor(Math.abs((resourceBar - targetResource)) / 1000000 * 16))
-                level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
             }
             return ctx.success()
         })
-        .requireFunctionOnStart(ctx => {
-            const machine = ctx.getMachine()
-            const data = machine.getData()
-            const tile = ctx.getTile()
-            const block = ctx.getBlock()
-            const level = block.getLevel()
-            tile.setPowerLevel(0)
-            level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
-            data.putInt('resource_bar', 2048)
-            data.putInt('target_resource', Math.floor(Math.random() * 1000000))
-            return ctx.success()
-        })
-        .requireSU(128)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:world_computer/r42', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const tile = ctx.getTile()
@@ -259,22 +269,35 @@ ServerEvents.recipes(event => {
             let resourceBar = data.getInt('resource_bar')
             data.putInt('resource_bar', 0)
             tile.setPowerLevel(0)
-            level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
             let targetResource = data.getInt('target_resource')
             if (Math.random() < Math.pow((resourceBar > targetResource) ? (1000000 - resourceBar) / (1000000 - targetResource) : (resourceBar / targetResource), 2)) {
                 return ctx.success()
             }
-            return ctx.error('')
+            return ctx.miss()
         })
-        .requireItem(Item.of('kubejs:reverse_causality_chip'), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound'), 'input_2')
-        .requireItem(Item.of('kubejs:timing_module'), 'input_1')
-        .produceItem(Item.of('kubejs:computing_core', 1), 'output_1')
-        .resetOnError()
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 3600,
+        scripted: true,
+        priority: 58,
+        inputs: [{"slot": 2, "item": "kubejs:reverse_causality_chip", "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "anyNbt": true}, {"slot": 0, "item": "kubejs:timing_module", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:computing_core"}],
+        jei: true,
+        minRPM: 128
+    }).id('mbd2:world_computer/r42')
 
-
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 3600)
-        .requireFunctionEachTick(ctx => {
+    MBDWork.on('mbd2:world_computer/r43', 'start', ctx => {
+            const machine = ctx.getMachine()
+            const data = machine.getData()
+            const tile = ctx.getTile()
+            const block = ctx.getBlock()
+            const level = block.getLevel()
+            tile.setPowerLevel(0)
+            data.putInt('resource_bar', 2048)
+            data.putInt('target_resource', Math.floor(Math.random() * 1000000))
+            return ctx.success()
+        })
+    MBDWork.on('mbd2:world_computer/r43', 'tick', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const tile = ctx.getTile()
@@ -289,17 +312,17 @@ ServerEvents.recipes(event => {
                 machine.setItemStored('input_2', Item.empty)
                 needUpdate = true
             }
-            if (ctx.remainingTime % 20 == 0) {
+            if (ctx.getRemainingTime() % 20 == 0) {
                 resourceBar = Math.floor(resourceBar * 0.99)
                 needUpdate = true
             }
-            if (ctx.remainingTime % 600 == 0 && ctx.remainingTime != 3600) {
+            if (ctx.getRemainingTime() % 600 == 0 && ctx.getRemainingTime() != 3600) {
                 let targetResource = data.getInt('target_resource')
                 if (Math.abs(targetResource - resourceBar) > 150000) {
                     data.putInt('resource_bar', 0)
+                    data.remove('target_resource')
                     tile.setPowerLevel(0)
-                    level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
-                    return ctx.error('')
+                    return ctx.abortBatch()
                 }
                 data.putInt('target_resource', Clamp(targetResource + Math.floor(Math.random() * 300000) - 150000, 0, 1000000))
                 needUpdate = true
@@ -308,24 +331,10 @@ ServerEvents.recipes(event => {
                 let targetResource = data.getInt('target_resource')
                 data.putInt('resource_bar', Math.min(resourceBar, 1000000))
                 tile.setPowerLevel(Math.floor(Math.abs((resourceBar - targetResource)) / 1000000 * 16))
-                level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
             }
             return ctx.success()
         })
-        .requireFunctionOnStart(ctx => {
-            const machine = ctx.getMachine()
-            const data = machine.getData()
-            const tile = ctx.getTile()
-            const block = ctx.getBlock()
-            const level = block.getLevel()
-            tile.setPowerLevel(0)
-            level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
-            data.putInt('resource_bar', 2048)
-            data.putInt('target_resource', Math.floor(Math.random() * 1000000))
-            return ctx.success()
-        })
-        .requireSU(128)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:world_computer/r43', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const tile = ctx.getTile()
@@ -334,23 +343,35 @@ ServerEvents.recipes(event => {
             let resourceBar = data.getInt('resource_bar')
             data.putInt('resource_bar', 0)
             tile.setPowerLevel(0)
-            level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
             let targetResource = data.getInt('target_resource')
             if (Math.random() < Math.pow((resourceBar > targetResource) ? (1000000 - resourceBar) / (1000000 - targetResource) : (resourceBar / targetResource), 2)) {
                 return ctx.success()
             }
-            return ctx.error('')
+            return ctx.miss()
         })
-        .requireItem(Item.of('kubejs:reverse_causality_chip'), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound'), 'input_2')
-        .requireItem(Item.of('kubejs:spatial_stabilizer'), 'input_1')
-        .produceItem(Item.of('kubejs:quantum_dimension_resolver', 1), 'output_1')
-        .resetOnError()
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 3600,
+        scripted: true,
+        priority: 57,
+        inputs: [{"slot": 2, "item": "kubejs:reverse_causality_chip", "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "anyNbt": true}, {"slot": 0, "item": "kubejs:spatial_stabilizer", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:quantum_dimension_resolver"}],
+        jei: true,
+        minRPM: 128
+    }).id('mbd2:world_computer/r43')
 
-
-
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 3600)
-        .requireFunctionEachTick(ctx => {
+    MBDWork.on('mbd2:world_computer/r44', 'start', ctx => {
+            const machine = ctx.getMachine()
+            const data = machine.getData()
+            const tile = ctx.getTile()
+            const block = ctx.getBlock()
+            const level = block.getLevel()
+            tile.setPowerLevel(0)
+            data.putInt('resource_bar', 2048)
+            data.putInt('target_resource', Math.floor(Math.random() * 1000000))
+            return ctx.success()
+        })
+    MBDWork.on('mbd2:world_computer/r44', 'tick', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const tile = ctx.getTile()
@@ -365,11 +386,11 @@ ServerEvents.recipes(event => {
                 machine.setItemStored('input_2', Item.empty)
                 needUpdate = true
             }
-            if (ctx.remainingTime % 20 == 0) {
+            if (ctx.getRemainingTime() % 20 == 0) {
                 resourceBar = Math.floor(resourceBar * 0.99)
                 needUpdate = true
             }
-            if (ctx.remainingTime % 600 == 0 && ctx.remainingTime != 3600) {
+            if (ctx.getRemainingTime() % 600 == 0 && ctx.getRemainingTime() != 3600) {
                 let targetResource = data.getInt('target_resource')
                 data.putInt('target_resource', Clamp(targetResource + Math.floor(Math.random() * 300000) - 150000, 0, 1000000))
                 needUpdate = true
@@ -378,24 +399,10 @@ ServerEvents.recipes(event => {
                 let targetResource = data.getInt('target_resource')
                 data.putInt('resource_bar', Math.min(resourceBar, 1000000))
                 tile.setPowerLevel(Math.floor(Math.abs((resourceBar - targetResource)) / 1000000 * 16))
-                level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
             }
             return ctx.success()
         })
-        .requireFunctionOnStart(ctx => {
-            const machine = ctx.getMachine()
-            const data = machine.getData()
-            const tile = ctx.getTile()
-            const block = ctx.getBlock()
-            const level = block.getLevel()
-            tile.setPowerLevel(0)
-            level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
-            data.putInt('resource_bar', 2048)
-            data.putInt('target_resource', Math.floor(Math.random() * 1000000))
-            return ctx.success()
-        })
-        .requireSU(128)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:world_computer/r44', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const tile = ctx.getTile()
@@ -404,38 +411,45 @@ ServerEvents.recipes(event => {
             let resourceBar = data.getInt('resource_bar')
             data.putInt('resource_bar', 0)
             tile.setPowerLevel(0)
-            level.updateNeighborsAt(block.getPos(), block.blockState.getBlock())
             let targetResource = data.getInt('target_resource')
             if (Math.random() < Math.pow((resourceBar > targetResource) ? (1000000 - resourceBar) / (1000000 - targetResource) : (resourceBar / targetResource), 2)) {
                 return ctx.success()
             }
-            return ctx.error('')
+            return ctx.miss()
         })
-        .requireItem(Item.of('kubejs:reverse_causality_chip'), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound'), 'input_2')
-        .requireItem(Item.of('minecraft:ender_eye'), 'input_1')
-        .produceItem(Item.of('kubejs:entity_simulator', 1), 'output_1')
-        .resetOnError()
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 3600,
+        scripted: true,
+        priority: 56,
+        inputs: [{"slot": 2, "item": "kubejs:reverse_causality_chip", "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "anyNbt": true}, {"slot": 0, "item": "minecraft:ender_eye", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:entity_simulator"}],
+        jei: true,
+        minRPM: 128
+    }).id('mbd2:world_computer/r44')
 
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 3600)
-        .requireFunctionOnEnd(ctx => {
-            const block = ctx.getBlock()
-            const level = block.getLevel()
+    const weatherTypes = ['clear', 'rain', 'thunder']
+    function weatherType(ctx) {
+        return weatherTypes[ctx.getItemStored('input_1').getOrCreateTag().getInt('state')]
+    }
+    MBDWork.on('mbd2:world_computer/r45', 'check', ctx => !!weatherType(ctx))
+    MBDWork.on('mbd2:world_computer/r45', 'finish', ctx => {
+        ctx.getLevel().server.runCommandSilent('weather ' + weatherType(ctx))
+        return ctx.success()
+    })
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 3600,
+        scripted: true,
+        priority: 55,
+        inputs: [{"slot": 2, "item": "kubejs:reverse_causality_chip", "count": 16, "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "count": 16, "anyNbt": true}, {"slot": 0, "item": "kubejs:world_token_weather", "anyNbt": true, "consume": false}],
+        outputs: [],
+        jei: true,
+        structure: mbd2Pattern(WorldComputerMachineStructure, WorldComputerMachineStructureMapping)
+    }).id('mbd2:world_computer/r45')
 
-            const machine = ctx.getMachine()
-            const tokenItem = machine.getItemStored('input_1')
-            const nbt = tokenItem.getOrCreateTag()
-            level.setRainLevel(nbt.getInt('state'))
-            return ctx.success()
-        })
-        .requireStructure(WorldComputerMachineStructure, WorldComputerMachineStructureMapping)
-        .requireItem(Item.of('kubejs:reverse_causality_chip', 16), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound', 16), 'input_2')
-        .requireItem(Item.of('kubejs:world_token_weather', 1), 'input_1', false)
-        .resetOnError()
-
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 3600)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:world_computer/r46', 'check', ctx => ctx.getItemStored('input_1').getOrCreateTag().getInt('state') >= 0 && ctx.getItemStored('input_1').getOrCreateTag().getInt('state') < WorldTokenGameRuleList.length)
+    MBDWork.on('mbd2:world_computer/r46', 'finish', ctx => {
             const block = ctx.getBlock()
             const level = block.getLevel()
 
@@ -448,14 +462,19 @@ ServerEvents.recipes(event => {
             level.gameRules.set(gameRuleStr, res ? 'false' : 'true')
             return ctx.success()
         })
-        .requireStructure(WorldComputerMachineStructure, WorldComputerMachineStructureMapping)
-        .requireItem(Item.of('kubejs:reverse_causality_chip', 16), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound', 16), 'input_2')
-        .requireItem(Item.of('kubejs:world_token_gamerule', 1), 'input_1', false)
-        .resetOnError()
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 3600,
+        scripted: true,
+        priority: 54,
+        inputs: [{"slot": 2, "item": "kubejs:reverse_causality_chip", "count": 16, "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "count": 16, "anyNbt": true}, {"slot": 0, "item": "kubejs:world_token_gamerule", "anyNbt": true, "consume": false}],
+        outputs: [],
+        jei: true,
+        structure: mbd2Pattern(WorldComputerMachineStructure, WorldComputerMachineStructureMapping)
+    }).id('mbd2:world_computer/r46')
 
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 3600)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:world_computer/r47', 'check', ctx => ctx.getItemStored('output_1').isEmpty() && ctx.getItemStored('input_1').getOrCreateTag().getInt('state') >= 0 && ctx.getItemStored('input_1').getOrCreateTag().getInt('state') < WorldTokenCreativeList.length)
+    MBDWork.on('mbd2:world_computer/r47', 'finish', ctx => {
             const machine = ctx.getMachine()
             const tokenItem = machine.getItemStored('input_1')
             const nbt = tokenItem.getOrCreateTag()
@@ -463,14 +482,23 @@ ServerEvents.recipes(event => {
             machine.setItemStored('output_1', Item.of(creativeItem))
             return ctx.success()
         })
-        .requireStructure(WorldComputerMachineStructure, WorldComputerMachineStructureMapping)
-        .requireItem(Item.of('kubejs:reverse_causality_chip', 16), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound', 16), 'input_2')
-        .requireItem(Item.of('kubejs:world_token_creative', 1), 'input_1', false)
-        .resetOnError()
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 3600,
+        scripted: true,
+        priority: 53,
+        inputs: [{"slot": 2, "item": "kubejs:reverse_causality_chip", "count": 16, "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "count": 16, "anyNbt": true}, {"slot": 0, "item": "kubejs:world_token_creative", "anyNbt": true, "consume": false}],
+        outputs: [],
+        jei: true,
+        structure: mbd2Pattern(WorldComputerMachineStructure, WorldComputerMachineStructureMapping)
+    }).id('mbd2:world_computer/r47')
 
-    event.recipes.custommachinery.custom_machine('kubejs:world_computer', 6000)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:world_computer/r48', 'check', ctx => {
+            let input = ctx.getItemStored('input_1')
+            let out = ctx.getItemStored('output_1')
+            return validWorldMantleInputTarget(input) && (out.isEmpty() || (out.is(input) && out.getCount() < out.getMaxStackSize()))
+        })
+    MBDWork.on('mbd2:world_computer/r48', 'finish', ctx => {
             const machine = ctx.getMachine()
             const outputExtract = machine.getItemStored('output_1')
             const inputTarget = machine.getItemStored('input_1')
@@ -483,18 +511,22 @@ ServerEvents.recipes(event => {
             }
             return ctx.success()
         })
-        .requireStructure(WorldComputerMachineStructure, WorldComputerMachineStructureMapping)
-        .requireItem(Item.of('kubejs:source_focus_crystal', 1), 'input_3')
-        .requireItem(Item.of('create:chromatic_compound', 16), 'input_2')
-        .resetOnError()
-
-
+    event.custom({
+        type: "mbd2:world_computer",
+        duration: 6000,
+        scripted: true,
+        priority: 52,
+        inputs: [{"slot": 2, "item": "kubejs:source_focus_crystal", "anyNbt": true}, {"slot": 1, "item": "create:chromatic_compound", "count": 16, "anyNbt": true}],
+        outputs: [],
+        jei: true,
+        structure: mbd2Pattern(WorldComputerMachineStructure, WorldComputerMachineStructureMapping)
+    }).id('mbd2:world_computer/r48')
 
 })
 
 /**
- * 
- * @param {Internal.ItemStack} input 
+ *
+ * @param {Internal.ItemStack} input
  */
 function validWorldMantleInputTarget(input) {
     if (input.hasTag('forge:raw_materials')) return true

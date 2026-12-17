@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "kubejs:machine/mantle_energy_extractor",
+      "y": 0
+    },
+    "facing=north,lit=true": {
+      "model": "kubejs:machine/mantle_energy_extractor",
+      "y": 0
+    },
+    "facing=east,lit=false": {
+      "model": "kubejs:machine/mantle_energy_extractor",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "kubejs:machine/mantle_energy_extractor",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "kubejs:machine/mantle_energy_extractor",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "kubejs:machine/mantle_energy_extractor",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "kubejs:machine/mantle_energy_extractor",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "kubejs:machine/mantle_energy_extractor",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "mapVanillaElements": {
+    "maa:script_hud": {
+      "enabled": {
+        "value": "OFF"
+      },
+      "pass": 3
+    }
+  }
+}

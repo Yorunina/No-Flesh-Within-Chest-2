@@ -1,16 +1,10 @@
 
 // priority: 500
-BlockEvents.rightClicked('kubejs:mantle_energy_extractor', event => {
-    /**@type {Internal.CustomMachineBlock} */
-    const block = event.block
+BlockEvents.rightClicked('mbd2:mantle_energy_extractor', event => {
     const player = event.player
-    const level = event.level
-    /**@type {Internal.MachineTile} */
-    const blockEntity = level.getBlockEntity(block.getPos())
-    const machine = ConvertBlockEntity2MachineJS(blockEntity)
-    if (!machine) return
-    const data = machine.getData()
-    const depth = data.getInt('depth_bar')
+    const blockEntity = event.block.entity
+    if (!blockEntity) return
+    const depth = blockEntity.saveWithoutMetadata().getCompound('workData').getInt('depth_bar')
     let taskIdList = ['mantle_energy_1']
     if (depth >= 200) taskIdList.push('mantle_energy_2')
     if (depth >= 500) taskIdList.push('mantle_energy_3')

@@ -1,12 +1,12 @@
 {
-	icon: "kubejs:world_computer"
+	icon: "mbd2:world_computer"
 	id: "206765E7ECEF0E07"
 	loot_size: 1
 	order_index: 0
 	rewards: [
 		{
 			auto: "invisible"
-			icon: "kubejs:world_computer"
+			icon: "mbd2:world_computer"
 			ignore_reward_blocking: true
 			isServer: false
 			remove: false

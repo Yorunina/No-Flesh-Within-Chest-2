@@ -4,7 +4,7 @@
 	default_quest_shape: ""
 	filename: "1B8598BF9D1697FE"
 	group: "0B365C36A50478AA"
-	icon: "kubejs:eternal_altar"
+	icon: "mbd2:eternal_altar"
 	id: "1B8598BF9D1697FE"
 	images: [
 		{
@@ -268,7 +268,7 @@
 			y: 2.5d
 		}
 		{
-			click: "command:/ponder kubejs:eternal_altar"
+			click: "command:/ponder mbd2:eternal_altar"
 			dependency: "5FCBCB78FDA46E87"
 			height: 1.0d
 			hover: ["ftbquests.chapter.1B8598BF9D1697FE.image.hovertext1"]
@@ -367,7 +367,7 @@
 			subtitle: "{ftbquests.chapter.1B8598BF9D1697FE.quest5FCBCB78FDA46E87.subtitle}"
 			tasks: [{
 				id: "71903DD46F1CBE6B"
-				item: "kubejs:eternal_altar"
+				item: "mbd2:eternal_altar"
 				type: "item"
 			}]
 			x: 0.0d

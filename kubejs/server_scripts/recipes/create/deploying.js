@@ -13,12 +13,12 @@ ServerEvents.recipes(event => {
 ServerEvents.recipes(event => {
     event.recipes.create.deploying('kubejs:fourth_fabritem', ['kubejs:third_fabritem', 'kubejs:other_fabritem'])
     event.recipes.create.item_application('kubejs:flesh_casing', ['#forge:stripped_logs', 'kubejs:flesh_ingot'])
-    event.recipes.create.item_application('kubejs:organ_processing_table', [
+    event.recipes.create.item_application('mbd2:organ_processing_table', [
         'minecraft:crafting_table',
         Item.of(
             'create_biotech:large_cardboard_box',
             '{CapturedEntity:{id:"biomancy:flesh_blob"},CapturedEntityDescId:"entity.biomancy.flesh_blob"}'
         ).weakNBT()
     ])
-    event.recipes.create.item_application('kubejs:stress_extract', ['createutilities:void_motor', 'kubejs:factory_ingot'])
+    event.recipes.create.item_application('mbd2:stress_extract', ['createutilities:void_motor', 'kubejs:factory_ingot'])
 })

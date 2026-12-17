@@ -20,9 +20,7 @@ const organProcessingTableStructureMapping = {
     D: 'biomancy:ornate_flesh'
 }
 ServerEvents.recipes(event => {
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 1)
-        .requireFunctionToStart(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r13', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const nutritionitem = machine.getItemStored('input_3')
@@ -32,7 +30,7 @@ ServerEvents.recipes(event => {
             if (nutritionbar + nutritioncount * 3 > 1000) return ctx.error('')
             return ctx.success()
         })
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r13', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const nutritionitem = machine.getItemStored('input_3')
@@ -42,32 +40,42 @@ ServerEvents.recipes(event => {
             nutritionitem.shrink(nutritioncount)
             return ctx.success()
         })
-        .resetOnError()
-        .hide()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 1,
+        scripted: true,
+        priority: 87,
+        inputs: [],
+        outputs: []
+    }).id('mbd2:organ_processing_table/r13')
+
+    MBDWork.on('mbd2:organ_processing_table/r14', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             if (nutritionbar < 20) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r14', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 20)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireItem(Item.of('create:water_wheel'), 'input_1')
-        .produceItem(Item.of('kubejs:water_wheel', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 86,
+        inputs: [{"slot": 0, "item": "create:water_wheel", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:water_wheel"}],
+        jei: true,
+        minRPM: 256
+    }).id('mbd2:organ_processing_table/r14')
+
+    MBDWork.on('mbd2:organ_processing_table/r15', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const item = machine.getItemStored('input_1')
@@ -78,28 +86,26 @@ ServerEvents.recipes(event => {
             if (nutritionbar < 100) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r15', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 100)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireItem(
-            Item.of(
-                'create_biotech:large_cardboard_box',
-                '{CapturedEntity:{id:"crittersandcompanions:otter"},CapturedEntityDescId:"entity.crittersandcompanions.otter"}'
-            ).weakNBT(),
-            'input_1'
-        )
-        .requireItem(Item.of('kubejs:flesh_mechanism'), 'input_2')
-        .produceItem(Item.of('kubejs:mechanical_saw', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 85,
+        inputs: [{"slot": 0, "item": "create_biotech:large_cardboard_box", "nbt": "{CapturedEntity:{id:\"crittersandcompanions:otter\"},CapturedEntityDescId:\"entity.crittersandcompanions.otter\"}"}, {"slot": 1, "item": "kubejs:flesh_mechanism", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:mechanical_saw"}],
+        jei: true,
+        minRPM: 256
+    }).id('mbd2:organ_processing_table/r15')
+
+    MBDWork.on('mbd2:organ_processing_table/r16', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const item = machine.getItemStored('input_1')
@@ -110,28 +116,26 @@ ServerEvents.recipes(event => {
             if (nutritionbar < 100) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r16', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 100)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireItem(
-            Item.of(
-                'create_biotech:large_cardboard_box',
-                '{CapturedEntity:{id:"cataclysm:netherite_ministrosity"},CapturedEntityDescId:"entity.cataclysm.netherite_ministrosity"}'
-            ).weakNBT(),
-            'input_1'
-        )
-        .requireItem(Item.of('kubejs:flesh_mechanism'), 'input_2')
-        .produceItem(Item.of('kubejs:encased_fan', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 84,
+        inputs: [{"slot": 0, "item": "create_biotech:large_cardboard_box", "nbt": "{CapturedEntity:{id:\"cataclysm:netherite_ministrosity\"},CapturedEntityDescId:\"entity.cataclysm.netherite_ministrosity\"}"}, {"slot": 1, "item": "kubejs:flesh_mechanism", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:encased_fan"}],
+        jei: true,
+        minRPM: 256
+    }).id('mbd2:organ_processing_table/r16')
+
+    MBDWork.on('mbd2:organ_processing_table/r17', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const item = machine.getItemStored('input_1')
@@ -142,28 +146,26 @@ ServerEvents.recipes(event => {
             if (nutritionbar < 100) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r17', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 100)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireItem(
-            Item.of(
-                'create_biotech:large_cardboard_box',
-                '{CapturedEntity:{id:"minecraft:warden"},CapturedEntityDescId:"entity.minecraft.warden"}'
-            ).weakNBT(),
-            'input_1'
-        )
-        .requireItem(Item.of('kubejs:flesh_mechanism'), 'input_2')
-        .produceItem(Item.of('kubejs:mechanical_mixer', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 83,
+        inputs: [{"slot": 0, "item": "create_biotech:large_cardboard_box", "nbt": "{CapturedEntity:{id:\"minecraft:warden\"},CapturedEntityDescId:\"entity.minecraft.warden\"}"}, {"slot": 1, "item": "kubejs:flesh_mechanism", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:mechanical_mixer"}],
+        jei: true,
+        minRPM: 256
+    }).id('mbd2:organ_processing_table/r17')
+
+    MBDWork.on('mbd2:organ_processing_table/r18', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const item = machine.getItemStored('input_1')
@@ -174,30 +176,29 @@ ServerEvents.recipes(event => {
             if (nutritionbar < 200) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r18', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 200)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(
-            Item.of(
-                'create_biotech:large_cardboard_box',
-                '{CapturedEntity:{id:"cataclysm:the_prowler"},CapturedEntityDescId:"entity.cataclysm.the_prowler"}'
-            ).weakNBT(),
-            'input_1'
-        )
-        .requireItem(Item.of('kubejs:flesh_mechanism'), 'input_2')
-        .produceItem(Item.of('kubejs:deployer', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 82,
+        inputs: [{"slot": 0, "item": "create_biotech:large_cardboard_box", "nbt": "{CapturedEntity:{id:\"cataclysm:the_prowler\"},CapturedEntityDescId:\"entity.cataclysm.the_prowler\"}"}, {"slot": 1, "item": "kubejs:flesh_mechanism", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:deployer"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r18')
+
+    MBDWork.on('mbd2:organ_processing_table/r19', 'check', ctx => {
             const machine = ctx.getMachine()
+            if (!machine.getOwner() || !machine.getItemStored('output_1').isEmpty()) return false
             const data = machine.getData()
             const item = machine.getItemStored('input_1')
             let nbt = item.getNbt()
@@ -207,8 +208,7 @@ ServerEvents.recipes(event => {
             if (nutritionbar < 30) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r19', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const item = machine.getItemStored('input_1')
@@ -218,18 +218,24 @@ ServerEvents.recipes(event => {
             item.shrink(1)
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 30)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
-            if (!AStages.playerHasStage(machine.owner, 'ftb_advance_organ_processing_table_2')) {
-                AStages.addStageToPlayer(machine.owner, 'ftb_advance_organ_processing_table_2')
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
+            if (!AStages.playerHasStage(machine.getOwner(), 'ftb_advance_organ_processing_table_2')) {
+                AStages.addStageToPlayer(machine.getOwner(), 'ftb_advance_organ_processing_table_2')
             }
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .resetOnError()
-        .hide()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 81,
+        inputs: [],
+        outputs: [],
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r19')
+
+    MBDWork.on('mbd2:organ_processing_table/r20', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const item = machine.getItemStored('input_2')
@@ -238,88 +244,108 @@ ServerEvents.recipes(event => {
             if (nutritionbar < 300) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r20', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 300)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(Item.of('create:belt_connector'), 'input_1')
-        .produceItem(Item.of('kubejs:belt_connecter', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 80,
+        inputs: [{"slot": 0, "item": "create:belt_connector", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:belt_connecter"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r20')
+
+    MBDWork.on('mbd2:organ_processing_table/r21', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             if (nutritionbar < 300) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r21', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 300)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(Item.of('create:smart_chute'), 'input_1')
-        .produceItem(Item.of('kubejs:smart_chute', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 79,
+        inputs: [{"slot": 0, "item": "create:smart_chute", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:smart_chute"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r21')
+
+    MBDWork.on('mbd2:organ_processing_table/r22', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             if (nutritionbar < 300) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r22', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 300)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(Item.of('create:brass_funnel'), 'input_1')
-        .produceItem(Item.of('kubejs:brass_funnel', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 78,
+        inputs: [{"slot": 0, "item": "create:brass_funnel", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:brass_funnel"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r22')
+
+    MBDWork.on('mbd2:organ_processing_table/r23', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             if (nutritionbar < 300) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r23', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 300)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(Item.of('kubejs:animal_stomach'), 'input_1')
-        .produceItem(Item.of('kubejs:magnetic_stomach', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 100)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 77,
+        inputs: [{"slot": 0, "item": "kubejs:animal_stomach", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:magnetic_stomach"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r23')
+
+    MBDWork.on('mbd2:organ_processing_table/r24', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const item2 = machine.getItemStored('input_2')
@@ -331,35 +357,37 @@ ServerEvents.recipes(event => {
             if (nutritionbar < 10) return ctx.error('')
             return ctx.success()
         })
-        .requireFunctionOnStart(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r24', 'finish', ctx => {
             const machine = ctx.getMachine()
-            const item = machine.getItemStored('input_1')
-            item.shrink(1)
-            return ctx.success()
-        })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
-            const machine = ctx.getMachine()
+            machine.getItemStored('input_1').shrink(1)
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 10)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             let chance = Math.floor(Math.random() * 101)
             if (chance == 100) {
                 return ctx.success()
             }
-            return ctx.error('')
+            return ctx.miss()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .produceItem(Item.of('kubejs:search_everything'), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 1200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 100,
+        scripted: true,
+        priority: 76,
+        inputs: [],
+        outputs: [{"slot": 0, "item": "kubejs:search_everything"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r24')
+
+    MBDWork.on('mbd2:organ_processing_table/r25', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const item = machine.getItemStored('input_2')
-            const entity = machine.owner
+            const entity = machine.getOwner()
+            if (!entity || !entity.chestCavityInstance) return false
             const chestCavity = entity.chestCavityInstance
             if (chestCavity.getInventoryType() == 'kubejs:factory') return ctx.error('')
             if (item.getId() != 'kubejs:factory_heart') return ctx.error('')
@@ -367,25 +395,29 @@ ServerEvents.recipes(event => {
             if (nutritionbar < 980) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r25', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 980)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
-            const entity = machine.owner
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
+            const entity = machine.getOwner()
             const chestCavity = entity.chestCavityInstance
             chestCavity.setInventoryType('kubejs:factory')
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(Item.of('create:cogwheel', 64), 'input_1')
-        .resetOnError()
-        .hide()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 1200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 1200,
+        scripted: true,
+        priority: 75,
+        inputs: [{"slot": 0, "item": "create:cogwheel", "count": 64, "anyNbt": true}],
+        outputs: [],
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r25')
+
+    MBDWork.on('mbd2:organ_processing_table/r26', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const item = machine.getItemStored('input_2')
@@ -395,8 +427,7 @@ ServerEvents.recipes(event => {
             if (nutritionbar < 800) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r26', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const item = machine.getItemStored('input_2')
@@ -405,123 +436,154 @@ ServerEvents.recipes(event => {
             item.shrink(1)
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 800)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(Item.of('create:experience_nugget', 64), 'input_1')
-        .produceItem(Item.of('kubejs:enchanting_stresssourse', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 1200,
+        scripted: true,
+        priority: 74,
+        inputs: [{"slot": 0, "item": "create:experience_nugget", "count": 64, "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:enchanting_stresssourse"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r26')
+
+    MBDWork.on('mbd2:organ_processing_table/r27', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             if (nutritionbar < 300) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r27', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 300)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(Item.of('kubejs:animal_intestine'), 'input_1')
-        .produceItem(Item.of('kubejs:teleport_intestine', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 73,
+        inputs: [{"slot": 0, "item": "kubejs:animal_intestine", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:teleport_intestine"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r27')
+
+    MBDWork.on('mbd2:organ_processing_table/r28', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             if (nutritionbar < 300) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r28', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 300)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(Item.of('kubejs:animal_spleen'), 'input_1')
-        .produceItem(Item.of('kubejs:recovery_spleen', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 72,
+        inputs: [{"slot": 0, "item": "kubejs:animal_spleen", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:recovery_spleen"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r28')
+
+    MBDWork.on('mbd2:organ_processing_table/r29', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             if (nutritionbar < 300) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r29', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 300)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(Item.of('kubejs:animal_muscle'), 'input_1')
-        .produceItem(Item.of('kubejs:wrench_muscle', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 71,
+        inputs: [{"slot": 0, "item": "kubejs:animal_muscle", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:wrench_muscle"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r29')
+
+    MBDWork.on('mbd2:organ_processing_table/r30', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             if (nutritionbar < 300) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r30', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 300)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(Item.of('kubejs:belt_connecter'), 'input_1')
-        .requireItem(Item.of('kubejs:worm_larva'), 'input_2')
-        .produceItem(Item.of('kubejs:gula_belt', 1), 'output_1')
-        .resetOnError()
-    event.recipes.custommachinery
-        .custom_machine('kubejs:organ_processing_table', 200)
-        .requireFunctionToStart(ctx => {
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 70,
+        inputs: [{"slot": 0, "item": "kubejs:belt_connecter", "anyNbt": true}, {"slot": 1, "item": "kubejs:worm_larva", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:gula_belt"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r30')
+
+    MBDWork.on('mbd2:organ_processing_table/r31', 'check', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             if (nutritionbar < 300) return ctx.error('')
             return ctx.success()
         })
-        .requireSU(256)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:organ_processing_table/r31', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 300)
-            incrORGANPROCESSINGTABLERuns(machine.owner)
+            incrORGANPROCESSINGTABLERuns(machine.getOwner())
             return ctx.success()
         })
-        .requireStructure(organProcessingTableStructure, organProcessingTableStructureMapping)
-        .requireItem(Item.of('kubejs:belt_connecter'), 'input_1')
-        .requireItem(Item.of('kubejs:flame_crystal'), 'input_2')
-        .produceItem(Item.of('kubejs:mechanized_belt', 1), 'output_1')
-        .resetOnError()
+    event.custom({
+        type: "mbd2:organ_processing_table",
+        duration: 200,
+        scripted: true,
+        priority: 69,
+        inputs: [{"slot": 0, "item": "kubejs:belt_connecter", "anyNbt": true}, {"slot": 1, "item": "kubejs:flame_crystal", "anyNbt": true}],
+        outputs: [{"slot": 0, "item": "kubejs:mechanized_belt"}],
+        jei: true,
+        minRPM: 256,
+        structure: mbd2Pattern(organProcessingTableStructure, organProcessingTableStructureMapping)
+    }).id('mbd2:organ_processing_table/r31')
+
 })

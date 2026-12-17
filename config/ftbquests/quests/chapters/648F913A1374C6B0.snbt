@@ -78,7 +78,7 @@
 			y: -13.7d
 		}
 		{
-			click: "command:/ponder kubejs:growth_vat"
+			click: "command:/ponder mbd2:growth_vat"
 			dependency: "2A309A1975C86D4A"
 			height: 1.0d
 			hover: ["ftbquests.chapter.648F913A1374C6B0.image.hovertext1"]
@@ -170,7 +170,7 @@
 			subtitle: "{ftbquests.chapter.648F913A1374C6B0.quest2A309A1975C86D4A.subtitle}"
 			tasks: [{
 				id: "1D55D02A399C15F2"
-				item: "kubejs:growth_vat"
+				item: "mbd2:growth_vat"
 				type: "item"
 			}]
 			title: "{ftbquests.chapter.648F913A1374C6B0.quest2A309A1975C86D4A.title}"
@@ -645,7 +645,7 @@
 			shape: "diamond"
 			subtitle: "{ftbquests.chapter.648F913A1374C6B0.quest59B331E95DB82528.subtitle}"
 			tasks: [{
-				icon: "kubejs:growth_vat"
+				icon: "mbd2:growth_vat"
 				id: "214DA6683064BB20"
 				leaderboard: "kubejs:growth_vat_runs"
 				min: 1

@@ -93,8 +93,6 @@ const $PlayerCloneEvent = Java.loadClass('net.minecraftforge.event.entity.player
 
 const $DrunkEffect = Java.loadClass('net.satisfy.brewery.core.effect.DrunkEffect')
 const $Containers = Java.loadClass('net.minecraft.world.Containers')
-const $CustomMachineContainer = Java.loadClass('fr.frinn.custommachinery.common.init.CustomMachineContainer')
-const $MachineTile = Java.loadClass('fr.frinn.custommachinery.api.machine.MachineTile')
 
 const $CustomGoal = Java.loadClass('net.liopyu.entityjs.common.util.ai.CustomGoal')
 
@@ -111,8 +109,6 @@ const $LootTable = Java.loadClass('net.minecraft.world.level.storage.loot.LootTa
 
 const $UserBanListEntry = Java.loadClass('net.minecraft.server.players.UserBanListEntry')
 const $CoinValue = Java.loadClass('io.github.lightman314.lightmanscurrency.api.money.value.builtin.CoinValue')
-const $MachineJS = Java.loadClass('fr.frinn.custommachinery.common.integration.kubejs.function.MachineJS')
-const $CustomMachineTile = Java.loadClass('fr.frinn.custommachinery.common.init.CustomMachineTile')
 const $GatewayEntity = Java.loadClass('dev.shadowsoffire.gateways.entity.GatewayEntity')
 const $AbstractDeepling = Java.loadClass('com.github.L_Ender.cataclysm.entity.Deepling.AbstractDeepling')
 const $Date = Java.loadClass('java.util.Date')

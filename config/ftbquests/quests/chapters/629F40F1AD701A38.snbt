@@ -1164,7 +1164,7 @@
 				"{ftbquests.chapter.629F40F1AD701A38.quest235761180CC8A85E.description3}"
 			]
 			hide_dependency_lines: true
-			icon: "kubejs:world_computer"
+			icon: "mbd2:world_computer"
 			id: "235761180CC8A85E"
 			min_required_dependencies: 1
 			rewards: [{

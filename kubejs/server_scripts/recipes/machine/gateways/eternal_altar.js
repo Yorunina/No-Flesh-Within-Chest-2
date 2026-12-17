@@ -1,7 +1,21 @@
 // priority: 500
 ServerEvents.recipes(event => {
-    event.recipes.custommachinery.custom_machine('kubejs:eternal_altar', 200)
-        .requireFunctionOnEnd(ctx => {
+    MBDWork.on('mbd2:eternal_altar/r01', 'check', ctx => {
+            const machine = ctx.getMachine()
+            const data = machine.getData()
+            const block = ctx.getBlock()
+            const level = block.getLevel()
+            const gatewayPos = block.getPos().above(2)
+            let entityList = GetEntityWithinRadius(level, gatewayPos, 1, (pLevel, pEntity) => pEntity instanceof $GatewayEntity)
+            if (entityList.length > 0) return ctx.error('')
+            return ctx.success()
+        })
+    MBDWork.on('mbd2:eternal_altar/r01', 'start', ctx => {
+            const awake = ctx.getItemStored('input_awake')
+            ctx.getData().putFloat('levelModifier', GatewayAwakeStoneLevelMap[awake.getId()] || 0)
+            return true
+        })
+    MBDWork.on('mbd2:eternal_altar/r01', 'finish', ctx => {
             const machine = ctx.getMachine()
             const data = machine.getData()
             const block = ctx.getBlock()
@@ -70,32 +84,26 @@ ServerEvents.recipes(event => {
             level.playSound(null, gatewayPos.getX(), gatewayPos.getY(), gatewayPos.getZ(), 'block.bell.use', player.getSoundSource(), 1, 1)
             return ctx.success()
         })
-        .requireFunctionToStart(ctx => {
-            const machine = ctx.getMachine()
-            const data = machine.getData()
-            const block = ctx.getBlock()
-            const level = block.getLevel()
-            const gatewayPos = block.getPos().above(2)
-            const inputAwake = machine.getItemStored('input_awake')
-            const awakeStoneLevel = GatewayAwakeStoneLevelMap[inputAwake.getId()]
-            let entityList = GetEntityWithinRadius(level, gatewayPos, 1, (pLevel, pEntity) => pEntity instanceof $GatewayEntity)
-            if (entityList.length > 0) return ctx.error('')
-            data.putFloat('levelModifier', awakeStoneLevel ? awakeStoneLevel : 0)
-            return ctx.success()
-        })
-        .requireItemTag('#kubejs:gateways_awake_stone', 1, 'input_awake')
-        .resetOnError()
+    event.custom({
+        type: "mbd2:eternal_altar",
+        duration: 200,
+        scripted: true,
+        priority: 99,
+        inputs: [{"slot": 1, "tag": "kubejs:gateways_awake_stone", "anyNbt": true}],
+        outputs: []
+    }).id('mbd2:eternal_altar/r01')
+
 })
 
 /**
- * 
- * @param {CustomMachine} machine 
+ *
+ * @param {CustomMachine} machine
  * @param {Player} player
- * @param {Number} levelIndicator 
- * @param {Number} chaosIndicator 
- * @param {Number} typeIndicator 
- * @param {Internal.ItemStack} extractantItem 
- * @param {Internal.ItemStack} auxiliaryItem 
+ * @param {Number} levelIndicator
+ * @param {Number} chaosIndicator
+ * @param {Number} typeIndicator
+ * @param {Internal.ItemStack} extractantItem
+ * @param {Internal.ItemStack} auxiliaryItem
  * @returns {Internal.List<Internal.Reward>}
  */
 function eternalAltarGatewayReward(machine, player, levelIndicator, chaosIndicator, typeIndicator, extractantItem, auxiliaryItem) {
@@ -119,13 +127,13 @@ function eternalAltarGatewayReward(machine, player, levelIndicator, chaosIndicat
         let chaosModifier = GatewayAuxiliaryMaterialChaosMap[auxiliaryItem.getId()]
         rewardList.push(new GatewayFunctionReward((ctx) => {
             let targetChaos = Clamp(chaosIndicator + chaosModifier, 0, 60)
-            data.put('chaos_indicator', targetChaos)
+            data.putFloat('chaos_indicator', targetChaos)
 
             let targetType = Clamp(typeIndicator + typeModifier, 0, 60)
-            data.put('type_indicator', targetType)
+            data.putFloat('type_indicator', targetType)
         }))
     } else {
-        data.put('chaos_indicator', Clamp(chaosIndicator - levelModifier - 1, 0, 60))
+        data.putFloat('chaos_indicator', Clamp(chaosIndicator - levelModifier - 1, 0, 60))
     }
 
     eternalAltarSubmitQuest(player, levelIndicator, chaosIndicator, typeIndicator)

@@ -35,7 +35,7 @@
 			y: 19.5d
 		}
 		{
-			click: "command:/ponder kubejs:mantle_energy_extractor"
+			click: "command:/ponder mbd2:mantle_energy_extractor"
 			dependency: "12E7C53A56C43097"
 			height: 1.0d
 			hover: ["ftbquests.chapter.79D02A9A3478432C.image.hovertext1"]
@@ -454,7 +454,7 @@
 			subtitle: "{ftbquests.chapter.79D02A9A3478432C.quest12E7C53A56C43097.subtitle}"
 			tasks: [{
 				id: "7A9E166AA017CCB5"
-				item: "kubejs:mantle_energy_extractor"
+				item: "mbd2:mantle_energy_extractor"
 				type: "item"
 			}]
 			title: "{ftbquests.chapter.79D02A9A3478432C.quest12E7C53A56C43097.title}"
@@ -523,7 +523,7 @@
 				}
 				{
 					count: 1L
-					icon: "kubejs:mantle_energy_extractor"
+					icon: "mbd2:mantle_energy_extractor"
 					id: "279EDFC7D82DBD1D"
 					kubeId: "mantle_energy_1"
 					title: "{ftbquests.chapter.79D02A9A3478432C.quest6A448983C7C3821F.task.2854965263217835293.title}"
@@ -637,7 +637,7 @@
 				}
 				{
 					count: 1L
-					icon: "kubejs:mantle_energy_extractor"
+					icon: "mbd2:mantle_energy_extractor"
 					id: "66EBD34DD1D8900D"
 					kubeId: "mantle_energy_2"
 					title: "{ftbquests.chapter.79D02A9A3478432C.quest5698C2BCBD15755E.task.7416253542582226957.title}"
@@ -675,7 +675,7 @@
 				}
 				{
 					count: 1L
-					icon: "kubejs:mantle_energy_extractor"
+					icon: "mbd2:mantle_energy_extractor"
 					id: "2A82CF0A8C44849D"
 					kubeId: "mantle_energy_3"
 					title: "{ftbquests.chapter.79D02A9A3478432C.quest6C072BC0C779A842.task.3063238340775281821.title}"
@@ -727,7 +727,7 @@
 				}
 				{
 					count: 1L
-					icon: "kubejs:mantle_energy_extractor"
+					icon: "mbd2:mantle_energy_extractor"
 					id: "6520EBEC5B147103"
 					kubeId: "mantle_energy_5"
 					title: "{ftbquests.chapter.79D02A9A3478432C.quest9984D1A3CED172D.task.7287083597458338051.title}"
@@ -758,7 +758,7 @@
 				}
 				{
 					count: 1L
-					icon: "kubejs:mantle_energy_extractor"
+					icon: "mbd2:mantle_energy_extractor"
 					id: "0EF19C4B53B845C5"
 					kubeId: "mantle_energy_4"
 					title: "{ftbquests.chapter.79D02A9A3478432C.quest35B97602E1EF9998.task.1076813633259324869.title}"
@@ -807,7 +807,7 @@
 				}
 				{
 					count: 1L
-					icon: "kubejs:mantle_energy_extractor"
+					icon: "mbd2:mantle_energy_extractor"
 					id: "5AFE6AF77042F9ED"
 					kubeId: "mantle_energy_6"
 					title: "{ftbquests.chapter.79D02A9A3478432C.quest2D3B9F0DC2C2E9A6.task.6556795718470924781.title}"
@@ -884,7 +884,7 @@
 				}
 				{
 					count: 1L
-					icon: "kubejs:mantle_energy_extractor"
+					icon: "mbd2:mantle_energy_extractor"
 					id: "6C1779BEC9AAB170"
 					kubeId: "mantle_energy_8"
 					title: "{ftbquests.chapter.79D02A9A3478432C.quest4A18DD9C6C5C3D20.task.7788827940894716272.title}"
@@ -960,7 +960,7 @@
 				}
 				{
 					count: 1L
-					icon: "kubejs:mantle_energy_extractor"
+					icon: "mbd2:mantle_energy_extractor"
 					id: "728F705B3AB9CFA6"
 					kubeId: "mantle_energy_7"
 					title: "{ftbquests.chapter.79D02A9A3478432C.quest1102A6F1A9DDBE96.task.8254940179122999206.title}"
@@ -1640,7 +1640,7 @@
 			]
 			hide_dependency_lines: true
 			hide_until_deps_complete: true
-			icon: "kubejs:world_computer"
+			icon: "mbd2:world_computer"
 			id: "5BFA9E175D1944CF"
 			rewards: [{
 				id: "2A383940B154C593"

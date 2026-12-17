@@ -7,7 +7,7 @@
 	id: "14409C4AEBA1888C"
 	images: [
 		{
-			click: "command:/ponder kubejs:organ_processing_table"
+			click: "command:/ponder mbd2:organ_processing_table"
 			dependency: "4A3A35A63B8A869C"
 			height: 1.0d
 			hover: ["ftbquests.chapter.14409C4AEBA1888C.image.hovertext1"]
@@ -471,7 +471,7 @@
 			]
 			hide_dependency_lines: true
 			hide_until_deps_complete: true
-			icon: "kubejs:organ_processing_table"
+			icon: "mbd2:organ_processing_table"
 			id: "4A3A35A63B8A869C"
 			rewards: [
 				{
@@ -488,7 +488,7 @@
 			]
 			subtitle: "{ftbquests.chapter.14409C4AEBA1888C.quest4A3A35A63B8A869C.subtitle}"
 			tasks: [{
-				block: "kubejs:organ_processing_table"
+				block: "mbd2:organ_processing_table"
 				block_type: 0
 				checkItem: false
 				id: "57D1EC07F8AA9935"
@@ -621,7 +621,7 @@
 			shape: "diamond"
 			subtitle: "{ftbquests.chapter.14409C4AEBA1888C.questC6869977312EEA2.subtitle}"
 			tasks: [{
-				icon: "kubejs:organ_processing_table"
+				icon: "mbd2:organ_processing_table"
 				id: "707F343148A60B1A"
 				leaderboard: "kubejs:organ_processing_table_runs"
 				min: 1
@@ -858,7 +858,7 @@
 				}
 				{
 					auto: "enabled"
-					icon: "kubejs:organ_processing_table"
+					icon: "mbd2:organ_processing_table"
 					id: "4EB7E9EA81F5C532"
 					ignore_reward_blocking: true
 					isServer: false
@@ -922,7 +922,7 @@
 			}]
 			subtitle: "{ftbquests.chapter.14409C4AEBA1888C.quest5ADB336C403D6716.subtitle}"
 			tasks: [{
-				icon: "kubejs:organ_processing_table"
+				icon: "mbd2:organ_processing_table"
 				id: "0D220CC8B36C58D2"
 				isServer: false
 				stage: "ftb_advance_organ_processing_table_2"
@@ -1373,7 +1373,7 @@
 			subtitle: "{ftbquests.chapter.14409C4AEBA1888C.quest1912855FF1B51A51.subtitle}"
 			tasks: [{
 				id: "1CC07B200BFD84DE"
-				item: "kubejs:stress_extract"
+				item: "mbd2:stress_extract"
 				type: "item"
 			}]
 			x: -9.309523809523789d
