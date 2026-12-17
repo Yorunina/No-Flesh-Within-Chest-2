@@ -1,34 +1,64 @@
 // priority: 800
 ItemEvents.tooltip(tooltip => {
+    var t = Text.translatable
+    const violet = Color.of('#d5b3ff')
+    const mint = Color.of('#8de4d2')
+    const label = Color.of('#afb2c4')
+
     tooltip.addAdvanced('kubejs:dim_seed', (item, advanced, text) => {
-        if (!tooltip.isShift()) {
-            text.add(1, Text.translatable('dim_seed.intro').gray())
+        var details = tooltip.isShift()
+        if (details && tooltip.isCtrl()) return
+        text.remove(t(details ? 'item.tetra.tooltip_expanded' : 'item.tetra.tooltip_expand'))
+        if (!item.nbt || !item.nbt.contains('dim_seed/embryo')) {
+            text.add(1, t('dim_seed.intro').color(violet))
+            text.add(2, t('dim_seed.empty').gray())
             return
         }
-        // Shift 展示实际参数；Ctrl + Shift 保留 Tetra 原生模块与改良等级。
-        if (tooltip.isCtrl()) return
-        var lines = getSeedDetails(item)
+        var lines = getSeedDetails(item, details)
         if (!lines) {
-            text.add(1, Text.translatable('dim_seed.invalid'))
+            text.add(1, t('dim_seed.invalid').red())
             return
         }
-        var modular = /** @type {Internal.ModularItem} */ (item.getItem())
-        text.removeAll(modular.getPartsTooltip(item))
+        if (details) {
+            var modular = /** @type {Internal.ModularItem} */ (item.getItem())
+            text.removeAll(modular.getPartsTooltip(item))
+            lines.push(t('dim_seed.parts', Text.of('[Ctrl + Shift]').color(violet)).gray())
+        } else {
+            lines.push(t('dim_seed.intro').gray())
+            lines.push(t('dim_seed.details', Text.of('[Shift]').color(violet)).gray())
+        }
         text.addAll(1, lines)
     })
 
-    function getSeedDetails(item) {
-        var t = Text.translatable
+    /** @param {number|string} value */
+    function number(value) {
+        return Text.of(String(value)).color(mint)
+    }
+
+    /** @param {Internal.MutableComponent[]} list */
+    function joined(list) {
+        return JoinWithSeparator('   ·   ', list).color(label)
+    }
+
+    /** @param {Internal.ItemStack} item @param {boolean} details */
+    function getSeedDetails(item, details) {
         try {
             var seed = /** @type {any} */ (global)
             var core = seed.dimSeedCore(item)
             var values = seed.readDimSeed(item)
             var biome = values.biome || (core === 'continent' ? null : 'minecraft:plains')
             var biomeName = biome ? t('biome.' + biome.replace(':', '.')) : t('dim_seed.biome.natural')
-            var result = []
+            var title = [t('dim_seed.core.' + core).color(violet)]
+            var layers = values.layers || 3
+            if (core === 'flat') title.push(t('dim_seed.layers', String(layers)).color(violet))
+            title.push(biomeName.white())
+            var result = [joined(title)]
+            if (!details) return result
+            /** @param {Internal.MutableComponent} line */
+            var detail = line => {
+                result.push(JoinWithSeparator('', [Text.of('    '), line]).color(label))
+            }
             if (core === 'flat') {
-                var layers = values.layers || 3
-                result.push(t('dim_seed.profile', String(layers), biomeName))
                 var defaults = ['grass_block', 'dirt', 'stone', 'deepslate', 'stone', 'stone']
                 var heights = [1, 4, 32, 64, 16, 16]
                 for (var i = 0; i < defaults.length; i++) {
@@ -40,49 +70,58 @@ ItemEvents.tooltip(tooltip => {
                     }
                     var stack = Item.of(block || 'minecraft:' + defaults[i])
                     if (stack.isEmpty()) return null
-                    result.push(t('dim_seed.stratum', t('dim_seed.layer.' + i), stack.getHoverName(), String(height || heights[i])))
+                    var depth = height || heights[i]
+                    var padding = depth < 10 ? '    ' : depth < 100 ? '  ' : ''
+                    detail(t('dim_seed.stratum', t('dim_seed.layer.' + i), number(padding + depth), stack.getHoverName().copy().white()))
                 }
             } else {
-                result.push(t('dim_seed.terrain_profile', t('dim_seed.core.' + core), biomeName))
                 if (core === 'islands') {
-                    ;['island_scale', 'island_density', 'island_thickness', 'island_spread'].forEach(field => {
-                        var step = values[field] || 0
-                        var label = t('tetra.tweak.seed_' + field + '.label')
-                        result.push(step === 0 ? t('dim_seed.island_step.default', label)
-                            : t('dim_seed.island_step', label, step > 0 ? '+' + step : String(step)))
-                    })
+                    var fields = ['island_scale', 'island_density', 'island_thickness', 'island_spread']
+                    if (fields.some(field => values[field])) {
+                        var steps = fields.map(field => {
+                            var step = values[field] || 0
+                            return t('dim_seed.' + field, step ? number(step > 0 ? '+' + step : step) : Text.of('0').gray())
+                        })
+                        detail(joined(steps.slice(0, 2)))
+                        detail(joined(steps.slice(2)))
+                    } else detail(t('dim_seed.island_default'))
                 }
-                var samples = ['surface', 'body', 'ore']
-                for (var i = 0; i < samples.length; i++) {
-                    var field = samples[i]
+                var samples = []
+                var materials = ['surface', 'body']
+                for (var i = 0; i < materials.length; i++) {
+                    var field = materials[i]
                     if (!values[field]) continue
                     var stack = Item.of(values[field])
                     if (stack.isEmpty()) return null
-                    result.push(t('dim_seed.' + field, stack.getHoverName()))
+                    samples.push(t('dim_seed.' + field, stack.getHoverName().copy().white()))
+                }
+                if (samples.length) detail(joined(samples))
+                if (values.sea_level) detail(t('dim_seed.sea_level', number(values.sea_level)))
+                if (values.ore) {
+                    var ore = Item.of(values.ore)
+                    if (ore.isEmpty()) return null
+                    result.push(t('dim_seed.ore', ore.getHoverName().copy().white()).color(violet))
+                    detail(t('dim_seed.ore_rate', number(values.attempts || 8), number(values.size || 8)))
                 }
                 var features = ['natural_ores', 'dungeons', 'village', 'coliseum']
-                    .filter(field => values[field]).map(field => t('dim_seed.' + field))
-                for (var i = 0; i < features.length; i += 2) {
-                    result.push(JoinWithSeparator(' · ', features.slice(i, i + 2)))
-                }
-                if (values.ore) {
-                    result.push(t('dim_seed.attempts', String(values.attempts === undefined ? 8 : values.attempts)))
-                    result.push(t('dim_seed.size', String(values.size === undefined ? 8 : values.size)))
-                }
-                ;['density', 'sea_level'].forEach(field => {
-                    if (values[field]) result.push(t('dim_seed.' + field, String(values[field])))
-                })
+                    .filter(field => values[field]).map(field => t('dim_seed.' + field).white())
+                if (features.length) result.push(t('dim_seed.features', JoinWithSeparator(' · ', features).color(label)).color(violet))
+                if (values.density) detail(t('dim_seed.density', number(values.density)))
             }
             /** @type {Internal.MutableComponent[]} */
             var environment = []
             ;['mavity', 'time_scale'].forEach(field => {
                 if (values[field] === undefined) return
                 var multiplier = Number(Number(values[field]).toPrecision(12))
-                environment.push(t('dim_seed.' + field, String(multiplier)))
+                environment.push(t('dim_seed.' + field, number('×' + multiplier)))
             })
-            if (environment.length) result.push(JoinWithSeparator(' · ', environment))
-            if (values.color !== undefined) result.push(t('dim_seed.color.' + values.color))
-            result.push(t('dim_seed.use').gray())
+            if (values.color !== undefined) {
+                var tint = t('dim_seed.color.' + values.color).color(Color.of(values.color === 16711680 ? '#ff8585' : '#ffda80'))
+                environment.push(t('dim_seed.portal', tint))
+            }
+            if (environment.length) result.push(t('dim_seed.environment', joined(environment.slice(0, 2))).color(violet))
+            if (environment.length > 2) detail(environment[2])
+            result.push(Text.empty(), t('dim_seed.use').gray())
             return result
         } catch (error) {
             return null
