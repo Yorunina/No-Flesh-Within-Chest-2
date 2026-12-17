@@ -1,5 +1,15 @@
 // priority: 1800
 
+/** @param {any} values @returns {Record<string, any>} */
+function BuildDimSeedWorldgen(values) {
+    var structures = values.structures || []
+    if (values.density && !structures.length) throw new Error('Missing structure')
+    return {
+        natural_ores: !!values.natural_ores, dungeons: !!values.dungeons,
+        structures: structures, density: 1 + (values.density || 0)
+    }
+}
+
 (function () {
     var defaultLayerCount = 3
     var defaultSurface = 'minecraft:grass_block'
@@ -103,13 +113,7 @@
         parameters: parameters,
         /** @param {any} draft @param {any} values */
         validate: function (draft, values) {
-            if (values.density && !values.structures) throw new Error('Missing structure')
-            if (values.structures) {
-                draft.options.seed_worldgen = {
-                    natural_ores: false, dungeons: false,
-                    structures: values.structures, density: 1 + (values.density || 0)
-                }
-            }
+            if (values.structures || values.density) draft.options.seed_worldgen = BuildDimSeedWorldgen(values)
         }
     }))
 })()

@@ -86,8 +86,8 @@
         router.vegetation = climate('minecraft:surface_secondary')
         // 沿温湿度平面的单位圆均分，避免群系越多，首尾两项占地越大。
         var angleStep = 2 * Math.acos(-1) / ids.length
+        if (new Set(ids).size !== ids.length) throw new Error('Duplicate biome')
         var entries = ids.map((id, i) => {
-            if (ids.indexOf(id) !== i) throw new Error('Duplicate biome: ' + id)
             var angle = angleStep * i
             return { biome: id, parameters: {
                 temperature: Math.cos(angle), humidity: Math.sin(angle),
@@ -124,8 +124,7 @@
             /** @param {any} draft @param {any} values @param {any} context */
             validate: function (draft, values, context) {
                 if (!values.ore && (values.attempts || values.size)) throw new Error('Missing ore sample')
-                var structures = values.structures || []
-                if (values.density && !structures.length) throw new Error('Missing structure')
+                var rules = draft.options.seed_worldgen = BuildDimSeedWorldgen(values)
                 var generator = draft.dimension.generator
                 var settings = JSON.parse(String(/** @type {any} */ (InfinityPortalCreator).seedNoiseSettings(context.server, islands)))
                 var biomes = values.biomes || []
@@ -158,11 +157,7 @@
                     ] }
                 }
                 generator.settings = settings
-                /** @type {Record<string, any>} */
-                var rules = draft.options.seed_worldgen = {
-                    natural_ores: !!values.natural_ores, dungeons: !!values.dungeons,
-                    structures: structures, density: 1 + (values.density || 0)
-                }
+
                 if (values.ore) {
                     rules.ore = values.ore
                     rules.attempts = values.attempts || 8

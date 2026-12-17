@@ -31,10 +31,14 @@ const DimSeedTweaks = {
 }
 const DimSeedHeights = [4, 8, 16, 32, 64]
 // 与 biome 图纸的 seed_biome 等级一一对应。
-const DimSeedBiomeItems = ['minecraft:wheat', 'minecraft:cactus', 'minecraft:oak_sapling', 'minecraft:cherry_sapling', 'minecraft:red_mushroom']
+const DimSeedBiomeItems = [
+    ['minecraft:wheat', 'minecraft:plains'], ['minecraft:cactus', 'minecraft:desert'],
+    ['minecraft:oak_sapling', 'minecraft:forest'], ['minecraft:cherry_sapling', 'minecraft:cherry_grove'],
+    ['minecraft:red_mushroom', 'minecraft:mushroom_fields']
+]
 /** @type {Record<string, Record<string, (number|string)[]>>} */
 const DimSeedCommonChoices = {
-    imprint: { biome: ['minecraft:plains', 'minecraft:desert', 'minecraft:forest', 'minecraft:cherry_grove', 'minecraft:mushroom_fields'], biome_photo: [1], structures: [1], density: [1, 2] },
+    imprint: { biome: DimSeedBiomeItems.map(pair => pair[1]), biome_photo: [1], structures: [1], density: [1, 2] },
     substrate: { surface: [] },
     factor: { mavity: [0.1, 0.4, 1.5, 2], time_scale: [0.5, 2], color: [16711680, 16766720] }
 }
@@ -150,15 +154,7 @@ function ReadDimSeed(stack) {
         var list = /** @type {Internal.ListTag} */ (/** @type {unknown} */ (tag.get('dim_seed_biomes')))
         var count = list ? list.size() : 0
         if (!!count !== !!result.biome_photo || (count && list.getElementType() !== 8)) throw new Error('Invalid biome imprint')
-        /** @type {string[]} */
-        var biomes = []
-        for (var b = 0; b < count; b++) {
-            var entry = String(list.getString(b))
-            if (!DimSeedBiomes.getBoolean(entry) || biomes.indexOf(entry) >= 0) throw new Error('Invalid biome: ' + entry)
-            biomes.push(entry)
-        }
-        if (biomes.length) result.biomes = biomes
-        delete result.biome_photo
+        if (count) result.biomes = ReadDimSeedIds(list, DimSeedBiomes, [])
     } else if (tag.contains('dim_seed_biomes')) {
         throw new Error('Unexpected composite biomes')
     } else if (result.biome_photo || tag.contains('dim_seed_biome')) {
@@ -167,18 +163,14 @@ function ReadDimSeed(stack) {
             throw new Error('Invalid biome imprint')
         }
         result.biome = biome
-        delete result.biome_photo
     }
+    delete result.biome_photo
     var structures = DimSeedStructureFields.filter(field => result[field]).map(field => DimSeedLegacyStructures[field])
     DimSeedStructureFields.forEach(field => delete result[field])
     if (result.structures || tag.contains('dim_seed_structures')) {
         var records = tag.getList('dim_seed_structures', 8)
         if (!result.structures || !records.size()) throw new Error('Invalid structure imprint')
-        for (var i = 0; i < records.size(); i++) {
-            var id = String(records.getString(i))
-            if (!DimSeedSites.contains(id) || structures.indexOf(id) >= 0) throw new Error('Invalid structure: ' + id)
-            structures.push(id)
-        }
+        structures = structures.concat(ReadDimSeedIds(records, DimSeedSites, structures))
     }
     if (structures.length) result.structures = structures
     else if (result.density) throw new Error('Missing structure')
@@ -191,6 +183,23 @@ function ReadDimSeed(stack) {
         result[field] = spec.slot === 'factor' ? Math.round(value * 1000) / 1000 : Math.round(value)
     })
     return result
+}
+
+/** @param {Internal.ListTag} list @param {Internal.CompoundTag} registry @param {string[]} existing @param {boolean} [photo] */
+function ReadDimSeedIds(list, registry, existing, photo) {
+    var seen = new Set(existing)
+    /** @type {string[]} */
+    var ids = []
+    for (var i = 0; i < list.size(); i++) {
+        var id = String(list.getString(i))
+        if (!registry.contains(id) || seen.has(id)) {
+            if (photo) continue
+            throw new Error('Invalid imprint: ' + id)
+        }
+        seen.add(id)
+        ids.push(id)
+    }
+    return ids
 }
 
 /** @param {Internal.ItemStack} item */
@@ -209,18 +218,10 @@ function ReadDimSeedPhotoBiome(item) {
     return DimSeedBiomes.getBoolean(id) ? id : ''
 }
 
-/** @param {Internal.ItemStack} item */
-function ReadDimSeedPhoto(item) {
+/** @param {Internal.ItemStack} item @param {string[]} [existing] */
+function ReadDimSeedPhoto(item, existing) {
     var data = DimSeedPhotoData(item)
-    if (!data) return []
-    var records = data.getList('structures', 8)
-    /** @type {string[]} */
-    var ids = []
-    for (var i = 0; i < records.size(); i++) {
-        var id = String(records.getString(i))
-        if (DimSeedSites.contains(id) && ids.indexOf(id) < 0) ids.push(id)
-    }
-    return ids
+    return data ? ReadDimSeedIds(data.getList('structures', 8), DimSeedSites, existing || [], true) : []
 }
 
 Object.assign(global, {
@@ -246,9 +247,8 @@ function AcceptDimSeedMaterial(key, stack, input) {
     var flat = String(tag.getString('dim_seed/embryo_material')) === 'seed/flat'
     var variant = String(tag.getString('dim_seed/imprint_material'))
     var composite = variant === 'seed/composite'
-    if (key === 'embryo') return !flat && !composite
+    if (key === 'embryo' || key === 'composite') return !flat && !composite
     if (key === 'imprint') return variant !== 'seed/single'
-    if (key === 'composite') return !flat && !composite
     if (!variant) return false
 
     var id = String(input.getId())
@@ -260,7 +260,7 @@ function AcceptDimSeedMaterial(key, stack, input) {
     }
     if (key === 'structures') {
         var ids = /** @type {string[]} */ (values.structures || [])
-        return clear ? ids.length > 0 : ReadDimSeedPhoto(input).some(site => ids.indexOf(site) < 0)
+        return clear ? ids.length > 0 : ReadDimSeedPhoto(input, ids).length > 0
     }
     if (composite) {
         var biomes = /** @type {string[]} */ (values.biomes || [])
@@ -269,8 +269,8 @@ function AcceptDimSeedMaterial(key, stack, input) {
         return !!entry && biomes.indexOf(entry) < 0
     }
     if (clear) return !!values.biome
-    var index = DimSeedBiomeItems.indexOf(id)
-    var biome = index < 0 ? ReadDimSeedPhotoBiome(input) : DimSeedCommonChoices.imprint.biome[index]
+    var sample = DimSeedBiomeItems.find(pair => pair[0] === id)
+    var biome = sample ? sample[1] : ReadDimSeedPhotoBiome(input)
     return !!biome && biome !== values.biome
 }
 
@@ -331,49 +331,42 @@ TetraCustomCraftingEffect.register('dim_seed', ctx => {
     } else {
         var field = key === 'dim_seed/retract1' ? 'layers' : key.substring(9)
         var input = ctx.preMaterials()[0]
-        var choices = DimSeedCommonChoices.substrate[field] || DimSeedFlatChoices.substrate[field] || DimSeedTerrainChoices.substrate[field]
-        var blockField = slot === 'dim_seed/substrate' && Array.isArray(choices) && choices.length === 0
+        var clear = String(input.getId()) === 'minecraft:paper'
         if (field === 'biome') {
             var biome = ReadDimSeedPhotoBiome(input)
-            if (String(tag.getString(slot + '_material')) === 'seed/composite') {
-                if (!biome) {
-                    ClearDimSeedChoice(tag, slot, 'biome_photo')
-                    tag.remove('dim_seed_biomes')
-                } else {
-                    var biomes = tag.getList('dim_seed_biomes', 8)
-                    biomes.add(/** @type {any} */ (DimSeedStringTag.valueOf(biome)))
-                    tag.put('dim_seed_biomes', /** @type {any} */ (biomes))
-                }
-            } else if (biome) {
-                ClearDimSeedChoice(tag, slot, 'biome')
-                tag.putString('dim_seed_biome', biome)
-            } else {
+            if (!biome) {
                 ClearDimSeedChoice(tag, slot, 'biome_photo')
                 tag.remove('dim_seed_biome')
-                if (String(input.getId()) === 'minecraft:paper') ClearDimSeedChoice(tag, slot, 'biome')
+                tag.remove('dim_seed_biomes')
+                if (clear) ClearDimSeedChoice(tag, slot, 'biome')
+            } else if (String(tag.getString(slot + '_material')) === 'seed/composite') {
+                var biomes = tag.getList('dim_seed_biomes', 8)
+                biomes.add(/** @type {any} */ (DimSeedStringTag.valueOf(biome)))
+                tag.put('dim_seed_biomes', /** @type {any} */ (biomes))
+            } else {
+                ClearDimSeedChoice(tag, slot, 'biome')
+                tag.putString('dim_seed_biome', biome)
             }
             return
         }
         if (field === 'structures') {
-            if (String(input.getId()) === 'minecraft:paper') {
+            if (clear) {
                 tag.remove('dim_seed_structures')
-                DimSeedStructureFields.forEach(name => ClearDimSeedChoice(tag, slot, name))
                 ClearDimSeedChoice(tag, slot, 'structures')
                 ClearDimSeedChoice(tag, slot, 'density')
             } else {
                 var ids = /** @type {string[]} */ (ReadDimSeed(stack).structures || [])
-                ReadDimSeedPhoto(input).forEach(id => {
-                    if (ids.indexOf(id) < 0) ids.push(id)
-                })
                 var records = new $ListTag()
-                ids.forEach(id => records.add(/** @type {any} */ (DimSeedStringTag.valueOf(id))))
-                DimSeedStructureFields.forEach(name => ClearDimSeedChoice(tag, slot, name))
+                ids.concat(ReadDimSeedPhoto(input, ids)).forEach(id => records.add(/** @type {any} */ (DimSeedStringTag.valueOf(id))))
                 tag.putInt(slot + ':seed_structures', 1)
                 tag.put('dim_seed_structures', /** @type {any} */ (records))
             }
+            DimSeedStructureFields.forEach(name => ClearDimSeedChoice(tag, slot, name))
             return
         }
-        if (String(input.getId()) === 'minecraft:paper') {
+        var choices = DimSeedCommonChoices.substrate[field] || DimSeedFlatChoices.substrate[field] || DimSeedTerrainChoices.substrate[field]
+        var blockField = slot === 'dim_seed/substrate' && Array.isArray(choices) && choices.length === 0
+        if (clear) {
             ClearDimSeedChoice(tag, slot, field)
             if (field === 'ore') {
                 ClearDimSeedChoice(tag, slot, 'attempts')
