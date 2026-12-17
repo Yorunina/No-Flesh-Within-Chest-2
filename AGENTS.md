@@ -2,6 +2,10 @@
 
 本项目的 AI 辅助开发统一在 `ai-dev` 分支进行。
 
+## 界面、机器与新玩法评估
+
+先读 [界面与机器能力边界](UI_AND_MACHINES.md)。`ai-dev` 已用 LDLib2 替换 ApricityUI，用 Multiblocked2（MBD2）替换 Custom Machinery。常驻显示和独立页优先用 KubeJS + LDLib2；机器容器、配方过程、多方块和动力走 MBD2。不要把旧教程、上游完整版或演示页当作主包现成功能。
+
 ## 分支职责
 
 - `main`：稳定发布线，人工维护，AI 不直接提交。
