@@ -69,7 +69,7 @@ ServerEvents.recipes(event => {
                 EternalAltarGatewayArtificialTicketFailure(machine, player, levelIndicator, chaosIndicator, typeIndicator, extractantItem, auxiliaryItem),
                 GatewaySpawnAlgorithm.OPEN_FIELD,
                 GatewayDefaultRule,
-                GatewayDefaultBossEventSettings)
+                GatewayCurtainBossEventSettings)
 
             let gatewayEntity = gatewayNormal.createEntity(level, player)
             gatewayEntity.setPos(gatewayPos.getX() + 0.5, gatewayPos.getY(), gatewayPos.getZ() + 0.5)

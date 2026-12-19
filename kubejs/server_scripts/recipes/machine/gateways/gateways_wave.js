@@ -1,5 +1,6 @@
 // priority: 501
-const GatewayDefaultBossEventSettings = new GatewayBossEventSettings(GatewayBossEventSettingsMode.BOSS_BAR, true)
+const GatewayDefaultBossEventSettings = new GatewayBossEventSettings(GatewayBossEventSettingsMode.BOSS_BAR, false, 'dome', 32, -1)
+const GatewayCurtainBossEventSettings = new GatewayBossEventSettings(GatewayBossEventSettingsMode.BOSS_BAR, false, 'curtain', 32, -1)
 
 const GatewayDefaultRule = new GatewayRules(8, 32, true, true, false, true, false, 0, 32, 0)
 
