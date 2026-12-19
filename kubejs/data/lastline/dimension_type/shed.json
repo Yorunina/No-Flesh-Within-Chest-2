@@ -1,0 +1,26 @@
+{
+  "ultrawarm": false,
+  "natural": false,
+  "piglin_safe": false,
+  "respawn_anchor_works": false,
+  "bed_works": false,
+  "has_raids": false,
+  "has_skylight": true,
+  "has_ceiling": false,
+  "coordinate_scale": 1.0,
+  "ambient_light": 0.065,
+  "min_y": 48,
+  "height": 96,
+  "logical_height": 96,
+  "monster_spawn_light_level": {
+    "type": "uniform",
+    "value": {
+      "min_inclusive": 0,
+      "max_inclusive": 7
+    }
+  },
+  "fixed_time": 11180,
+  "monster_spawn_block_light_limit": 0,
+  "infiniburn": "#infiniburn_overworld",
+  "effects": "overworld"
+}

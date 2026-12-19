@@ -1,0 +1,223 @@
+{
+  "name": "level_316",
+  "infinity_version": 2004002,
+  "options": {
+    "portal_color": 14063950
+  },
+  "type": "lastline:shed",
+  "generator": {
+    "type": "infinity:planned",
+    "region_size": 8,
+    "salt": 316,
+    "variant_count": 31,
+    "placement_y": 64,
+    "minimum_y": 48,
+    "world_height": 96,
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "lastline:terminus"
+    },
+    "templates": [
+      {
+        "path": "lastline:skylight",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 8,
+        "size_z": 1,
+        "weight": 1,
+        "offset": [
+          0,
+          63,
+          0
+        ],
+        "family": "skylight",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            17,
+            16
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:junction",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          -2,
+          0
+        ],
+        "family": "base",
+        "stage": "carve",
+        "layer": 0,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            75,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:midway",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            73,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:reservoir",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            73,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:offices",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            73,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:overrun",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            73,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:eclipse",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            73,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:atrium",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            73,
+            128
+          ],
+          "keep_fluids": false
+        }
+      }
+    ]
+  }
+}
