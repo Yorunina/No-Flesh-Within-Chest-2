@@ -1,4 +1,6 @@
 // priority: 500
+const $InfinityWarpLogic = Java.loadClass('net.lerariemann.infinity.util.teleport.WarpLogic')
+
 RegistryOrgan('kubejs:elder_guardian_core').setRank(3)
     .addScore('chestcavity:nerves', 1)
     .addScore('chestcavity:luck', 1)
@@ -12,14 +14,8 @@ RegistryOrgan('kubejs:elder_guardian_core').setRank(3)
 */
 function ElderGuardianCoreKeyActive(customData, event, organItem, organIndex, slotType) {
     const player = event.player
-    const level = event.level
-    const server = event.server
-    if (level.getDimension() == 'infinity:missingno') {
-        player.teleportTo(new ResourceLocation('minecraft:overworld'), player.x, player.y, player.z, player.yaw, player.pitch)
-    } else {
-        InfinityPortalCreator.addInfinityDimensionIfNotExists(server, new ResourceLocation('infinity:missingno'))
-        player.teleportTo(new ResourceLocation('infinity:missingno'), player.x, player.y, player.z, player.yaw, player.pitch)
-    }
+    const target = event.level.getDimension() == 'infinity:missingno' ? 'minecraft:overworld' : 'infinity:missingno'
+    $InfinityWarpLogic.requestWarp(player, new ResourceLocation(target), false)
 
     player.addItemCooldown(organItem, 20 * 60)
 }

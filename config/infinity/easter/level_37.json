@@ -1,0 +1,896 @@
+{
+  "name": "level_37",
+  "infinity_version": 2004002,
+  "options": {
+    "portal_color": 9297627
+  },
+  "type": "sublimity:basin",
+  "generator": {
+    "type": "infinity:planned",
+    "region_size": 16,
+    "salt": 371613,
+    "placement_y": 64,
+    "minimum_y": 32,
+    "world_height": 112,
+    "biome_source": {
+      "type": "minecraft:checkerboard",
+      "scale": 2,
+      "biomes": [
+        "sublimity:shallows",
+        "sublimity:undertow",
+        "sublimity:afterglow",
+        "sublimity:ebb",
+        "sublimity:shallows",
+        "sublimity:afterglow",
+        "sublimity:undertow"
+      ]
+    },
+    "templates": [
+      {
+        "path": "sublimity:piers",
+        "role": "room",
+        "weight": 6,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:grove",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:arcade",
+        "role": "room",
+        "weight": 4,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:shelf",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:windows",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:landing",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:lock",
+        "role": "room",
+        "weight": 1,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:dusk",
+        "role": "room",
+        "weight": 1,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:mirror",
+        "role": "room",
+        "weight": 1,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:tide",
+        "role": "room",
+        "weight": 3,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:ebb/drain",
+        "role": "room",
+        "weight": 2,
+        "family": "ebb_rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:ebb"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:ebb/baths",
+        "role": "room",
+        "weight": 2,
+        "family": "ebb_rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:ebb"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:ebb/causeway",
+        "role": "room",
+        "weight": 2,
+        "family": "ebb_rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:ebb"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "path": "sublimity:tides/nave",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 3,
+        "size_z": 5,
+        "offset": [
+          160,
+          0,
+          160
+        ],
+        "family": "echo",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            48,
+            29,
+            48
+          ]
+        }
+      },
+      {
+        "path": "sublimity:estuary/pendant",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 3,
+        "size_z": 5,
+        "offset": [
+          176,
+          0,
+          128
+        ],
+        "family": "echo",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            48,
+            42,
+            48
+          ],
+          "keep_fluids": false
+        },
+        "weight": 2
+      },
+      {
+        "path": "sublimity:tides/shore",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 3,
+        "size_z": 5,
+        "offset": [
+          160,
+          0,
+          160
+        ],
+        "family": "echo",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            48,
+            24,
+            48
+          ]
+        }
+      },
+      {
+        "path": "sublimity:estuary/switch",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 3,
+        "size_z": 5,
+        "offset": [
+          128,
+          0,
+          160
+        ],
+        "family": "echo",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            48,
+            44,
+            64
+          ],
+          "keep_fluids": false
+        },
+        "weight": 2
+      },
+      {
+        "path": "sublimity:tides/descent",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 3,
+        "size_z": 5,
+        "offset": [
+          176,
+          -8,
+          144
+        ],
+        "family": "echo",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            32,
+            80
+          ]
+        }
+      },
+      {
+        "path": "sublimity:meridian/louvre_long",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 2,
+        "size_z": 2,
+        "offset": [
+          40,
+          68,
+          40
+        ],
+        "family": "louvre",
+        "stage": "features",
+        "layer": 3,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            32,
+            4,
+            32
+          ]
+        }
+      },
+      {
+        "path": "sublimity:meridian/louvre_cross",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 2,
+        "size_z": 2,
+        "offset": [
+          40,
+          68,
+          40
+        ],
+        "family": "louvre",
+        "stage": "features",
+        "layer": 3,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            32,
+            4,
+            32
+          ]
+        }
+      },
+      {
+        "path": "sublimity:estuary/canopy",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 7,
+        "size_z": 7,
+        "offset": [
+          0,
+          -5,
+          0
+        ],
+        "family": "halo",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            112,
+            73,
+            112
+          ],
+          "keep_fluids": false
+        },
+        "weight": 1
+      },
+      {
+        "path": "sublimity:meridian/halo",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 7,
+        "size_z": 7,
+        "offset": [
+          0,
+          -21,
+          0
+        ],
+        "family": "halo",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            112,
+            89,
+            112
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "sublimity:meridian/locks",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 5,
+        "size_z": 5,
+        "offset": [
+          144,
+          0,
+          16
+        ],
+        "family": "locks",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            80,
+            55,
+            80
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "sublimity:meridian/rift",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 5,
+        "size_z": 6,
+        "offset": [
+          16,
+          -17,
+          144
+        ],
+        "family": "rift",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            80,
+            61,
+            96
+          ],
+          "keep_fluids": false
+        },
+        "weight": 2
+      },
+      {
+        "path": "sublimity:meridian/viaduct",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 2,
+        "size_z": 1,
+        "offset": [
+          112,
+          0,
+          48
+        ],
+        "family": "viaduct",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            32,
+            38,
+            16
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "sublimity:meridian/west",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 2,
+        "size_z": 1,
+        "offset": [
+          224,
+          0,
+          48
+        ],
+        "family": "west",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            32,
+            38,
+            16
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "sublimity:meridian/channel",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 1,
+        "size_z": 2,
+        "offset": [
+          48,
+          0,
+          112
+        ],
+        "family": "channel",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            38,
+            32
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "sublimity:meridian/north",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 1,
+        "size_z": 1,
+        "offset": [
+          48,
+          0,
+          240
+        ],
+        "family": "north",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            38,
+            16
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "sublimity:estuary/ribs",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 5,
+        "size_z": 5,
+        "offset": [
+          144,
+          -2,
+          16
+        ],
+        "family": "locks",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            80,
+            59,
+            80
+          ],
+          "keep_fluids": false
+        },
+        "weight": 2
+      },
+      {
+        "path": "sublimity:estuary/theatre",
+        "role": "landmark",
+        "anchor": "region",
+        "size_x": 5,
+        "size_z": 6,
+        "offset": [
+          16,
+          -9,
+          144
+        ],
+        "family": "rift",
+        "stage": "features",
+        "layer": 1,
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            80,
+            61,
+            96
+          ],
+          "keep_fluids": false
+        },
+        "weight": 3
+      },
+      {
+        "path": "sublimity:estuary/pins",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      },
+      {
+        "path": "sublimity:estuary/screen",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      },
+      {
+        "path": "sublimity:estuary/delta",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      },
+      {
+        "path": "sublimity:estuary/well",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      },
+      {
+        "path": "sublimity:estuary/lens",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      },
+      {
+        "path": "sublimity:estuary/reed",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      },
+      {
+        "path": "sublimity:estuary/key",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      },
+      {
+        "path": "sublimity:estuary/loop",
+        "role": "room",
+        "weight": 2,
+        "family": "rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:shallows",
+            "sublimity:undertow",
+            "sublimity:afterglow"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      },
+      {
+        "path": "sublimity:estuary/drybed",
+        "role": "room",
+        "weight": 1,
+        "family": "ebb_rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:ebb"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      },
+      {
+        "path": "sublimity:estuary/sieve",
+        "role": "room",
+        "weight": 1,
+        "family": "ebb_rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:ebb"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      },
+      {
+        "path": "sublimity:estuary/mute",
+        "role": "room",
+        "weight": 1,
+        "family": "ebb_rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:ebb"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      },
+      {
+        "path": "sublimity:estuary/bleach",
+        "role": "room",
+        "weight": 1,
+        "family": "ebb_rooms",
+        "profile": {
+          "biomes": [
+            "sublimity:ebb"
+          ],
+          "extent": [
+            16,
+            16,
+            16
+          ],
+          "keep_fluids": false
+        },
+        "ignore_air": false
+      }
+    ],
+    "variant_count": 252
+  }
+}

@@ -1,64 +1,5294 @@
 {
-  "infinity_version": 2004002,
-  "options": {
-    "portal_color": 16777215
-  },
   "name": "missingno",
+  "infinity_version": 2004002,
+  "type": "liminal:level_zero",
+  "options": {
+    "portal_color": 14201943
+  },
+  "generator": {
+    "type": "infinity:planned",
+    "region_size": 12,
+    "salt": 1355,
+    "variant_count": 97,
+    "placement_y": 64,
+    "minimum_y": 48,
+    "world_height": 48,
+    "biome_source": {
+      "type": "minecraft:checkerboard",
+      "scale": 1,
+      "biomes": [
+        "liminal:lobby",
+        "liminal:lobby",
+        "liminal:office",
+        "liminal:lobby",
+        "liminal:atrium",
+        "liminal:dark",
+        "liminal:lobby",
+        "liminal:dusk",
+        "liminal:lobby",
+        "liminal:echo",
+        "liminal:office",
+        "liminal:red",
+        "liminal:lobby",
+        "liminal:lobby",
+        "liminal:negative",
+        "liminal:lobby",
+        "liminal:plenum"
+      ]
+    },
+    "templates": [
+      {
+        "path": "liminal:atrium/r7_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/r3_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/r3_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/r3_2",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/r3_2",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/r2_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/r2_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/r2_2",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/r2_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/t_daylight",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/t_daylight",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/t_monument",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:atrium/t_clerestory",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r1_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r1_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r1_2",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r1_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r2_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r2_1",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r2_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r2_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r5_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r5_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r5_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/r5_3",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/t_duct",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/t_duct_end",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/t_island",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dark/t_island",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:dusk/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/r6_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/r6_1",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/r6_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/r6_1",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/r7_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/r1_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/r1_1",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/r1_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/r1_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/t_blind",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/t_blind_right",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:echo/t_blind_left",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            8,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r0_3",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r0_1",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r0_3",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r0_3",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r1_1",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r1_1",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r1_1",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r1_1",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r2_1",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r2_1",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r2_1",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r2_3",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r3_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r3_3",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r3_3",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r3_3",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r4_2",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r4_2",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r4_2",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r4_2",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r5_1",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r5_1",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r5_2",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r5_1",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r6_0",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r6_0",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r6_0",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r6_0",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/r7_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/t_vestibule",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/t_vestibule_side",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/t_crease",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/t_crease_short",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/t_scar",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/t_scar_turn",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/t_slot",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/t_slot",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_0_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_0_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_0_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_0_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_1_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_1_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_1_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_1_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_2_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_2_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_2_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_2_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_3_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_3_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_3_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:lobby/al_3_0",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:negative/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r0_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r0_1",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r0_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r0_3",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r3_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r3_1",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r3_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r3_1",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r4_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r4_1",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r4_2",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r4_3",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/r7_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/t_desk0",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/t_desk1",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/t_desk2",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/t_desk3",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/t_transom",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:office/t_transom",
+        "weight": 2,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_0_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_1_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:plenum/al_2_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r6_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r6_1",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r6_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r6_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r0_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r0_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r0_2",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r0_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r4_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r4_1",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r4_1",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r4_0",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/r7_0",
+        "weight": 1,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/t_borrowed",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/t_borrowed",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/t_afterimage",
+        "weight": 4,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:red/t_afterimage",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            6,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/lid",
+        "weight": 1,
+        "family": "lid",
+        "stage": "surface",
+        "rotation": "none",
+        "offset": [
+          0,
+          6,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            26,
+            16
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/pad",
+        "weight": 1,
+        "family": "pad",
+        "stage": "surface",
+        "rotation": "none",
+        "offset": [
+          0,
+          -1,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            1,
+            16
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/stutter",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/stutter",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/stutter",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/stutter",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/suture",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/suture",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/suture",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/suture",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/elbow",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/elbow",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/elbow",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/elbow",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/counter",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/counter",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/counter",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/counter",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:office"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/blank",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/blank",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/blank",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/blank",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:negative"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/redshift",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/redshift",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/redshift",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/redshift",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:red"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/trace",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/trace",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/trace",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/trace",
+        "weight": 5,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:dark"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/chimney",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/chimney",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/chimney",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/chimney",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:atrium"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/fork",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/fork",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/fork",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/fork",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:echo"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/blind",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/blind",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/blind",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/blind",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:dusk"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/fan",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/fan",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/fan",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/fan",
+        "weight": 3,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:plenum"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/transit",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/transit",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "clockwise_90",
+        "offset": [
+          15,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/transit",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "180",
+        "offset": [
+          15,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/transit",
+        "weight": 6,
+        "family": "rooms",
+        "stage": "carve",
+        "rotation": "counterclockwise_90",
+        "offset": [
+          0,
+          0,
+          15
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            16,
+            11,
+            16
+          ],
+          "biomes": [
+            "liminal:lobby"
+          ]
+        }
+      },
+      {
+        "path": "liminal:rewrite/exchange",
+        "weight": 1,
+        "family": "hub",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            64,
+            23,
+            64
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/canopy",
+        "weight": 1,
+        "family": "hub",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            64,
+            20,
+            64
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/gallery",
+        "weight": 2,
+        "family": "window",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          96,
+          0,
+          0
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            64,
+            11,
+            48
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/signal",
+        "weight": 1,
+        "family": "window",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          112,
+          0,
+          16
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            48,
+            13,
+            48
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/sunken",
+        "weight": 3,
+        "family": "archive",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          0,
+          -9,
+          96
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            48,
+            21,
+            64
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/stacks",
+        "weight": 2,
+        "family": "archive",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          16,
+          0,
+          112
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            48,
+            16,
+            64
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/annex",
+        "weight": 2,
+        "family": "legacy",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          96,
+          0,
+          96
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            64,
+            11,
+            64
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/columns",
+        "weight": 1,
+        "family": "legacy",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          96,
+          0,
+          96
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            48,
+            11,
+            48
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/al_court",
+        "weight": 1,
+        "family": "legacy",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          96,
+          0,
+          96
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            48,
+            11,
+            48
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/longway",
+        "weight": 2,
+        "family": "legacy",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          96,
+          0,
+          96
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            32,
+            11,
+            80
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/al_fold",
+        "weight": 1,
+        "family": "legacy",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          96,
+          0,
+          96
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            32,
+            11,
+            80
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/turn",
+        "weight": 1,
+        "family": "turn",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          64,
+          0,
+          16
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            32,
+            11,
+            16
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      },
+      {
+        "path": "liminal:rewrite/silence",
+        "weight": 1,
+        "family": "silence",
+        "stage": "features",
+        "rotation": "none",
+        "offset": [
+          160,
+          0,
+          16
+        ],
+        "ignore_air": false,
+        "profile": {
+          "extent": [
+            32,
+            11,
+            16
+          ]
+        },
+        "role": "landmark",
+        "anchor": "region"
+      }
+    ]
+  },
   "aliases": [
     "empty",
     "missing"
-  ],
-  "type": "library",
-  "generator": {
-    "type": "minecraft:noise",
-    "settings": {
-      "sea_level": 0,
-      "disable_mob_generation": false,
-      "ore_veins_enabled": false,
-      "aquifers_enabled": false,
-      "legacy_random_source": false,
-      "default_block": {
-        "Name": "minecraft:obsidian"
-      },
-      "default_fluid": {
-        "Name": "minecraft:air"
-      },
-      "spawn_target": [],
-      "noise": {
-        "min_y": 0,
-        "height": 96,
-        "size_horizontal": 2,
-        "size_vertical": 2
-      },
-      "noise_router": {
-        "vein_ridged": "infinity:vein_ridged",
-        "fluid_level_spread": 0.0,
-        "vegetation": "infinity:vegetation",
-        "vein_gap": "infinity:vein_gap",
-        "continents": "minecraft:overworld/continents",
-        "initial_density_without_jaggedness": 1.0,
-        "lava": 0.0,
-        "barrier": 0.0,
-        "depth": 0.0,
-        "ridges": "minecraft:overworld/ridges",
-        "erosion": "minecraft:overworld/erosion",
-        "temperature": "infinity:temperature",
-        "final_density": 1.0,
-        "vein_toggle": "infinity:vein_toggle",
-        "fluid_level_floodedness": 0.0
-      },
-      "surface_rule": {
-        "type": "infinity:backrooms",
-        "floor": "chisel:backrooms_carpet/plain",
-        "wall": "chisel:backrooms/wallpaper",
-        "light": "chisel:backrooms_light/lit",
-        "ceiling": "chisel:backrooms/ceiling",
-        "filler": "minecraft:obsidian"
-      }
-    },
-    "biome_source": {
-      "type": "fixed",
-      "biome": "infinity:missing"
-    }
-  }
+  ]
 }
