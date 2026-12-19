@@ -14,8 +14,16 @@
     "world_height": 112,
     "biome_source": {
       "type": "minecraft:checkerboard",
-      "scale": 2,
+      "scale": 3,
       "biomes": [
+        "sublimity:shallows",
+        "sublimity:undertow",
+        "sublimity:afterglow",
+        "sublimity:sanguine",
+        "sublimity:ebb",
+        "sublimity:shallows",
+        "sublimity:afterglow",
+        "sublimity:undertow",
         "sublimity:shallows",
         "sublimity:undertow",
         "sublimity:afterglow",
@@ -35,7 +43,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -53,7 +62,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -70,7 +80,8 @@
         "profile": {
           "biomes": [
             "sublimity:shallows",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -88,7 +99,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -105,7 +117,8 @@
         "profile": {
           "biomes": [
             "sublimity:shallows",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -123,7 +136,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -140,7 +154,8 @@
         "profile": {
           "biomes": [
             "sublimity:shallows",
-            "sublimity:undertow"
+            "sublimity:undertow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -157,7 +172,8 @@
         "profile": {
           "biomes": [
             "sublimity:shallows",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -175,7 +191,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -192,7 +209,8 @@
         "profile": {
           "biomes": [
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -667,7 +685,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -687,7 +706,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -707,7 +727,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -727,7 +748,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -747,7 +769,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -767,7 +790,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -787,7 +811,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -807,7 +832,8 @@
           "biomes": [
             "sublimity:shallows",
             "sublimity:undertow",
-            "sublimity:afterglow"
+            "sublimity:afterglow",
+            "sublimity:sanguine"
           ],
           "extent": [
             16,
@@ -889,6 +915,78 @@
           "keep_fluids": false
         },
         "ignore_air": false
+      },
+      {
+        "path": "sublimity:reservoir/slit",
+        "family": "reservoir",
+        "weight": 2,
+        "stage": "features",
+        "layer": 0,
+        "offset": [
+          0,
+          3,
+          0
+        ],
+        "ignore_air": true,
+        "profile": {
+          "biomes": [
+            "sublimity:sanguine"
+          ],
+          "extent": [
+            16,
+            13,
+            16
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "sublimity:reservoir/still",
+        "family": "reservoir",
+        "weight": 3,
+        "stage": "features",
+        "layer": 0,
+        "offset": [
+          0,
+          3,
+          0
+        ],
+        "ignore_air": true,
+        "profile": {
+          "biomes": [
+            "sublimity:sanguine"
+          ],
+          "extent": [
+            16,
+            13,
+            16
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "sublimity:reservoir/twins",
+        "family": "reservoir",
+        "weight": 2,
+        "stage": "features",
+        "layer": 0,
+        "offset": [
+          0,
+          3,
+          0
+        ],
+        "ignore_air": true,
+        "profile": {
+          "biomes": [
+            "sublimity:sanguine"
+          ],
+          "extent": [
+            16,
+            13,
+            16
+          ],
+          "keep_fluids": false
+        }
       }
     ],
     "variant_count": 252
