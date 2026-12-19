@@ -4,49 +4,24 @@
   "options": {
     "portal_color": 14063950
   },
-  "type": "lastline:shed",
+  "type": "lastline:switchback",
   "generator": {
     "type": "infinity:planned",
-    "region_size": 8,
+    "region_size": 16,
     "salt": 316,
     "variant_count": 31,
     "placement_y": 64,
     "minimum_y": 48,
-    "world_height": 96,
+    "world_height": 112,
     "biome_source": {
       "type": "minecraft:fixed",
       "biome": "lastline:terminus"
     },
     "templates": [
       {
-        "path": "lastline:skylight",
+        "path": "lastline:switchback/junction",
         "role": "room",
         "anchor": "chunk",
-        "size_x": 8,
-        "size_z": 1,
-        "weight": 1,
-        "offset": [
-          0,
-          63,
-          0
-        ],
-        "family": "skylight",
-        "stage": "carve",
-        "layer": 2,
-        "ignore_air": true,
-        "profile": {
-          "extent": [
-            128,
-            17,
-            16
-          ],
-          "keep_fluids": false
-        }
-      },
-      {
-        "path": "lastline:junction",
-        "role": "landmark",
-        "anchor": "region",
         "size_x": 8,
         "size_z": 8,
         "weight": 1,
@@ -62,16 +37,16 @@
         "profile": {
           "extent": [
             128,
-            75,
+            26,
             128
           ],
           "keep_fluids": false
         }
       },
       {
-        "path": "lastline:midway",
-        "role": "landmark",
-        "anchor": "region",
+        "path": "lastline:switchback/midway",
+        "role": "crossroad",
+        "anchor": "chunk",
         "size_x": 8,
         "size_z": 8,
         "weight": 1,
@@ -87,16 +62,41 @@
         "profile": {
           "extent": [
             128,
-            73,
+            96,
             128
           ],
           "keep_fluids": false
         }
       },
       {
-        "path": "lastline:reservoir",
-        "role": "landmark",
-        "anchor": "region",
+        "path": "lastline:switchback/reservoir",
+        "role": "east_west",
+        "anchor": "chunk",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          -4,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            100,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:switchback/offices",
+        "role": "room",
+        "anchor": "chunk",
         "size_x": 8,
         "size_z": 8,
         "weight": 1,
@@ -112,16 +112,16 @@
         "profile": {
           "extent": [
             128,
-            73,
+            96,
             128
           ],
           "keep_fluids": false
         }
       },
       {
-        "path": "lastline:offices",
-        "role": "landmark",
-        "anchor": "region",
+        "path": "lastline:switchback/overrun",
+        "role": "room",
+        "anchor": "chunk",
         "size_x": 8,
         "size_z": 8,
         "weight": 1,
@@ -137,16 +137,16 @@
         "profile": {
           "extent": [
             128,
-            73,
+            96,
             128
           ],
           "keep_fluids": false
         }
       },
       {
-        "path": "lastline:overrun",
-        "role": "landmark",
-        "anchor": "region",
+        "path": "lastline:switchback/eclipse",
+        "role": "north_south",
+        "anchor": "chunk",
         "size_x": 8,
         "size_z": 8,
         "weight": 1,
@@ -162,16 +162,16 @@
         "profile": {
           "extent": [
             128,
-            73,
+            96,
             128
           ],
           "keep_fluids": false
         }
       },
       {
-        "path": "lastline:eclipse",
-        "role": "landmark",
-        "anchor": "region",
+        "path": "lastline:switchback/atrium",
+        "role": "north_south",
+        "anchor": "chunk",
         "size_x": 8,
         "size_z": 8,
         "weight": 1,
@@ -187,16 +187,16 @@
         "profile": {
           "extent": [
             128,
-            73,
+            96,
             128
           ],
           "keep_fluids": false
         }
       },
       {
-        "path": "lastline:atrium",
-        "role": "landmark",
-        "anchor": "region",
+        "path": "lastline:switchback/velvet",
+        "role": "crossroad",
+        "anchor": "chunk",
         "size_x": 8,
         "size_z": 8,
         "weight": 1,
@@ -212,7 +212,132 @@
         "profile": {
           "extent": [
             128,
-            73,
+            96,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:switchback/orrery",
+        "role": "east_west",
+        "anchor": "chunk",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            96,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:switchback/glasshouse",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            96,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:switchback/glacier",
+        "role": "north_south",
+        "anchor": "chunk",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            96,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:switchback/archives",
+        "role": "crossroad",
+        "anchor": "chunk",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            96,
+            128
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "lastline:switchback/foundry",
+        "role": "east_west",
+        "anchor": "chunk",
+        "size_x": 8,
+        "size_z": 8,
+        "weight": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "family": "shed",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            128,
+            96,
             128
           ],
           "keep_fluids": false
