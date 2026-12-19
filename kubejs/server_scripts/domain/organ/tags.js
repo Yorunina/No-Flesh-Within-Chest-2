@@ -3,7 +3,7 @@ const EventId2TagId = {
     'item_right_clicked': 'kubejs:item_right_clicked',
     'item_left_clicked': 'kubejs:item_left_clicked',
     'entity_do_damage': 'kubejs:entity_do_damage',
-    'entity_final_damage': 'kubejs:entity_final_damage',
+    'entity_damage_after': 'kubejs:entity_damage_after',
     'chest_cavity_update': 'kubejs:chest_cavity_update',
     'food_eaten': 'kubejs:food_eaten',
     'block_broken': 'kubejs:block_broken',

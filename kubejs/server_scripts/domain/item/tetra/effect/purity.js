@@ -11,9 +11,11 @@ function PurityGetEffectId(mobEffect) {
 
 /**
  * @param {Object} customData
- * @param {Internal.LivingDamageEvent} event
+ * @param {Internal.LivingHurtEvent} event
+ * @param {{level: number, efficiency: number}} effectSource
  */
-function PurityEntityFinalDamage(customData, event, effectSource) {
+function PurityEntityDoDamage(customData, event, effectSource) {
+    if (event.amount <= 0) return
     /**@type {Internal.LivingEntity} */
     let sourceEntity = event.source.actual
     let targetEntity = event.entity
@@ -43,5 +45,5 @@ function PurityEntityFinalDamage(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:purity')
-        .addOnlyStrategy('entity_final_damage', PurityEntityFinalDamage, ['mainhand'])
+        .addOnlyStrategy('entity_do_damage', PurityEntityDoDamage, ['mainhand'], -10)
 )

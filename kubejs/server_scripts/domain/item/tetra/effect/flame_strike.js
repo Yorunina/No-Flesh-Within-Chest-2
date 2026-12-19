@@ -1,12 +1,14 @@
 // priority: 500
 /**
  * @param {Object} customData
- * @param {Internal.LivingDamageEvent} event
+ * @param {Internal.DamageAfterEventJS} event
+ * @param {{level: number, efficiency: number}} effectSource
  */
-function FlameStrikeEntityFinalDamage(customData, event, effectSource) {
+function FlameStrikeEntityDamageAfter(customData, event, effectSource) {
     /**@type {Internal.LivingEntity} */
     const sourceEntity = event.source.actual
     const targetEntity = event.entity
+    if (!targetEntity.isAlive()) return
     if (sourceEntity.isPlayer() && !TetraAttackFullCharge(event, sourceEntity)) return
     if (effectSource.efficiency <= 0 || effectSource.level <= 0) return
     let fireTicks = targetEntity.getRemainingFireTicks()
@@ -20,5 +22,5 @@ function FlameStrikeEntityFinalDamage(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:flame_strike')
-        .addOnlyStrategy('entity_final_damage', FlameStrikeEntityFinalDamage, ['mainhand', 'offhand'])
+        .addOnlyStrategy('entity_damage_after', FlameStrikeEntityDamageAfter, ['mainhand', 'offhand'])
 )

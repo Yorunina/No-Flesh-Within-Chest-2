@@ -5,7 +5,7 @@
  *     | 'item_left_clicked'
  *     | 'key_active'
  *     | 'entity_do_damage'
- *     | 'entity_final_damage'
+ *     | 'entity_damage_after'
  *     | 'chest_cavity_update'
  *     | 'food_eaten'
  *     | 'block_broken'

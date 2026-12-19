@@ -54,22 +54,12 @@ NativeEvents.onEvent($LivingDamageEvent, /** @param {Internal.LivingDamageEvent}
     }
 })
 
-/**
- * 实际受伤最终节点，适合读取其他伤害处理完成后的伤害值。
- */
-NativeEvents.onEvent($EventPriority.LOWEST, false, $LivingDamageEvent,
-    /** @param {Internal.LivingDamageEvent} event */ event => {
-        const entity = event.entity
-
-        if (!entity) return
-
-        if (!event.source.actual || !event.source.actual.isLiving() || event.source.actual.equals(entity)) return
-
-        if (event.source.is($DamageTypes.THORNS)) return
-
-        let customData = {}
-        EntityHurtFinal(event, customData)
-    })
+MAAEvents.damageAfter(/** @param {Internal.DamageAfterEventJS} event */ event => {
+    const attacker = event.source.actual
+    if (!attacker || !attacker.isLiving() || attacker.equals(event.entity)) return
+    if (event.source.is($DamageTypes.THORNS)) return
+    EntityDamageAfter(event, {})
+})
 
 
 /**

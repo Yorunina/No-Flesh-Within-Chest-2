@@ -1,25 +1,24 @@
 // priority: 500
 
 /**
- * 按护甲、抗性及吸收结算后的伤害吸血，以目标剩余生命值为上限。
+ * 按本次实际扣除的生命值吸血。
  * @param {Object} customData
- * @param {Internal.LivingDamageEvent} event
+ * @param {Internal.DamageAfterEventJS} event
+ * @param {{level: number, efficiency: number}} effectSource
  */
-function VampireEntityFinalDamage(customData, event, effectSource) {
-    if (event.amount <= 0) return
+function VampireEntityDamageAfter(customData, event, effectSource) {
     /**@type {Internal.LivingEntity} */
     let sourceEntity = event.source.actual
     if (!TetraAttackFullCharge(event, sourceEntity)) return
 
     if (effectSource.level <= 0 || effectSource.efficiency <= 0) return
 
-    let healthLost = Math.min(event.amount, Math.max(0, event.entity.health))
-    let heal = Math.min(healthLost * effectSource.level / 100, effectSource.efficiency)
+    let heal = Math.min(event.healthLost * effectSource.level / 100, effectSource.efficiency)
     if (heal <= 0 || !sourceEntity.isAlive()) return
     sourceEntity.heal(heal)
 }
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:vampire')
-        .addOnlyStrategy('entity_final_damage', VampireEntityFinalDamage, ['mainhand'])
+        .addOnlyStrategy('entity_damage_after', VampireEntityDamageAfter, ['mainhand'])
 )

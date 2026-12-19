@@ -1,9 +1,11 @@
 // priority: 500
 /**
  * @param {Object} customData
- * @param {Internal.LivingDamageEvent} event
+ * @param {Internal.LivingHurtEvent} event
+ * @param {{level: number, efficiency: number}} effectSource
  */
-function HungerStrikeEntityFinalDamage(customData, event, effectSource) {
+function HungerStrikeEntityDoDamage(customData, event, effectSource) {
+    if (event.amount <= 0) return
     /**@type {Player} */
     const sourceEntity = event.source.actual
     if (!sourceEntity || !sourceEntity.isPlayer()) return
@@ -21,5 +23,5 @@ function HungerStrikeEntityFinalDamage(customData, event, effectSource) {
 
 RegistryTetraEffectStrategy(
     new TetraEffectStrategyModel('kubejs:hunger_strike')
-        .addOnlyStrategy('entity_final_damage', HungerStrikeEntityFinalDamage, ['mainhand'])
+        .addOnlyStrategy('entity_do_damage', HungerStrikeEntityDoDamage, ['mainhand'], -10)
 )
