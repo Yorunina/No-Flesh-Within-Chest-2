@@ -1,12 +1,4 @@
 // priority: 800
-NetworkEvents.dataReceived('dim_seed_sites', event => {
-    ;(/** @type {any} */ (global)).setDimSeedSites(event.data)
-})
-
-NetworkEvents.dataReceived('dim_seed_biomes', event => {
-    ;(/** @type {any} */ (global)).setDimSeedBiomes(event.data)
-})
-
 ItemEvents.tooltip(tooltip => {
     var t = Text.translatable
     const violet = Color.of('#d5b3ff')

@@ -63,8 +63,6 @@ const DimSeedLegacyStructures = {
 const DimSeedStructureFields = Object.keys(DimSeedLegacyStructures)
 DimSeedStructureFields.forEach(field => DimSeedCommonChoices.imprint[field] = [1])
 const DimSeedStringTag = Java.loadClass('net.minecraft.nbt.StringTag')
-let DimSeedSites = new $CompoundTag()
-let DimSeedBiomes = new $CompoundTag()
 const DimSeedBlockItem = Java.loadClass('net.minecraft.world.item.BlockItem')
 const DimSeedBlockRegistry = Java.loadClass('net.minecraftforge.registries.ForgeRegistries').BLOCKS
 
@@ -154,12 +152,12 @@ function ReadDimSeed(stack) {
         var list = /** @type {Internal.ListTag} */ (/** @type {unknown} */ (tag.get('dim_seed_biomes')))
         var count = list ? list.size() : 0
         if (!!count !== !!result.biome_photo || (count && list.getElementType() !== 8)) throw new Error('Invalid biome imprint')
-        if (count) result.biomes = ReadDimSeedIds(list, DimSeedBiomes, [])
+        if (count) result.biomes = ReadDimSeedIds(list, [])
     } else if (tag.contains('dim_seed_biomes')) {
         throw new Error('Unexpected composite biomes')
     } else if (result.biome_photo || tag.contains('dim_seed_biome')) {
         var biome = String(tag.getString('dim_seed_biome'))
-        if (!result.biome_photo || result.biome || !tag.contains('dim_seed_biome', 8) || !DimSeedBiomes.getBoolean(biome)) {
+        if (!result.biome_photo || result.biome || !biome) {
             throw new Error('Invalid biome imprint')
         }
         result.biome = biome
@@ -170,7 +168,7 @@ function ReadDimSeed(stack) {
     if (result.structures || tag.contains('dim_seed_structures')) {
         var records = tag.getList('dim_seed_structures', 8)
         if (!result.structures || !records.size()) throw new Error('Invalid structure imprint')
-        structures = structures.concat(ReadDimSeedIds(records, DimSeedSites, structures))
+        structures = structures.concat(ReadDimSeedIds(records, structures))
     }
     if (structures.length) result.structures = structures
     else if (result.density) throw new Error('Missing structure')
@@ -185,17 +183,22 @@ function ReadDimSeed(stack) {
     return result
 }
 
-/** @param {Internal.ListTag} list @param {Internal.CompoundTag} registry @param {string[]} existing @param {boolean} [photo] */
-function ReadDimSeedIds(list, registry, existing, photo) {
+/** @param {string} id @param {any} key */
+function DimSeedRegistered(id, key) {
+    var location = $ResourceLocation.tryParse(id)
+    if (!location) return false
+    var server = Utils.server
+    return !server || !server.isSameThread() || server.registryAccess().registryOrThrow(key).containsKey(location)
+}
+
+/** @param {Internal.ListTag} list @param {string[]} existing @param {boolean} [photo] */
+function ReadDimSeedIds(list, existing, photo) {
     var seen = new Set(existing)
     /** @type {string[]} */
     var ids = []
     for (var i = 0; i < list.size(); i++) {
         var id = String(list.getString(i))
-        if (!registry.contains(id) || seen.has(id)) {
-            if (photo) continue
-            throw new Error('Invalid imprint: ' + id)
-        }
+        if (!id || seen.has(id) || (photo && !DimSeedRegistered(id, $Registries.STRUCTURE))) continue
         seen.add(id)
         ids.push(id)
     }
@@ -215,22 +218,18 @@ function ReadDimSeedPhotoBiome(item) {
     var data = DimSeedPhotoData(item)
     if (!data || !data.contains('biome', 8)) return ''
     var id = String(data.getString('biome'))
-    return DimSeedBiomes.getBoolean(id) ? id : ''
+    return id && DimSeedRegistered(id, $Registries.BIOME) ? id : ''
 }
 
 /** @param {Internal.ItemStack} item @param {string[]} [existing] */
 function ReadDimSeedPhoto(item, existing) {
     var data = DimSeedPhotoData(item)
-    return data ? ReadDimSeedIds(data.getList('structures', 8), DimSeedSites, existing || [], true) : []
+    return data ? ReadDimSeedIds(data.getList('structures', 8), existing || [], true) : []
 }
 
 Object.assign(global, {
     readDimSeed: ReadDimSeed, dimSeedCore: ReadDimSeedCore,
-    readDimSeedPhoto: ReadDimSeedPhoto, readDimSeedPhotoBiome: ReadDimSeedPhotoBiome,
-    getDimSeedBiomes: () => DimSeedBiomes,
-    setDimSeedBiomes: /** @param {Internal.CompoundTag} biomes */ biomes => DimSeedBiomes = biomes,
-    getDimSeedSites: () => DimSeedSites,
-    setDimSeedSites: /** @param {Internal.CompoundTag} sites */ sites => DimSeedSites = sites
+    readDimSeedPhoto: ReadDimSeedPhoto, readDimSeedPhotoBiome: ReadDimSeedPhotoBiome
 })
 
 const DimSeedRequirement = /** @type {any} */ (TetraCustomRequirement)
