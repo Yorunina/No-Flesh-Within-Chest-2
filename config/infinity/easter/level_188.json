@@ -1,0 +1,73 @@
+{
+  "name": "level_188",
+  "infinity_version": 2004002,
+  "options": {
+    "portal_color": 8955543
+  },
+  "type": "watchcourt:indoor",
+  "generator": {
+    "type": "infinity:planned",
+    "region_size": 12,
+    "salt": 188,
+    "variant_count": 1,
+    "placement_y": 64,
+    "minimum_y": 48,
+    "world_height": 176,
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "watchcourt:atrium"
+    },
+    "templates": [
+      {
+        "path": "watchcourt:still",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 1,
+        "offset": [
+          0,
+          -2,
+          0
+        ],
+        "family": "still",
+        "stage": "carve",
+        "layer": 0,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            96,
+            160,
+            96
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:crossing",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 1,
+        "offset": [
+          96,
+          -2,
+          0
+        ],
+        "family": "crossing",
+        "stage": "carve",
+        "layer": 0,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            96,
+            160,
+            96
+          ],
+          "keep_fluids": false
+        }
+      }
+    ]
+  }
+}
