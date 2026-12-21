@@ -1,0 +1,73 @@
+{
+  "name": "level_94",
+  "infinity_version": 2004002,
+  "options": {
+    "portal_color": 13846373
+  },
+  "type": "afterimage:theatre",
+  "generator": {
+    "type": "infinity:planned",
+    "region_size": 20,
+    "salt": 94,
+    "variant_count": 7,
+    "placement_y": 64,
+    "minimum_y": 48,
+    "world_height": 128,
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "afterimage:paint"
+    },
+    "templates": [
+      {
+        "path": "afterimage:village",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 10,
+        "size_z": 16,
+        "weight": 1,
+        "offset": [
+          0,
+          -2,
+          0
+        ],
+        "family": "village",
+        "stage": "carve",
+        "layer": 0,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            160,
+            36,
+            256
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "afterimage:castle",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 10,
+        "size_z": 16,
+        "weight": 1,
+        "offset": [
+          1,
+          1,
+          160
+        ],
+        "family": "castle",
+        "stage": "carve",
+        "layer": 0,
+        "ignore_air": true,
+        "profile": {
+          "extent": [
+            158,
+            109,
+            95
+          ],
+          "keep_fluids": false
+        }
+      }
+    ]
+  }
+}
