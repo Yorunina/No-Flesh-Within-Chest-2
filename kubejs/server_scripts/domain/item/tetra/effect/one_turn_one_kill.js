@@ -4,13 +4,13 @@
  * 造成伤害前按主手武器剩余耐久度放大伤害，并立即耗尽移除武器。
  * @param {Object} customData
  * @param {Internal.LivingHurtEvent} event
- * @param {{stack: Internal.ItemStack, level: number, efficiency: number, location: string}} effectSource
+ * @param {TetraEffectSource} effectSource
  */
 function OneTurnOneKillEntityDamageFirst(customData, event, effectSource) {
     if (!event || event.amount <= 0 || effectSource.level <= 0) return
 
     const sourceEntity = event.source.actual
-    if (sourceEntity.isPlayer() && !TetraAttackFullCharge(event, sourceEntity)) return
+    if (!TetraAttackFullCharge(sourceEntity)) return
 
     const weapon = effectSource.stack
     if (!weapon || weapon.isEmpty()) return

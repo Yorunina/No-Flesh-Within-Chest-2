@@ -8,6 +8,7 @@ const TetraEntityDamageAfterEvent = new TetraEffectEventModel('entity_damage_aft
  * @param {Object} customData
  */
 function EntityDamageAfter(event, customData) {
-    OrganEntityDamageAfterEvent.run(event.source.actual, customData, [event])
-    TetraEntityDamageAfterEvent.run(event.source.actual, customData, [event])
+    const attacker = event.source.actual
+    OrganEntityDamageAfterEvent.run(attacker, customData, [event])
+    TetraEntityDamageAfterEvent.run(attacker, customData, [event])
 }

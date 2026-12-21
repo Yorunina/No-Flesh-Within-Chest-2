@@ -24,7 +24,7 @@
             "effects": {
                 "truesweep": 1,
                 "sweeping": [2, 0.5],
-                "kubejs:shredder": [1, 2],
+                "kubejs:shredder": 10,
                 "kubejs:open_wound": [0, 1],
                 "kubejs:corrosion": [0, 1]
             },
@@ -48,8 +48,7 @@
                     "kubejs:corrosion": [0, 1]
                 },
                 "tertiaryEffects": {
-                    "sweeping": [0, 0.4],
-                    "kubejs:shredder": [0.5, 0.5]
+                    "sweeping": [0, 0.4]
                 },
                 "durability": 1,
                 "integrity": -1,

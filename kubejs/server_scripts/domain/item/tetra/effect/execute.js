@@ -3,17 +3,16 @@
 /**
  * @param {Object} customData
  * @param {Internal.LivingHurtEvent} event
+ * @param {TetraEffectSource} effectSource
  */
 function ExecuteEntityDoDamage(customData, event, effectSource) {
-    /**@type {Internal.LivingEntity} */
-    let sourceEntity = event.source.actual
-    let targetEntity = event.entity
-    if (sourceEntity.isPlayer() && !TetraAttackFullCharge(event, sourceEntity)) return
+    if (!TetraAttackFullCharge(event.source.actual)) return
     if (event.source.getType() == 'generic') return
     if (effectSource.level <= 0 && effectSource.efficiency <= 0) return
-    let maxHealth = targetEntity.maxHealth
+    const targetEntity = event.entity
+    const maxHealth = targetEntity.maxHealth
     if (maxHealth <= 0) return
-    let healthPercent = targetEntity.health / maxHealth
+    const healthPercent = targetEntity.health / maxHealth
     event.amount = event.amount * (1 + (1 - healthPercent) * effectSource.level / 10)
     if (effectSource.efficiency > 0 && healthPercent < effectSource.efficiency / 100) {
         targetEntity.health = 0
@@ -23,6 +22,7 @@ function ExecuteEntityDoDamage(customData, event, effectSource) {
 /**
  * @param {Object} customData
  * @param {Internal.LivingDeathEvent} event
+ * @param {TetraEffectSource} effectSource
  */
 function ExecuteEntityKill(customData, event, effectSource) {
     /**@type {Internal.LivingEntity} */

@@ -55,8 +55,6 @@ NativeEvents.onEvent($LivingDamageEvent, /** @param {Internal.LivingDamageEvent}
 })
 
 MAAEvents.damageAfter(/** @param {Internal.DamageAfterEventJS} event */ event => {
-    const attacker = event.source.actual
-    if (!attacker || !attacker.isLiving() || attacker.equals(event.entity)) return
     if (event.source.is($DamageTypes.THORNS)) return
     EntityDamageAfter(event, {})
 })

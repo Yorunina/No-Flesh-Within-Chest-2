@@ -1,5 +1,46 @@
 // priority: 2000
 
+/** @typedef {{stack: Internal.ItemStack, level: number, efficiency: number, location: TetraEffectSourceLocation}} TetraEffectSource */
+
+/**
+ * @param {string} eventId
+ * @param {TetraEffectStrategyModel[]} strategies
+ * @param {{get(id: string): {sources: TetraEffectSource[]} | null}} sources
+ * @param {any[]} eventArgs
+ */
+function CollectTetraEffectStrategies(eventId, strategies, sources, eventArgs) {
+    const strategyFuncList = []
+    const queue = (handler, source) => {
+        const model = new PriorityArgsModel(handler, eventArgs.concat(source))
+        model.order = strategyFuncList.length
+        strategyFuncList.push(model)
+    }
+    strategies.forEach(strategyModel => {
+        const group = sources.get(strategyModel.effectId)
+        if (!group) return
+        const entries = strategyModel.strategyMap[eventId]
+        const candidates = group.sources
+
+        entries['only'].forEach(entry => {
+            const allowed = entry.availableSources
+            let strongest = null
+            candidates.forEach(source => {
+                if (allowed && allowed.length && allowed.indexOf(source.location) === -1) return
+                if (!strongest || source.level > strongest.level) strongest = source
+            })
+            if (strongest) queue(entry.handler, strongest)
+        })
+        entries['default'].forEach(entry => {
+            const allowed = entry.availableSources
+            candidates.forEach(source => {
+                if (allowed && allowed.length && allowed.indexOf(source.location) === -1) return
+                queue(entry.handler, source)
+            })
+        })
+    })
+    return strategyFuncList.sort((a, b) => b.getPriority() - a.getPriority() || a.order - b.order)
+}
+
 /**
  * @param {string} eventId
  */
@@ -34,70 +75,30 @@ TetraEffectEventModel.prototype = {
      * @param {any[]} args 事件及附加参数
      */
     run: function (entity, customData, args) {
-        let event = args[0]
+        const event = args[0]
         let projectileStack = null
         if (entity instanceof $Projectile) {
             if (entity instanceof $TetraThrownModularItemEntity) projectileStack = entity.getThrownStack()
             entity = entity.getOwner()
         }
         if (!entity || !entity.isLiving()) return
-        let eventArgs = [customData].concat(args)
+        const eventArgs = [customData].concat(args)
         this.inits.forEach(init => {
             init.apply(null, eventArgs)
         })
 
         const strategies = TetraEffectStrategyMap.byEvent[this.eventId]
-        if (!strategies) {
-            this.defers.forEach(defer => {
-                defer.apply(null, eventArgs)
-            })
-            return
-        }
-        let sources = TetraEquipmentEffectCache.getEffectSources(entity, projectileStack)
-        let strategyFuncList = []
-        let queue = (handler, source) => {
-            let model = new PriorityArgsModel(handler, eventArgs.concat(source))
-            model.order = strategyFuncList.length
-            strategyFuncList.push(model)
-        }
-        strategies.forEach(strategyModel => {
-            let group = sources.get(strategyModel.effectId)
-            if (!group) return
-            let tetraEventStrategy = strategyModel.strategyMap[this.eventId]
-
-            tetraEventStrategy['only'].forEach(entry => {
-                let availableSources = entry.availableSources
-                let strongest = null
-                group.sources.forEach(source => {
-                    if (availableSources && availableSources.length && availableSources.indexOf(source.location) === -1) return
-                    if (!strongest || source.level > strongest.level) {
-                        strongest = source
-                    }
-                })
-                if (strongest) {
-                    queue(entry.handler, strongest)
+        if (strategies) {
+            let sources = TetraEquipmentEffectCache.getEffectSources(entity, projectileStack)
+            let strategyFuncList = CollectTetraEffectStrategies(this.eventId, strategies, sources, eventArgs)
+            for (let model of strategyFuncList) {
+                if (event && event.isCanceled && event.isCanceled()) break
+                let func = model.getFunc()
+                try {
+                    func.apply(null, model.getArgs())
+                } catch (err) {
+                    HandleStrategyError(err, this.eventId, func.name)
                 }
-            })
-            tetraEventStrategy['default'].forEach(entry => {
-                let availableSources = entry.availableSources
-                group.sources.forEach(source => {
-                    if (availableSources && availableSources.length && availableSources.indexOf(source.location) === -1) return
-                    queue(entry.handler, source)
-                })
-            })
-        })
-
-        strategyFuncList.sort((a, b) => {
-            return b.getPriority() - a.getPriority() || a.order - b.order
-        })
-        for (let model of strategyFuncList) {
-            if (event && event.isCanceled && event.isCanceled()) break
-            let func = model.getFunc()
-            let strategyArgs = model.getArgs()
-            try {
-                func.apply(null, strategyArgs)
-            } catch (err) {
-                HandleStrategyError(err, this.eventId, func.name)
             }
         }
         this.defers.forEach(defer => {

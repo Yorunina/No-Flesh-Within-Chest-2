@@ -3,14 +3,12 @@
 /**
  * @param {Object} customData
  * @param {Internal.LivingHurtEvent} event
- * @param {{level: number, efficiency: number}} effectSource
+ * @param {TetraEffectSource} effectSource
  */
 function ConcussionEntityDoDamage(customData, event, effectSource) {
-    let sourceEntity = event.source.actual
-    let targetEntity = event.entity
-    if (sourceEntity.isPlayer() && !TetraAttackFullCharge(event, sourceEntity)) return
-
+    if (!TetraAttackFullCharge(event.source.actual)) return
     if (effectSource.level <= 0 || effectSource.efficiency <= 0) return
+    const targetEntity = event.entity
     if (targetEntity.getEffect('cataclysm:stun')) return
     if (Math.random() >= effectSource.level / 100) return
 

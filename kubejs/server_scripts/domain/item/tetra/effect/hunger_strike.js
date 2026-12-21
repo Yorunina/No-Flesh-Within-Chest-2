@@ -1,24 +1,24 @@
 // priority: 500
+
 /**
  * @param {Object} customData
  * @param {Internal.LivingHurtEvent} event
- * @param {{level: number, efficiency: number}} effectSource
+ * @param {TetraEffectSource} effectSource
  */
 function HungerStrikeEntityDoDamage(customData, event, effectSource) {
-    if (event.amount <= 0) return
-    /**@type {Player} */
-    const sourceEntity = event.source.actual
-    if (!sourceEntity || !sourceEntity.isPlayer()) return
-    if (!TetraAttackFullCharge(event, sourceEntity)) return
-    if (effectSource.efficiency <= 0) return
-    if (sourceEntity.getFoodLevel() == 0) {
-        sourceEntity.invulnerableTime = 0
-        sourceEntity.attack(sourceEntity.damageSources().starve(), sourceEntity.getMaxHealth() * effectSource.efficiency * 0.1)
+    if (event.amount <= 0 || effectSource.efficiency <= 0) return
+    const player = event.source.player
+    if (!player || !TetraAttackFullCharge(player)) return
+
+    const damage = player.getMaxHealth() * effectSource.efficiency * 0.1
+    if (player.getFoodLevel() == 0) {
+        player.invulnerableTime = 0
+        player.attack(player.damageSources().starve(), damage)
         return
     }
 
-    if (effectSource.level > 0) sourceEntity.addExhaustion(effectSource.level)
-    event.setAmount(event.getAmount() + sourceEntity.getMaxHealth() * effectSource.efficiency * 0.1)
+    if (effectSource.level > 0) player.addExhaustion(effectSource.level)
+    event.amount += damage
 }
 
 RegistryTetraEffectStrategy(

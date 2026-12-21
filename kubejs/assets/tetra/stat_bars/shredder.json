@@ -10,8 +10,8 @@
     },
     "label": {
         "type": "tetra:basic",
-        "format": "integer",
-        "diff_format": "integer"
+        "format": "percentage",
+        "diff_format": "percentage"
     },
     "tooltip": {
         "type": "tetra:default",
@@ -20,20 +20,12 @@
             {
                 "type": "tetra:effect_level",
                 "effect": "kubejs:shredder"
-            },
-            {
-                "type": "tetra:effect_efficiency",
-                "effect": "kubejs:shredder"
             }
         ],
         "formatters": [
             {
                 "type": "tetra:basic",
-                "format": "integer"
-            },
-            {
-                "type": "tetra:basic",
-                "format": "integer"
+                "format": "percentage"
             }
         ]
     }

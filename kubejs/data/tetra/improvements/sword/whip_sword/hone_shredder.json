@@ -7,7 +7,7 @@
             "generic.attack_damage": -0.05
         },
         "effects": {
-            "kubejs:shredder": [2, 2]
+            "kubejs:shredder": 10
         }
     }
 ]
