@@ -9,7 +9,7 @@
     "type": "infinity:planned",
     "region_size": 12,
     "salt": 188,
-    "variant_count": 1,
+    "variant_count": 12,
     "placement_y": 64,
     "minimum_y": 48,
     "world_height": 176,
@@ -19,7 +19,7 @@
     },
     "templates": [
       {
-        "path": "watchcourt:still",
+        "path": "watchcourt:register/still",
         "role": "room",
         "anchor": "chunk",
         "size_x": 12,
@@ -34,6 +34,7 @@
         "stage": "carve",
         "layer": 0,
         "ignore_air": true,
+        "place_entities": false,
         "profile": {
           "extent": [
             96,
@@ -44,7 +45,319 @@
         }
       },
       {
-        "path": "watchcourt:crossing",
+        "path": "watchcourt:register/atrium",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 3,
+        "offset": [
+          30,
+          -2,
+          30
+        ],
+        "family": "west_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            33,
+            158,
+            34
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/tide",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          30,
+          -2,
+          30
+        ],
+        "family": "west_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            33,
+            158,
+            34
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/grove",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          26,
+          -2,
+          26
+        ],
+        "family": "west_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            40,
+            158,
+            43
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/upturned",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 1,
+        "offset": [
+          30,
+          -2,
+          30
+        ],
+        "family": "west_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            34,
+            158,
+            34
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/helix",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          29,
+          -2,
+          30
+        ],
+        "family": "west_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            34,
+            158,
+            34
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/sink",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 1,
+        "offset": [
+          30,
+          -15,
+          30
+        ],
+        "family": "west_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            33,
+            171,
+            34
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/west_low0",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 1,
+        "offset": [
+          17,
+          0,
+          11
+        ],
+        "family": "west_low",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/west_low1",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 1,
+        "offset": [
+          17,
+          0,
+          11
+        ],
+        "family": "west_low",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/west_low2",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 1,
+        "offset": [
+          17,
+          0,
+          11
+        ],
+        "family": "west_low",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/west_high0",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          17,
+          78,
+          11
+        ],
+        "family": "west_high",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/west_high1",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 1,
+        "offset": [
+          17,
+          78,
+          11
+        ],
+        "family": "west_high",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/west_high2",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 1,
+        "offset": [
+          17,
+          78,
+          11
+        ],
+        "family": "west_high",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/crossing",
         "role": "room",
         "anchor": "chunk",
         "size_x": 12,
@@ -59,11 +372,324 @@
         "stage": "carve",
         "layer": 0,
         "ignore_air": true,
+        "place_entities": false,
         "profile": {
           "extent": [
             96,
             160,
             96
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/span",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 3,
+        "offset": [
+          128,
+          0,
+          26
+        ],
+        "family": "east_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            34,
+            156,
+            42
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/eclipse",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          128,
+          0,
+          27
+        ],
+        "family": "east_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            32,
+            156,
+            36
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/twins",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          128,
+          0,
+          26
+        ],
+        "family": "east_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            31,
+            156,
+            43
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/echo",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          128,
+          0,
+          27
+        ],
+        "family": "east_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            31,
+            156,
+            36
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/repair",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          127,
+          0,
+          27
+        ],
+        "family": "east_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            33,
+            156,
+            36
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/shutter",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          128,
+          0,
+          27
+        ],
+        "family": "east_court",
+        "stage": "carve",
+        "layer": 1,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            31,
+            156,
+            36
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/east_low0",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          113,
+          0,
+          11
+        ],
+        "family": "east_low",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/east_low1",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          113,
+          0,
+          11
+        ],
+        "family": "east_low",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/east_low2",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 1,
+        "offset": [
+          113,
+          0,
+          11
+        ],
+        "family": "east_low",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/east_high0",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          113,
+          78,
+          11
+        ],
+        "family": "east_high",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/east_high1",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 2,
+        "offset": [
+          113,
+          78,
+          11
+        ],
+        "family": "east_high",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
+          ],
+          "keep_fluids": false
+        }
+      },
+      {
+        "path": "watchcourt:register/east_high2",
+        "role": "room",
+        "anchor": "chunk",
+        "size_x": 12,
+        "size_z": 6,
+        "weight": 3,
+        "offset": [
+          113,
+          78,
+          11
+        ],
+        "family": "east_high",
+        "stage": "carve",
+        "layer": 2,
+        "ignore_air": true,
+        "place_entities": false,
+        "profile": {
+          "extent": [
+            62,
+            78,
+            84
           ],
           "keep_fluids": false
         }
