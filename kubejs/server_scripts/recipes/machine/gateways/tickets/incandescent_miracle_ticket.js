@@ -11,98 +11,55 @@ GatewayEvents.completed(IncandescentMiracleTrialId, event => {
 
 ServerEvents.recipes(event => {
     registerAltarTrial('mbd2:eternal_altar/r04', IncandescentMiracleTrialId, 1, () => {
-        let wave1 = new GatewayWave([
-            GatewayUtils.buildStandardWaveEntity('minecraft:zombified_piglin', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 180),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildEffectModifier(1, 'kubejs:spectral_fire', 2, true, true)
-            ], true, 1),
-            GatewayUtils.buildStandardWaveEntity('minecraft:zombified_piglin', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 180),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-            ], true, 9),
-        ], [], [], 3600, 200)
-        let wave2 = new GatewayWave([
-            GatewayUtils.buildStandardWaveEntity('cataclysm:ignited_berserker', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 335),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-                GatewayUtils.buildEffectModifier(1, 'kubejs:spectral_fire', 0, true, true),
-            ], true, 1),
-            GatewayUtils.buildStandardWaveEntity('cataclysm:ignited_berserker', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 335),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-            ], true, 4),
-        ], [], [], 3600, 200)
+        /** @param {number} healthBonus @param {number} [attackBonus] */
+        function armored(healthBonus, attackBonus) {
+            /** @type {(Internal.WaveModifier$AttributeModifier | ReturnType<typeof GatewayUtils.buildEffectModifier>)[]} */
+            let modifiers = [
+                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', healthBonus),
+                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200)
+            ]
+            if (attackBonus) modifiers.push(GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', attackBonus))
+            return modifiers
+        }
 
-        let wave3 = new GatewayWave([
-            GatewayUtils.buildStandardWaveEntity('cataclysm:ignited_berserker', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 335),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-                GatewayUtils.buildEffectModifier(1, 'kubejs:spectral_fire', 0, true, true),
-            ], true, 1),
-            GatewayUtils.buildStandardWaveEntity('cataclysm:ignited_berserker', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 335),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-            ], true, 3),
-            GatewayUtils.buildStandardWaveEntity('cataclysm:ignited_revenant', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 520),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 8),
-            ], true, 1),
-        ], [], [], 3600, 200)
+        /** @param {number} amplifier */
+        function spectralFire(amplifier) {
+            return GatewayUtils.buildEffectModifier(1, 'kubejs:spectral_fire', amplifier, true, true)
+        }
 
-        let wave4 = new GatewayWave([
-            GatewayUtils.buildStandardWaveEntity('cataclysm:ignited_berserker', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 335),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-                GatewayUtils.buildEffectModifier(1, 'kubejs:spectral_fire', 0, true, true),
-                GatewayUtils.buildEffectModifier(1, 'minecraft:invisibility', 0, true, true),
-            ], true, 1),
-            GatewayUtils.buildStandardWaveEntity('cataclysm:ignited_berserker', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 335),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-            ], true, 3),
-            GatewayUtils.buildStandardWaveEntity('cataclysm:ignited_revenant', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 520),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 8),
-            ], true, 1),
-        ], [], [], 3600, 200)
-
-        let wave5 = new GatewayWave([
-            GatewayUtils.buildStandardWaveEntity('cataclysm:ignited_berserker', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 135),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-                GatewayUtils.buildEffectModifier(1, 'kubejs:spectral_fire', 0, true, true),
-            ], true, 1),
-            GatewayUtils.buildStandardWaveEntity('cataclysm:ignited_berserker', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 135),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-            ], true, 9),
-            GatewayUtils.buildStandardWaveEntity('cataclysm:ignis', '', GatewayNBTEntityBaby, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 1550),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.armor', 'addition', 200),
-                GatewayUtils.buildEffectModifier(1, 'brewery:toxictouch', 0, true, false),
-            ], true, 10)
-        ], [], [], 3600, 200)
-
-        return new GatewayNormal(
-            GatewaySize.LARGE,
-            Color.DARK_RED,
-            [wave1, wave2, wave3, wave4, wave5],
-            [new GatewayStackReward(Item.of('kubejs:incandescent_miracle'))],
-            [],
-            GatewaySpawnAlgorithm.OPEN_FIELD,
-            GatewayDefaultRule,
-            GatewayCurtainBossEventSettings)
+        return GatewayBuilder.create(IncandescentMiracleTrialId)
+            .size(GatewaySize.LARGE)
+            .color(Color.DARK_RED)
+            .rules(GatewayDefaultRule)
+            .display(GatewayCurtainBossEventSettings)
+            .duration(3600).prepare(200)
+            .wave(wave => {
+                wave.mob('minecraft:zombified_piglin', 1, armored(180).concat(spectralFire(2)))
+                wave.mob('minecraft:zombified_piglin', 9, armored(180))
+            })
+            .wave(wave => {
+                wave.mob('cataclysm:ignited_berserker', 1, armored(335, 5).concat(spectralFire(0)))
+                wave.mob('cataclysm:ignited_berserker', 4, armored(335, 5))
+            })
+            .wave(wave => {
+                wave.mob('cataclysm:ignited_berserker', 1, armored(335, 5).concat(spectralFire(0)))
+                wave.mob('cataclysm:ignited_berserker', 3, armored(335, 5))
+                wave.mob('cataclysm:ignited_revenant', 1, armored(520, 8))
+            })
+            .wave(wave => {
+                let invisibility = GatewayUtils.buildEffectModifier(1, 'minecraft:invisibility', 0, true, true)
+                wave.mob('cataclysm:ignited_berserker', 1, armored(335, 5).concat(spectralFire(0), invisibility))
+                wave.mob('cataclysm:ignited_berserker', 3, armored(335, 5))
+                wave.mob('cataclysm:ignited_revenant', 1, armored(520, 8))
+            })
+            .wave(wave => {
+                let toxicTouch = GatewayUtils.buildEffectModifier(1, 'brewery:toxictouch', 0, true, false)
+                wave.mob('cataclysm:ignited_berserker', 1, armored(135, 5).concat(spectralFire(0)))
+                wave.mob('cataclysm:ignited_berserker', 9, armored(135, 5))
+                wave.mob('cataclysm:ignis', 10, armored(1550).concat(toxicTouch), GatewayNBTEntityBaby)
+            })
+            .reward('kubejs:incandescent_miracle', 1)
+            .build()
     })
     event.custom({
         type: "mbd2:eternal_altar",

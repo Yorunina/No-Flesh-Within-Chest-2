@@ -11,98 +11,53 @@ GatewayEvents.completed(EternalMiracleTrialId, event => {
 
 ServerEvents.recipes(event => {
     registerAltarTrial('mbd2:eternal_altar/r03', EternalMiracleTrialId, 1, () => {
-        let wave1 = new GatewayWave([
-            // 渊灵 200 空手9 武器14.5 远程6.5 * 10
-            GatewayUtils.buildStandardWaveEntity('cataclysm:deepling', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 174),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-                new GatewayFunctionModifier((pEntity) => pEntity.setMoistness(6000))
-            ], true, 10)
-        ], [
-            GatewayUtils.buildEffectModifier(1, 'kubejs:frost_shield', 0, true, false),
-        ], [], 3600, 200)
+        /** @param {number} healthBonus @param {number} [attackBonus] */
+        function seaMob(healthBonus, attackBonus) {
+            /** @type {(Internal.WaveModifier$AttributeModifier | InstanceType<typeof GatewayFunctionModifier>)[]} */
+            let modifiers = [GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', healthBonus)]
+            if (attackBonus) modifiers.push(GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', attackBonus))
+            modifiers.push(new GatewayFunctionModifier(entity => /** @type {Internal.AbstractDeepling} */ (entity).setMoistness(6000)))
+            return modifiers
+        }
 
-        let wave2 = new GatewayWave([
-            // 渊灵 200 空手9 武器14.5 远程6.5 * 3
-            GatewayUtils.buildStandardWaveEntity('cataclysm:deepling', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 174),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-                new GatewayFunctionModifier((pEntity) => pEntity.setMoistness(6000))
-            ], true, 3),
-            // 珊瑚巨像 600 * 3
-            GatewayUtils.buildStandardWaveEntity('cataclysm:coralssus', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 440),
-                new GatewayFunctionModifier((pEntity) => pEntity.setMoistness(6000))
-            ], true, 3)
-        ], [
-            GatewayUtils.buildEffectModifier(1, 'kubejs:frost_shield', 2, true, false)
-        ], [], 3600, 200)
+        /** @param {number} amplifier */
+        function frostShield(amplifier) {
+            return GatewayUtils.buildEffectModifier(1, 'kubejs:frost_shield', amplifier, true, false)
+        }
 
-        let wave3 = new GatewayWave([
-            // 渊灵 400 空手9 武器14.5 远程6.5 * 5
-            GatewayUtils.buildStandardWaveEntity('cataclysm:deepling', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 374),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-                new GatewayFunctionModifier((pEntity) => pEntity.setMoistness(6000))
-            ], true, 5),
-            // 渊灵祭司 200 空手12 武器16 * 5
-            GatewayUtils.buildStandardWaveEntity('cataclysm:deepling_priest', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 155),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 8),
-                new GatewayFunctionModifier((pEntity) => pEntity.setMoistness(6000))
-            ], true, 5),
-        ], [
-            GatewayUtils.buildEffectModifier(1, 'kubejs:frost_shield', 4, true, false)
-        ], [], 3600, 200)
-
-        let wave4 = new GatewayWave([
-            // 珊瑚巨像 800 * 3
-            GatewayUtils.buildStandardWaveEntity('cataclysm:coralssus', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 640),
-                new GatewayFunctionModifier((pEntity) => pEntity.setMoistness(6000))
-            ], true, 3),
-            // 渊灵祭司 200 空手20 武器24 * 3
-            GatewayUtils.buildStandardWaveEntity('cataclysm:deepling_priest', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 155),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 16),
-                new GatewayFunctionModifier((pEntity) => pEntity.setMoistness(6000))
-            ], true, 3),
-        ], [
-            GatewayUtils.buildEffectModifier(1, 'kubejs:frost_shield', 4, true, false)
-        ], [], 3600, 200)
-
-        let wave5 = new GatewayWave([
-            // 渊灵 400 空手9 武器14.5 远程6.5 * 5
-            GatewayUtils.buildStandardWaveEntity('cataclysm:deepling', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 374),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 5),
-                new GatewayFunctionModifier((pEntity) => pEntity.setMoistness(6000))
-            ], true, 5),
-            // 渊灵祭司 200 空手20 武器24 * 3
-            GatewayUtils.buildStandardWaveEntity('cataclysm:deepling_priest', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 155),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 16),
-                new GatewayFunctionModifier((pEntity) => pEntity.setMoistness(6000))
-            ], true, 3),
-            // 渊灵蛮兵 600 空手12 武器21 * 3
-            GatewayUtils.buildStandardWaveEntity('cataclysm:deepling_brute', '', null, [
-                GatewayUtils.buildAttributeModifier('minecraft:generic.max_health', 'addition', 540),
-                GatewayUtils.buildAttributeModifier('minecraft:generic.attack_damage', 'addition', 7),
-                new GatewayFunctionModifier((pEntity) => pEntity.setMoistness(6000))
-            ], true, 3),
-        ], [
-            GatewayUtils.buildEffectModifier(1, 'kubejs:frost_shield', 4, true, false)
-        ], [], 3600, 200)
-
-        return new GatewayNormal(
-            GatewaySize.LARGE,
-            Color.AQUA,
-            [wave1, wave2, wave3, wave4, wave5],
-            [new GatewayStackReward(Item.of('kubejs:eternal_miracle'))],
-            [],
-            GatewaySpawnAlgorithm.OPEN_FIELD,
-            GatewayDefaultRule,
-            GatewayDefaultBossEventSettings)
+        return GatewayBuilder.create(EternalMiracleTrialId)
+            .size(GatewaySize.LARGE)
+            .color(Color.AQUA)
+            .rules(GatewayDefaultRule)
+            .display(GatewayDefaultBossEventSettings)
+            .duration(3600).prepare(200)
+            .wave(wave => {
+                wave.mob('cataclysm:deepling', 10, seaMob(174, 5))
+                wave.modifier(frostShield(0))
+            })
+            .wave(wave => {
+                wave.mob('cataclysm:deepling', 3, seaMob(174, 5))
+                wave.mob('cataclysm:coralssus', 3, seaMob(440))
+                wave.modifier(frostShield(2))
+            })
+            .wave(wave => {
+                wave.mob('cataclysm:deepling', 5, seaMob(374, 5))
+                wave.mob('cataclysm:deepling_priest', 5, seaMob(155, 8))
+                wave.modifier(frostShield(4))
+            })
+            .wave(wave => {
+                wave.mob('cataclysm:coralssus', 3, seaMob(640))
+                wave.mob('cataclysm:deepling_priest', 3, seaMob(155, 16))
+                wave.modifier(frostShield(4))
+            })
+            .wave(wave => {
+                wave.mob('cataclysm:deepling', 5, seaMob(374, 5))
+                wave.mob('cataclysm:deepling_priest', 3, seaMob(155, 16))
+                wave.mob('cataclysm:deepling_brute', 3, seaMob(540, 7))
+                wave.modifier(frostShield(4))
+            })
+            .reward('kubejs:eternal_miracle', 1)
+            .build()
     })
     event.custom({
         type: "mbd2:eternal_altar",
