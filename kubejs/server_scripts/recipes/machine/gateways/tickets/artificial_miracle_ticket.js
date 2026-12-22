@@ -71,11 +71,7 @@ ServerEvents.recipes(event => {
                 GatewayDefaultRule,
                 GatewayCurtainBossEventSettings)
 
-            let gatewayEntity = gatewayNormal.createEntity(level, player)
-            gatewayEntity.setPos(gatewayPos.getX() + 0.5, gatewayPos.getY(), gatewayPos.getZ() + 0.5)
-            gatewayEntity.spawn()
-            level.playSound(null, gatewayPos.getX(), gatewayPos.getY(), gatewayPos.getZ(), 'block.bell.use', player.getSoundSource(), 1, 1)
-            return ctx.success()
+            return openAltarGateway(ctx, level, player, gatewayNormal, gatewayPos)
         })
     event.custom({
         type: "mbd2:eternal_altar",
@@ -124,19 +120,11 @@ function eternalAltarGatewayArtificialTicketReward(machine, player, levelIndicat
     if (!data) return rewardList
     // 应用auxiliaryItem
     if (auxiliaryItem && !auxiliaryItem.isEmpty()) {
-        let typeModifier = GatewayAuxiliaryMaterialTypeMap[auxiliaryItem.getId()]
-        let chaosModifier = GatewayAuxiliaryMaterialChaosMap[auxiliaryItem.getId()]
-        rewardList.push(new GatewayFunctionReward((ctx) => {
-            let targetChaos = Clamp(chaosIndicator + chaosModifier, 0, 60)
-            data.putFloat('chaos_indicator', targetChaos)
-
-            let targetType = Clamp(typeIndicator + typeModifier, 0, 60)
-            data.putFloat('type_indicator', targetType)
-        }))
+        rewardList.push(new GatewayFunctionReward(eternalAltarUpdate(machine, null, chaosIndicator, typeIndicator, auxiliaryItem)))
     } else {
         data.putFloat('chaos_indicator', Clamp(chaosIndicator - 1, 0, 60))
     }
-    eternalAltarSubmitQuest(player, levelIndicator, chaosIndicator, typeIndicator)
+    rewardList.push(eternalAltarQuestReward(player, levelIndicator, chaosIndicator, typeIndicator))
     // Ticket特殊掉落物
     artificalTicketConvert(machine, player, levelIndicator, chaosIndicator, typeIndicator, rewardList)
 

@@ -4,6 +4,35 @@ const GatewayCurtainBossEventSettings = new GatewayBossEventSettings(GatewayBoss
 
 const GatewayDefaultRule = new GatewayRules(8, 32, true, true, false, true, false, 0, 32, 0)
 
+function eternalAltarUpdate(machine, nextLevel, chaosIndicator, typeIndicator, auxiliaryItem) {
+    const level = machine.getLevel()
+    const pos = machine.getPos()
+    const altar = level.getBlockEntity(pos)
+    const auxiliaryId = auxiliaryItem && !auxiliaryItem.isEmpty() ? auxiliaryItem.getId() : null
+    return () => {
+        if (!altar || altar.isRemoved() || !altar.equals(level.getBlockEntity(pos))) return
+        let tag = altar.getUpdateTag()
+        let data = tag.getCompound('workData')
+        if (nextLevel != null) data.putFloat('level_indicator', nextLevel)
+        if (auxiliaryId) {
+            data.putFloat('chaos_indicator', Clamp(chaosIndicator + GatewayAuxiliaryMaterialChaosMap[auxiliaryId], 0, 60))
+            data.putFloat('type_indicator', Clamp(typeIndicator + GatewayAuxiliaryMaterialTypeMap[auxiliaryId], 0, 60))
+        }
+        tag.put('workData', data)
+        altar.getMetaMachine().load(tag)
+        altar.setChanged()
+        let state = altar.getBlockState()
+        level.sendBlockUpdated(pos, state, state, 2)
+    }
+}
+
+function openAltarGateway(ctx, level, player, gateway, pos) {
+    let result = GatewayManager.tryOpen(level, player, gateway, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5)
+    if (result != 'SUCCESS') return ctx.error(String(result))
+    level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), 'block.bell.use', player.getSoundSource(), 1, 1)
+    return ctx.success()
+}
+
 const GatewayAwakeStoneLevelMap = {
     'kubejs:gateways_awake_stone_1': 0,
     'kubejs:gateways_awake_stone_2': 1,

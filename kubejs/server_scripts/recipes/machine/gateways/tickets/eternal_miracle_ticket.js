@@ -116,11 +116,7 @@ ServerEvents.recipes(event => {
                 GatewayDefaultRule,
                 GatewayDefaultBossEventSettings)
 
-            let gatewayEntity = gatewayNormal.createEntity(level, player)
-            gatewayEntity.setPos(gatewayPos.getX() + 0.5, gatewayPos.getY(), gatewayPos.getZ() + 0.5)
-            gatewayEntity.spawn()
-            level.playSound(null, gatewayPos.getX(), gatewayPos.getY(), gatewayPos.getZ(), 'block.bell.use', player.getSoundSource(), 1, 1)
-            return ctx.success()
+            return openAltarGateway(ctx, level, player, gatewayNormal, gatewayPos)
         })
     event.custom({
         type: "mbd2:eternal_altar",

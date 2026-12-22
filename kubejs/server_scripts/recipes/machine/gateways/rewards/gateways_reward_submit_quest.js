@@ -1,4 +1,12 @@
 // priority: 501
+function eternalAltarQuestReward(player, levelIndicator, chaosIndicator, typeIndicator) {
+    let owner = player.uuid
+    return new GatewayFunctionReward(ctx => {
+        let summoner = ctx.level().getPlayerByUUID(owner)
+        if (summoner) eternalAltarSubmitQuest(summoner, levelIndicator, chaosIndicator, typeIndicator)
+    })
+}
+
 /**
  * 
  * @param {Internal.ServerPlayer} summoner 
@@ -18,7 +26,7 @@ function eternalAltarSubmitQuest(summoner, levelIndicator, chaosIndicator, typeI
     else if (typeIndicator >= 20 && typeIndicator < 30) taskIdList.push('eternal_altar_type_3')
     else if (typeIndicator >= 30 && typeIndicator < 40) taskIdList.push('eternal_altar_type_4')
     else if (typeIndicator >= 40 && typeIndicator < 50) taskIdList.push('eternal_altar_type_5')
-    else if (typeIndicator >= 50 && typeIndicator < 60) taskIdList.push('eternal_altar_type_6')
+    else if (typeIndicator >= 50 && typeIndicator <= 60) taskIdList.push('eternal_altar_type_6')
 
     if (typeIndicator == 8) taskIdList.push('eternal_altar_type_warden')
     else if (typeIndicator == 24) taskIdList.push('eternal_altar_type_ignis')

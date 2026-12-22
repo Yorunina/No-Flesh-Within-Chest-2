@@ -78,11 +78,7 @@ ServerEvents.recipes(event => {
                 GatewayDefaultRule,
                 GatewayDefaultBossEventSettings)
 
-            let gatewayEntity = gatewayNormal.createEntity(level, player)
-            gatewayEntity.setPos(gatewayPos.getX() + 0.5, gatewayPos.getY(), gatewayPos.getZ() + 0.5)
-            gatewayEntity.spawn()
-            level.playSound(null, gatewayPos.getX(), gatewayPos.getY(), gatewayPos.getZ(), 'block.bell.use', player.getSoundSource(), 1, 1)
-            return ctx.success()
+            return openAltarGateway(ctx, level, player, gatewayNormal, gatewayPos)
         })
     event.custom({
         type: "mbd2:eternal_altar",
@@ -115,28 +111,14 @@ function eternalAltarGatewayReward(machine, player, levelIndicator, chaosIndicat
     if (data.contains('levelModifier')) {
         levelModifier = data.getFloat('levelModifier')
         data.remove('levelModifier')
-        rewardList.push(new GatewayFunctionReward((ctx) => {
-            let targetLevel = Clamp(levelIndicator + levelModifier, 0, 60)
-            data.putFloat('level_indicator', targetLevel)
-        }))
     }
-
-    // 应用auxiliaryItem
-    if (auxiliaryItem && !auxiliaryItem.isEmpty()) {
-        let typeModifier = GatewayAuxiliaryMaterialTypeMap[auxiliaryItem.getId()]
-        let chaosModifier = GatewayAuxiliaryMaterialChaosMap[auxiliaryItem.getId()]
-        rewardList.push(new GatewayFunctionReward((ctx) => {
-            let targetChaos = Clamp(chaosIndicator + chaosModifier, 0, 60)
-            data.putFloat('chaos_indicator', targetChaos)
-
-            let targetType = Clamp(typeIndicator + typeModifier, 0, 60)
-            data.putFloat('type_indicator', targetType)
-        }))
-    } else {
+    let nextLevel = Clamp(levelIndicator + levelModifier, 0, 60)
+    rewardList.push(new GatewayFunctionReward(eternalAltarUpdate(machine, nextLevel, chaosIndicator, typeIndicator, auxiliaryItem)))
+    if (!auxiliaryItem || auxiliaryItem.isEmpty()) {
         data.putFloat('chaos_indicator', Clamp(chaosIndicator - levelModifier - 1, 0, 60))
     }
 
-    eternalAltarSubmitQuest(player, levelIndicator, chaosIndicator, typeIndicator)
+    rewardList.push(eternalAltarQuestReward(player, levelIndicator, chaosIndicator, typeIndicator))
     // 门扉常规奖励
     rewardList.push(eternalAltarGatewayTypeStackReward(levelIndicator, chaosIndicator, typeIndicator))
     // 应用extractantItem策略
