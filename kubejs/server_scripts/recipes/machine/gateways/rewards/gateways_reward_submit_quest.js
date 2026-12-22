@@ -1,10 +1,9 @@
 // priority: 501
-function eternalAltarQuestReward(player, levelIndicator, chaosIndicator, typeIndicator) {
-    let owner = player.uuid
-    return new GatewayFunctionReward(ctx => {
-        let summoner = ctx.level().getPlayerByUUID(owner)
-        if (summoner) eternalAltarSubmitQuest(summoner, levelIndicator, chaosIndicator, typeIndicator)
-    })
+function submitAltarTrial(event) {
+    let player = event.initiator
+    if (!player) return
+    let stats = event.data
+    eternalAltarSubmitQuest(player, stats.getInt('tier'), stats.getInt('chaos'), stats.getInt('type'))
 }
 
 /**

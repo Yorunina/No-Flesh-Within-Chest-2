@@ -26,11 +26,88 @@ function eternalAltarUpdate(machine, nextLevel, chaosIndicator, typeIndicator, a
     }
 }
 
-function openAltarGateway(ctx, level, player, gateway, pos) {
-    let result = GatewayManager.tryOpen(level, player, gateway, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5)
-    if (result != 'SUCCESS') return ctx.error(String(result))
-    level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), 'block.bell.use', player.getSoundSource(), 1, 1)
-    return ctx.success()
+function registerAltarTrial(recipeId, trialId, height, build) {
+    MBDWork.on(recipeId, 'check', ctx => {
+        let block = ctx.getBlock()
+        let pos = block.getPos().above(height)
+        let gates = GetEntityWithinRadius(block.getLevel(), pos, 1, (level, entity) => entity instanceof $GatewayEntity)
+        return gates.length > 0 ? ctx.error('') : ctx.success()
+    })
+    MBDWork.on(recipeId, 'finish', ctx => {
+        let block = ctx.getBlock()
+        let level = block.getLevel()
+        let pos = block.getPos().above(height)
+        let player = GetNearestPlayer(level, pos, 32)
+        if (!player) return ctx.error('')
+
+        let data = ctx.getData()
+        let stats = {
+            tier: Math.round(data.getFloat('level_indicator')),
+            chaos: Math.round(data.getFloat('chaos_indicator')),
+            type: Math.round(data.getFloat('type_indicator'))
+        }
+        let gateway = build(ctx.getMachine(), player, stats)
+        let result = GatewayManager.trial(trialId).data(stats).tryOpen(level, player, gateway, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5)
+        if (result != 'SUCCESS') return ctx.error(String(result))
+        level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), 'block.bell.use', player.getSoundSource(), 1, 1)
+        return ctx.success()
+    })
+}
+
+function buildRolledAltarGateway(machine, player, stats, profile) {
+    const levelIndicator = stats.tier
+    const chaosIndicator = stats.chaos
+    const typeIndicator = stats.type
+    const extractantItem = machine.getItemStored('input_extractant')
+    const auxiliaryItem = machine.getItemStored('input_auxiliary')
+
+    let gatewayColor = GatewayColorMapping.getFirstValue(typeIndicator)
+    let gatewaySize = GatewaySizeMapping.getFirstValue(levelIndicator)
+
+    let waveCount = GatewayWaveCountMapping.getNearestValue(levelIndicator)
+    waveCount = waveCount ? waveCount : 3
+    let gatewayModifiers = []
+    GatewayChaosModifierMapping.getAllValues(chaosIndicator).forEach(modifierBuilder => {
+        gatewayModifiers = gatewayModifiers.concat(modifierBuilder(levelIndicator, chaosIndicator))
+    })
+
+    const entityTypeCount = profile.entityTypes(levelIndicator)
+
+    /** @type {PiecewiseMappingModel} */
+    let levelPiecewiseMapping = GatewayWaveEntityMapping.getNearestValue(levelIndicator)
+    let entityItemList = levelPiecewiseMapping.findItems(typeIndicator)
+    const waveEntityRandom = new WeightRandomModel()
+    entityItemList.forEach(item => {
+        waveEntityRandom.addWeightRandom(item.getValue(), Math.abs(0.5 - item.getPercent(typeIndicator)) * 50 + 5)
+    })
+
+    let waves = []
+    for (let i = 0; i < waveCount; i++) {
+        let maxWaveTime = 200
+        let points = Math.floor(profile.points(levelIndicator, i)) / entityTypeCount
+        /** @type {StandardWaveEntityItemModel[]} */
+        let selectedEntityItems = waveEntityRandom.getWeightRandomObjs(entityTypeCount)
+        if (selectedEntityItems.length == 0) continue
+        let waveEntities = []
+
+        selectedEntityItems.forEach(waveEntityItem => {
+            let pEntityCount = Math.max(Math.floor(points / waveEntityItem.price), 1)
+            maxWaveTime += waveEntityItem.time * pEntityCount
+            waveEntities.push(waveEntityItem.create(levelIndicator, chaosIndicator, pEntityCount))
+        })
+
+        waves.push(new GatewayWave(waveEntities, gatewayModifiers, [], maxWaveTime, 200))
+    }
+
+    return new GatewayNormal(
+        gatewaySize ? gatewaySize : GatewaySize.SMALL,
+        gatewayColor ? gatewayColor : Color.RED,
+        waves,
+        profile.rewards(machine, player, levelIndicator, chaosIndicator, typeIndicator, extractantItem, auxiliaryItem),
+        EternalAltarGatewayFailure(machine, player, levelIndicator, chaosIndicator, typeIndicator, extractantItem, auxiliaryItem),
+        GatewaySpawnAlgorithm.OPEN_FIELD,
+        GatewayDefaultRule,
+        profile.display)
 }
 
 const GatewayAwakeStoneLevelMap = {

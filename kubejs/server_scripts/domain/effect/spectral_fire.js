@@ -11,7 +11,7 @@ EntityEvents.death(event => {
         if (pEntity.hasEffect('kubejs:spectral_fire')) return false
         return true
     })
-    for (let i = 0; i < lvl + 1; i++) {
+    for (let i = 0; i < entityList.length && i <= lvl; i++) {
         entityList[i].potionEffects.add('kubejs:spectral_fire', duration, lvl + 1, true, true)
     }
 })
