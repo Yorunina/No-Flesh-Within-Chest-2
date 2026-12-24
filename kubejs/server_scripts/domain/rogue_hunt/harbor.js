@@ -1,75 +1,106 @@
 // priority: 500
-// 柜台位置变更后重建新档模板。
 const HuntHarborCounter = 'minecraft:waxed_cut_copper'
-const HuntHarborCoin = 'lightmanscurrency:coin_copper'
 const HuntHarborStalls = {}
 
 /**
- * @param {number} x
- * @param {number} z
+ * @param {string} address
+ * @param {number} price
  * @param {string} name
  * @param {string | function(): Internal.ItemStack[]} goods
- * @param {string | null} [hint]
+ * @param {string} [hint]
  */
-function HuntHarborAdd(x, z, name, goods, hint) {
-    let price = 'hunt.kubejs.price.copper'
-    if (typeof goods == 'string' && goods.startsWith('bag:')) price = 'hunt.kubejs.price.organ'
-    HuntHarborStalls[x + ',' + z] = {
-        x: x, z: z, name: name, goods: goods, cost: HuntHarborCoin,
-        price: price, hint: hint || 'hunt.kubejs.hint.payment'
+function HuntHarborAdd(address, price, name, goods, hint) {
+    HuntHarborStalls[address] = {
+        name: name, goods: goods, price: price, hint: hint || 'hunt.kubejs.hint.payment'
     }
 }
 
-HuntHarborAdd(22, 6, 'hunt.kubejs.stall.bread', () => [Item.of('minecraft:bread', 3)])
-HuntHarborAdd(28, 6, 'hunt.kubejs.stall.iron_helmet', 'minecraft:iron_helmet')
-HuntHarborAdd(30, 6, 'hunt.kubejs.stall.iron_chestplate', 'minecraft:iron_chestplate')
-HuntHarborAdd(32, 6, 'hunt.kubejs.stall.iron_leggings', 'minecraft:iron_leggings')
-HuntHarborAdd(34, 6, 'hunt.kubejs.stall.iron_boots', 'minecraft:iron_boots')
-HuntHarborAdd(36, 6, 'hunt.kubejs.stall.bow_bundle', () => [Item.of('minecraft:bow'), Item.of('minecraft:arrow', 24)])
-HuntHarborAdd(38, 6, 'hunt.kubejs.stall.shield', 'minecraft:shield')
-HuntHarborAdd(40, 6, 'hunt.kubejs.stall.arrows', () => [Item.of('minecraft:arrow', 32)])
-HuntHarborAdd(42, 6, 'hunt.kubejs.stall.iron_sword', 'minecraft:iron_sword')
+HuntHarborAdd('landing:22,6', 2, 'hunt.kubejs.stall.bread', () => [Item.of('minecraft:bread', 3)])
+HuntHarborAdd('arsenal:-7,-2', 12, 'hunt.kubejs.stall.iron_helmet', 'minecraft:iron_helmet')
+HuntHarborAdd('arsenal:-5,-2', 20, 'hunt.kubejs.stall.iron_chestplate', 'minecraft:iron_chestplate')
+HuntHarborAdd('arsenal:-3,-2', 16, 'hunt.kubejs.stall.iron_leggings', 'minecraft:iron_leggings')
+HuntHarborAdd('arsenal:-1,-2', 10, 'hunt.kubejs.stall.iron_boots', 'minecraft:iron_boots')
+HuntHarborAdd('arsenal:1,-2', 12, 'hunt.kubejs.stall.bow_bundle', () => [Item.of('minecraft:bow'), Item.of('minecraft:arrow', 24)])
+HuntHarborAdd('arsenal:3,-2', 8, 'hunt.kubejs.stall.shield', 'minecraft:shield')
+HuntHarborAdd('arsenal:5,-2', 5, 'hunt.kubejs.stall.arrows', () => [Item.of('minecraft:arrow', 32)])
+HuntHarborAdd('arsenal:7,-2', 8, 'hunt.kubejs.stall.iron_sword', 'minecraft:iron_sword')
 // 与实装 Tetra data/tetra/recipes/hammer/stone.json 一致，不派发空模块。
-HuntHarborAdd(36, 10, 'hunt.kubejs.stall.hammer', () => [Item.of('tetra:modular_double', {
+HuntHarborAdd('arsenal:1,2', 8, 'hunt.kubejs.stall.hammer', () => [Item.of('tetra:modular_double', {
     id: '78b6924d-3506-43be-a1e7-9ae990c38570',
     'double/head_left': 'double/basic_hammer_left', 'double/basic_hammer_left_material': 'basic_hammer/stone',
     'double/head_right': 'double/basic_hammer_right', 'double/basic_hammer_right_material': 'basic_hammer/stone',
     'double/handle': 'double/basic_handle', 'double/basic_handle_material': 'basic_handle/stick'
 })])
-HuntHarborAdd(38, 10, 'hunt.kubejs.stall.repair', 'repair', 'hunt.kubejs.hint.repair')
-HuntHarborAdd(40, 10, 'hunt.kubejs.stall.materials', () => [Item.of('minecraft:cobblestone', 6), Item.of('minecraft:stick', 6),
+HuntHarborAdd('arsenal:3,2', 5, 'hunt.kubejs.stall.repair', 'repair', 'hunt.kubejs.hint.repair')
+HuntHarborAdd('landing:22,10', 6, 'hunt.kubejs.stall.materials', () => [Item.of('minecraft:cobblestone', 6), Item.of('minecraft:stick', 6),
     Item.of('minecraft:oak_planks', 6), Item.of('minecraft:string', 3), Item.of('minecraft:leather', 2)])
 
-HuntHarborAdd(42, 10, 'hunt.kubejs.stall.iron_ingot', 'minecraft:iron_ingot')
-HuntHarborAdd(184, 6, 'hunt.kubejs.stall.undead_hunt_incense', 'kubejs:undead_hunt_incense')
-HuntHarborAdd(186, 6, 'hunt.kubejs.stall.brood_hunt_incense', 'kubejs:brood_hunt_incense')
-HuntHarborAdd(188, 6, 'hunt.kubejs.stall.pillager_hunt_incense', 'kubejs:pillager_hunt_incense')
-HuntHarborAdd(190, 6, 'hunt.kubejs.stall.wilden_hunt_incense', 'kubejs:wilden_hunt_incense')
-HuntHarborAdd(192, 6, 'hunt.kubejs.stall.vindicator_hunt_incense', 'kubejs:vindicator_hunt_incense')
-HuntHarborAdd(194, 6, 'hunt.kubejs.stall.nether_hunt_incense', 'kubejs:nether_hunt_incense')
-HuntHarborAdd(196, 6, 'hunt.kubejs.stall.occult_hunt_incense', 'kubejs:occult_hunt_incense')
-HuntHarborAdd(198, 6, 'hunt.kubejs.stall.construct_hunt_incense', 'kubejs:construct_hunt_incense')
-HuntHarborAdd(184, 10, 'hunt.kubejs.stall.rank_savings_jar', 'kubejs:rank_savings_jar')
-HuntHarborAdd(186, 10, 'hunt.kubejs.stall.health_savings_jar', 'kubejs:health_savings_jar')
-HuntHarborAdd(188, 10, 'hunt.kubejs.stall.armor_savings_jar', 'kubejs:armor_savings_jar')
-HuntHarborAdd(190, 10, 'hunt.kubejs.stall.attack_savings_jar', 'kubejs:attack_savings_jar')
-HuntHarborAdd(192, 10, 'hunt.kubejs.stall.mutated_savings_jar', () => [CreateMutatedSavingsJar()])
-HuntHarborAdd(194, 10, 'hunt.kubejs.stall.headhunter_necklace', 'kubejs:headhunter_necklace', 'hunt.kubejs.hint.headhunter')
-HuntHarborAdd(196, 10, 'hunt.kubejs.stall.anatomist_necklace', 'kubejs:anatomist_necklace', 'hunt.kubejs.hint.anatomist')
-HuntHarborAdd(198, 10, 'hunt.kubejs.stall.challenger_necklace', 'kubejs:challenger_necklace', 'hunt.kubejs.hint.challenger')
-HuntHarborAdd(208, 6, 'hunt.kubejs.stall.simple_culture_medium', 'kubejs:simple_culture_medium')
-HuntHarborAdd(210, 6, 'hunt.kubejs.stall.culture_medium', 'kubejs:culture_medium')
-HuntHarborAdd(212, 6, 'hunt.kubejs.stall.chest_opener', 'chestcavity:chest_opener')
-HuntHarborAdd(214, 6, 'hunt.kubejs.stall.bag_food', 'bag:food', 'hunt.kubejs.hint.random')
-HuntHarborAdd(216, 6, 'hunt.kubejs.stall.bag_machine', 'bag:machine', 'hunt.kubejs.hint.random')
-HuntHarborAdd(218, 6, 'hunt.kubejs.stall.bag_plant', 'bag:plant', 'hunt.kubejs.hint.random')
-HuntHarborAdd(220, 6, 'hunt.kubejs.stall.cookies_beer', () => [Item.of('minecraft:cookie', 4), Item.of('kubejs:tasty_beer')])
-HuntHarborAdd(208, 10, 'hunt.kubejs.stall.stomach', 'kubejs:stomach')
-HuntHarborAdd(210, 10, 'hunt.kubejs.stall.heart', 'kubejs:heart')
-HuntHarborAdd(212, 10, 'hunt.kubejs.stall.lung', 'kubejs:lung')
-HuntHarborAdd(214, 10, 'hunt.kubejs.stall.intestine', 'kubejs:intestine')
-HuntHarborAdd(216, 10, 'hunt.kubejs.stall.muscle', 'kubejs:muscle')
-HuntHarborAdd(218, 10, 'hunt.kubejs.stall.rib', 'kubejs:rib')
+HuntHarborAdd('arsenal:7,2', 4, 'hunt.kubejs.stall.iron_ingot', 'minecraft:iron_ingot')
+HuntHarborAdd('guild:-7,-2', 10, 'hunt.kubejs.stall.undead_hunt_incense', 'kubejs:undead_hunt_incense')
+HuntHarborAdd('guild:-5,-2', 18, 'hunt.kubejs.stall.brood_hunt_incense', 'kubejs:brood_hunt_incense')
+HuntHarborAdd('guild:-3,-2', 16, 'hunt.kubejs.stall.pillager_hunt_incense', 'kubejs:pillager_hunt_incense')
+HuntHarborAdd('guild:-1,-2', 14, 'hunt.kubejs.stall.wilden_hunt_incense', 'kubejs:wilden_hunt_incense')
+HuntHarborAdd('guild:1,-2', 20, 'hunt.kubejs.stall.vindicator_hunt_incense', 'kubejs:vindicator_hunt_incense')
+HuntHarborAdd('guild:3,-2', 26, 'hunt.kubejs.stall.nether_hunt_incense', 'kubejs:nether_hunt_incense')
+HuntHarborAdd('guild:5,-2', 28, 'hunt.kubejs.stall.occult_hunt_incense', 'kubejs:occult_hunt_incense')
+HuntHarborAdd('guild:7,-2', 30, 'hunt.kubejs.stall.construct_hunt_incense', 'kubejs:construct_hunt_incense')
+HuntHarborAdd('guild:-7,2', 20, 'hunt.kubejs.stall.rank_savings_jar', 'kubejs:rank_savings_jar')
+HuntHarborAdd('guild:-5,2', 20, 'hunt.kubejs.stall.health_savings_jar', 'kubejs:health_savings_jar')
+HuntHarborAdd('guild:-3,2', 20, 'hunt.kubejs.stall.armor_savings_jar', 'kubejs:armor_savings_jar')
+HuntHarborAdd('guild:-1,2', 20, 'hunt.kubejs.stall.attack_savings_jar', 'kubejs:attack_savings_jar')
+HuntHarborAdd('guild:1,2', 50, 'hunt.kubejs.stall.mutated_savings_jar', () => [CreateMutatedSavingsJar()])
+HuntHarborAdd('guild:3,2', 30, 'hunt.kubejs.stall.headhunter_necklace', 'kubejs:headhunter_necklace', 'hunt.kubejs.hint.headhunter')
+HuntHarborAdd('guild:5,2', 30, 'hunt.kubejs.stall.anatomist_necklace', 'kubejs:anatomist_necklace', 'hunt.kubejs.hint.anatomist')
+HuntHarborAdd('guild:7,2', 30, 'hunt.kubejs.stall.challenger_necklace', 'kubejs:challenger_necklace', 'hunt.kubejs.hint.challenger')
+HuntHarborAdd('clinic:-6,0', 8, 'hunt.kubejs.stall.simple_culture_medium', 'kubejs:simple_culture_medium')
+HuntHarborAdd('clinic:-4,0', 20, 'hunt.kubejs.stall.culture_medium', 'kubejs:culture_medium')
+HuntHarborAdd('clinic:-2,0', 9, 'hunt.kubejs.stall.chest_opener', 'chestcavity:chest_opener')
+HuntHarborAdd('clinic:6,0', 6, 'hunt.kubejs.stall.cookies_beer', () => [Item.of('minecraft:cookie', 4), Item.of('kubejs:tasty_beer')])
+HuntHarborAdd('clinic:-6,4', 9, 'hunt.kubejs.stall.stomach', 'kubejs:stomach')
+HuntHarborAdd('clinic:-4,4', 9, 'hunt.kubejs.stall.heart', 'kubejs:heart')
+HuntHarborAdd('clinic:-2,4', 9, 'hunt.kubejs.stall.lung', 'kubejs:lung')
+HuntHarborAdd('clinic:0,4', 9, 'hunt.kubejs.stall.intestine', 'kubejs:intestine')
+HuntHarborAdd('clinic:2,4', 9, 'hunt.kubejs.stall.muscle', 'kubejs:muscle')
+HuntHarborAdd('clinic:4,4', 9, 'hunt.kubejs.stall.rib', 'kubejs:rib')
+
+HuntHarborAdd('feast:-6,17', 6, 'hunt.kubejs.stall.steak', () => [Item.of('minecraft:cooked_beef', 4)])
+HuntHarborAdd('feast:-2,17', 9, 'hunt.kubejs.stall.patty', () => [Item.of('kubejs:taste_worm_meat_patty', 4)])
+HuntHarborAdd('feast:-6,15', 4, 'hunt.kubejs.stall.potato', () => [Item.of('minecraft:baked_potato', 6)])
+HuntHarborAdd('feast:-2,15', 12, 'hunt.kubejs.stall.soup', () => [Item.of('kubejs:tasty_worm_soup', 2)])
+HuntHarborAdd('feast:-6,13', 19, 'hunt.kubejs.stall.tea', 'create:builders_tea')
+HuntHarborAdd('feast:-2,13', 8, 'hunt.kubejs.stall.roll', () => [Item.of('create:sweet_roll', 3)])
+HuntHarborAdd('feast:-6,11', 18, 'hunt.kubejs.stall.burger', () => [Item.of('kubejs:tasty_hamburg', 2)])
+HuntHarborAdd('feast:-2,11', 8, 'hunt.kubejs.stall.pie', () => [Item.of('minecraft:pumpkin_pie', 3)])
+HuntHarborAdd('feast:-6,9', 10, 'hunt.kubejs.stall.loaf', () => [Item.of('kubejs:tasty_bread', 3)])
+HuntHarborAdd('feast:-2,9', 24, 'hunt.kubejs.stall.carrot', () => [Item.of('minecraft:golden_carrot', 4)])
+HuntHarborAdd('feast:-6,7', 13, 'hunt.kubejs.stall.chocolate', () => [Item.of('create:bar_of_chocolate', 3)])
+HuntHarborAdd('feast:-2,7', 480, 'hunt.kubejs.stall.food', 'kubejs:food_organ_bag', 'hunt.kubejs.hint.bag')
+
+HuntHarborAdd('rose:-6,-13', 16, 'hunt.kubejs.stall.berries', () => [Item.of('create:chocolate_glazed_berries', 4)])
+HuntHarborAdd('rose:-2,-13', 38, 'hunt.kubejs.stall.bloom', () => [Item.of('ars_nouveau:magebloom_fiber', 4)])
+HuntHarborAdd('rose:-6,-11', 15, 'hunt.kubejs.stall.apple', () => [Item.of('create:honeyed_apple', 3)])
+HuntHarborAdd('rose:-2,-11', 48, 'hunt.kubejs.stall.gem', () => [Item.of('ars_nouveau:source_gem', 3)])
+HuntHarborAdd('rose:-6,-9', 14, 'hunt.kubejs.stall.flax', () => [Item.of('supplementaries:flax', 6)])
+HuntHarborAdd('rose:-2,-9', 45, 'hunt.kubejs.stall.amethyst', () => [Item.of('minecraft:amethyst_shard', 4)])
+HuntHarborAdd('rose:-6,-7', 560, 'hunt.kubejs.stall.plant', 'kubejs:plant_organ_bag', 'hunt.kubejs.hint.bag')
+HuntHarborAdd('rose:-2,-7', 720, 'hunt.kubejs.stall.rose', 'kubejs:rose_organ_bag', 'hunt.kubejs.hint.bag')
+
+HuntHarborAdd('dynamo:1,19', 38, 'hunt.kubejs.stall.zinc', () => [Item.of('create:zinc_ingot', 4)])
+HuntHarborAdd('dynamo:5,19', 64, 'hunt.kubejs.stall.brass', () => [Item.of('create:brass_ingot', 4)])
+HuntHarborAdd('dynamo:1,17', 21, 'hunt.kubejs.stall.copper', () => [Item.of('minecraft:copper_ingot', 6)])
+HuntHarborAdd('dynamo:5,17', 45, 'hunt.kubejs.stall.gold', () => [Item.of('minecraft:gold_ingot', 3)])
+HuntHarborAdd('dynamo:1,15', 125, 'hunt.kubejs.stall.steel', () => [Item.of('cataclysm:black_steel_ingot', 3)])
+HuntHarborAdd('dynamo:5,15', 96, 'hunt.kubejs.stall.darkiron', () => [Item.of('graveyard:dark_iron_ingot', 3)])
+HuntHarborAdd('dynamo:1,13', 10, 'hunt.kubejs.stall.flint', () => [Item.of('minecraft:flint', 5)])
+HuntHarborAdd('dynamo:5,13', 48, 'hunt.kubejs.stall.obsidian', () => [Item.of('minecraft:obsidian', 4)])
+HuntHarborAdd('dynamo:1,11', 115, 'hunt.kubejs.stall.diamond', () => [Item.of('minecraft:diamond', 2)])
+HuntHarborAdd('dynamo:5,11', 18, 'hunt.kubejs.stall.card', () => [Item.of('create:cardboard', 5)])
+HuntHarborAdd('dynamo:1,9', 105, 'hunt.kubejs.stall.flesh', () => [Item.of('kubejs:flesh_ingot', 3)])
+HuntHarborAdd('dynamo:5,9', 640, 'hunt.kubejs.stall.machine', 'kubejs:machine_organ_bag', 'hunt.kubejs.hint.bag')
+
+HuntHarborAdd('clinic:0,0', 10, 'hunt.kubejs.stall.honey', () => [Item.of('minecraft:honey_bottle', 2)])
+HuntHarborAdd('clinic:2,0', 12, 'hunt.kubejs.stall.milk', 'minecraft:milk_bucket')
+HuntHarborAdd('clinic:4,0', 80, 'hunt.kubejs.stall.gapple', 'minecraft:golden_apple')
 
 /** @param {Internal.ItemStack} held */
 function HuntCoinValue(held) {
@@ -79,84 +110,77 @@ function HuntCoinValue(held) {
 
 /**
  * @param {Internal.ServerPlayer} player
- * @param {Internal.ItemStack} held
- */
-function PayHuntCounter(player, held) {
-    const change = HuntCoinValue(held) - 1
-    held.shrink(1)
-    if (change > 0) ConvertMoneyIntoCoinItemList(CoinList, change).forEach(stack => $HuntField.grant(player, stack))
-}
-
-/**
- * @param {Internal.ServerPlayer} player
- * @param {Internal.ItemStack} held
- * @param {string} category
+ * @param {number} price
  * @returns {boolean}
  */
-function HuntCulture(player, held, category) {
-    if ($HuntField.collectSample(player)) return true
-    let pool = HuntOrganPool(category).slice()
-    let index = pool.indexOf(String(held.id))
-    if (held.isEmpty() || (index < 0 && !HuntCoinValue(held))) {
-        player.tell(Text.translatable('hunt.kubejs.harbor.culture'))
-        return false
+function PayHuntCounter(player, price) {
+    const inventory = player.getInventory()
+    const coins = []
+    let balance = 0
+    for (let i = 0; i < 36; i++) {
+        let stack = inventory.getItem(i)
+        if (stack.isEmpty()) continue
+        let value = HuntCoinValue(stack)
+        if (!value) continue
+        coins.push({ stack: stack, value: value })
+        balance += value * stack.count
     }
-    if (index >= 0) pool.splice(index, 1)
-    if (!pool.length) {
-        player.tell(Text.translatable('hunt.kubejs.harbor.unavailable'))
-        return false
+    if (balance < price) return false
+    coins.sort((a, b) => a.value - b.value)
+    for (let coin of coins) {
+        let spent = Math.min(coin.stack.count, Math.ceil(price / coin.value))
+        coin.stack.shrink(spent)
+        price -= spent * coin.value
+        if (price <= 0) break
     }
-    let organ = Item.of(pool[Math.floor(Math.random() * pool.length)])
-    if (organ.isEmpty()) return false
-    if (index >= 0) held.shrink(1)
-    else PayHuntCounter(player, held)
-    $HuntField.grant(player, organ)
+    if (price < 0) ConvertMoneyIntoCoinItemList(CoinList, -price).forEach(stack => $HuntField.grant(player, stack))
     return true
 }
 
 /**
  * @param {Internal.ServerPlayer} player
- * @param {number} x
- * @param {number} y
- * @param {number} z
+ * @param {Internal.BlockPos} pos
  * @returns {boolean}
  */
-function HuntHarborBuy(player, x, y, z) {
-    let stall = HuntHarborStalls[x + ',' + z]
-    if (!stall || y != 64 || String(player.level.dimension) != ROGUE_HUNT_DIM || !IsLiveHunter(player)) return false
-    let dx = player.x - x - 0.5, dy = player.y - y - 0.5, dz = player.z - z - 0.5
+function HuntHarborBuy(player, pos) {
+    if (pos.y != 64 || !IsLiveHunter(player) || player.level.getBlock(pos).id != HuntHarborCounter) return false
+    const stall = HuntHarborStalls[String($HuntPavilion.huntAddress(player.level, pos))]
+    if (!stall) return false
+    let dx = player.x - pos.x - 0.5, dy = player.y - pos.y - 0.5, dz = player.z - pos.z - 0.5
     if (dx * dx + dy * dy + dz * dz > 25) return false
-    if (player.level.getBlock(x, y, z).id != HuntHarborCounter) return false
     let held = player.mainHandItem
-    if (typeof stall.goods == 'string' && stall.goods.startsWith('bag:')) return HuntCulture(player, held, stall.goods.slice(4))
+    let name = Text.translatable(stall.name)
     if (held.isEmpty() || !HuntCoinValue(held)) {
-        player.tell(Text.translatable('hunt.kubejs.harbor.quote', Text.translatable(stall.name),
-            Text.translatable(stall.price), Text.translatable(stall.hint)))
+        player.tell(Text.translatable('hunt.kubejs.harbor.quote', name,
+            Text.translatable('hunt.kubejs.price.copper', String(stall.price)), Text.translatable(stall.hint)))
         return false
     }
-    if (stall.goods == 'repair') {
-        let target = player.offHandItem
-        if (!/^minecraft:(iron_helmet|iron_chestplate|iron_leggings|iron_boots|iron_sword|stone_sword|bow|shield)$/.test(String(target.id)) || target.getDamageValue() <= 0) {
-            player.tell(Text.translatable('hunt.kubejs.harbor.repair'))
-            return false
-        }
-        target.setDamageValue(0)
-        PayHuntCounter(player, held)
-        player.tell(Text.translatable('hunt.kubejs.harbor.repaired'))
-        return true
+    const repair = stall.goods == 'repair'
+    const target = player.offHandItem
+    if (repair && (!/^minecraft:(iron_helmet|iron_chestplate|iron_leggings|iron_boots|iron_sword|stone_sword|bow|shield)$/.test(String(target.id)) || target.getDamageValue() <= 0)) {
+        player.tell(Text.translatable('hunt.kubejs.harbor.repair'))
+        return false
     }
-    let goods = stall.goods
-    let items = typeof goods == 'string' ? [Item.of(goods)] : goods()
+    const goods = stall.goods
+    const items = repair ? [] : typeof goods == 'string' ? [Item.of(goods)] : goods()
     if (items.some(item => item.isEmpty())) return false
-    PayHuntCounter(player, held)
-    items.forEach(item => $HuntField.grant(player, item))
-    player.tell(Text.translatable('hunt.kubejs.harbor.bought', Text.translatable(stall.name)))
+    if (!PayHuntCounter(player, stall.price)) {
+        player.tell(Text.translatable('hunt.kubejs.harbor.funds', name, String(stall.price)))
+        return false
+    }
+    if (repair) {
+        target.setDamageValue(0)
+        player.tell(Text.translatable('hunt.kubejs.harbor.repaired'))
+    } else {
+        items.forEach(item => $HuntField.grant(player, item))
+        player.tell(Text.translatable('hunt.kubejs.harbor.bought', name))
+    }
     return true
 }
 
 BlockEvents.rightClicked(HuntHarborCounter, event => {
     let b = event.block
-    if (String(event.level.dimension) != ROGUE_HUNT_DIM || b.y != 64 || !HuntHarborStalls[b.x + ',' + b.z]) return
-    if (event.hand == 'main_hand') HuntHarborBuy(event.player, b.x, b.y, b.z)
+    if (String(event.level.dimension) != ROGUE_HUNT_DIM || b.y != 64) return
+    if (event.hand == 'main_hand') HuntHarborBuy(event.player, b.pos)
     event.cancel()
 })

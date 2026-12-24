@@ -88,16 +88,21 @@ function HuntAward(player, mob, tag, rapid) {
     const rank = tag.getInt('rogue_hunt_rank')
     if (pendant.route && tag.getInt('tideGain') > 0) {
         let node = $HuntField.advanceTide(pendant.stack, tag)
-        if (node && pendant.onNode) pendant.onNode(player, node, pendant.stack)
+        if (node && pendant.onNode) pendant.onNode(player)
+        if (pendant.encounter) pendant.encounter(player, pendant.stack)
         HuntSyncTide(player, node)
     }
     const baseValue = Math.floor(Math.max(0, HuntJarValue(mob, HuntEquipped(player, 'savings_jar'), rank)))
-    const value = 1 + Math.floor(baseValue * pendant.coinMultiplier)
+    const value = 1 + baseValue
     ConvertMoneyIntoCoinItemList(CoinList, value).forEach(stack => $HuntField.grant(player, stack))
     if (rank > 0) {
         let stage = tag.getInt('tideEvent')
         let bonus = stage > 0 ? 25 : 0
         let count = stage == 3 ? 2 : 1
+        if (stage == 3) {
+            let category = RandomGet(HuntOrganCategories())
+            if (category) $HuntField.grant(player, Item.of('kubejs:' + category + '_organ_bag'))
+        }
         if (rapid && Math.random() * 100 < 20 + bonus) {
             $HuntField.grant(player, Item.of('kubejs:swarm_specimen', count))
         }

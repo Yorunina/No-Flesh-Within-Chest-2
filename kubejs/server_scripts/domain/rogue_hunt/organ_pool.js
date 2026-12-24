@@ -16,20 +16,17 @@ function HuntBuildOrganPools() {
     })
 }
 
-/**
- * @param {string} category
- * @returns {string[]}
- */
-function HuntOrganPool(category) {
+/** @returns {string[]} */
+function HuntOrganCategories() {
     if (!HuntOrganTypes.length) HuntBuildOrganPools()
-    return HuntOrganPools[category] || []
+    return HuntOrganTypes
 }
 
 /** @returns {string | null} */
 function HuntRollOrgan() {
-    if (!HuntOrganTypes.length) HuntBuildOrganPools()
-    if (!HuntOrganTypes.length) return null
-    let category = HuntOrganTypes[Math.floor(Math.random() * HuntOrganTypes.length)]
+    const types = HuntOrganCategories()
+    if (!types.length) return null
+    let category = types[Math.floor(Math.random() * types.length)]
     let pool = HuntOrganPools[category]
     return pool[Math.floor(Math.random() * pool.length)]
 }

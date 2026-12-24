@@ -225,5 +225,6 @@ const $Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
 
 const $HuntDimensionEvent = Java.loadClass('net.minecraftforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent')
 const $Hunt = Java.loadClass('com.ultramega.playershells.Hunt')
+const $HuntPavilion = Java.loadClass('net.yorunina.maa.worldgen.RogueHuntPavilionFeature')
 const $HuntField = Java.loadClass('com.ultramega.playershells.HuntField')
 const $HuntTrial = Java.loadClass('com.ultramega.playershells.HuntTrial')

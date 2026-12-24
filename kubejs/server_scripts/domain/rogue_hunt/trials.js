@@ -2,13 +2,13 @@
 /**
  * @typedef {{entity: string, count: number, health: number, shell: number, support?: boolean}} HuntMobSpec
  * @typedef {{pad: number, mobs: HuntMobSpec[]}} HuntPhase
- * @typedef {{id: string, x: number, z: number, name: string, fee: string, hint: string,
+ * @typedef {{id: string, address?: string, name: string, fee?: string, hint?: string, color?: string,
  *     reward?: string, waves: HuntPhase[]}} HuntStation
  */
 /** @type {HuntStation[]} */
 const HuntStations = [
     {
-        id: 'ribcage:hunt_dock', x: 400, z: 6,
+        id: 'ribcage:hunt_dock', color: 'AQUA', address: 'dock:-27,-19',
         name: 'hunt.kubejs.trial.dock', fee: 'kubejs:dual_bait', hint: 'item.kubejs.dual_bait',
         waves: [
             { pad: 0, mobs: [
@@ -32,7 +32,7 @@ const HuntStations = [
         ]
     },
     {
-        id: 'ribcage:hunt_factory', x: 400, z: -74,
+        id: 'ribcage:hunt_factory', color: 'YELLOW', address: 'factory:-9,0',
         name: 'hunt.kubejs.trial.factory', fee: 'kubejs:heavy_specimen', hint: 'item.kubejs.heavy_specimen',
         reward: 'kubejs:machine_organ_bag',
         waves: [
@@ -52,7 +52,7 @@ const HuntStations = [
         ]
     },
     {
-        id: 'ribcage:hunt_nursery', x: 400, z: 86,
+        id: 'ribcage:hunt_nursery', color: 'GREEN', address: 'nursery:-17,0',
         name: 'hunt.kubejs.trial.nursery', fee: 'kubejs:swarm_specimen', hint: 'item.kubejs.swarm_specimen',
         reward: 'kubejs:plant_organ_bag',
         waves: [
@@ -70,6 +70,81 @@ const HuntStations = [
                 { entity: 'minecraft:cave_spider', count: 2, health: 16, shell: 1184 }
             ] }
         ]
+    },
+    {
+        id: 'ribcage:hunt_feast', address: 'feast:-4,-12', color: 'RED',
+        name: 'hunt.kubejs.trial.feast', fee: 'kubejs:swarm_specimen', hint: 'item.kubejs.swarm_specimen',
+        reward: 'kubejs:food_organ_bag',
+        waves: [
+            { pad: 0, mobs: [
+                { entity: 'minecraft:husk', count: 1, health: 35, shell: 0, support: true },
+                { entity: 'minecraft:spider', count: 5, health: 18, shell: 200 }
+            ] },
+            { pad: 0, mobs: [
+                { entity: 'minecraft:witch', count: 2, health: 36, shell: 0, support: true },
+                { entity: 'minecraft:ravager', count: 1, health: 100, shell: 2300 },
+                { entity: 'minecraft:vindicator', count: 2, health: 30, shell: 0 }
+            ] }
+        ]
+    },
+    {
+        id: 'ribcage:hunt_rose', address: 'rose:-6,7', color: 'LIGHT_PURPLE',
+        name: 'hunt.kubejs.trial.rose', fee: 'kubejs:swarm_specimen', hint: 'item.kubejs.swarm_specimen',
+        reward: 'kubejs:rose_organ_bag',
+        waves: [
+            { pad: 1, mobs: [
+                { entity: 'minecraft:cave_spider', count: 3, health: 16, shell: 0, support: true },
+                { entity: 'minecraft:stray', count: 2, health: 28, shell: 972 }
+            ] },
+            { pad: 2, mobs: [
+                { entity: 'minecraft:pillager', count: 2, health: 38, shell: 0, support: true },
+                { entity: 'minecraft:witch', count: 1, health: 55, shell: 3545 },
+                { entity: 'minecraft:cave_spider', count: 4, health: 18, shell: 0 }
+            ] }
+        ]
+    },
+    {
+        id: 'ribcage:hunt_dynamo', address: 'dynamo:-9,-13', color: 'YELLOW',
+        name: 'hunt.kubejs.trial.dynamo', fee: 'kubejs:heavy_specimen', hint: 'item.kubejs.heavy_specimen',
+        reward: 'kubejs:factory_organ_bag',
+        waves: [
+            { pad: 1, mobs: [
+                { entity: 'cataclysm:the_watcher', count: 1, health: 66, shell: 2334 },
+                { entity: 'minecraft:husk', count: 3, health: 32, shell: 0 }
+            ] },
+            { pad: 2, mobs: [
+                { entity: 'minecraft:pillager', count: 3, health: 30, shell: 0 },
+                { entity: 'cataclysm:the_watcher', count: 2, health: 72, shell: 7128 }
+            ] }
+        ]
+    }
+]
+
+/** @type {HuntStation[]} */
+const HuntEncounters = [
+    {
+        id: 'ribcage:hunt_rift_web', name: 'hunt.kubejs.trial.web', color: 'GREEN', reward: 'kubejs:infected_organ_bag',
+        waves: [ { pad: 0, mobs: [
+            { entity: 'minecraft:cave_spider', count: 2, health: 18, shell: 0, support: true },
+            { entity: 'minecraft:spider', count: 4, health: 26, shell: 234 }
+        ] } ]
+    },
+    {
+        id: 'ribcage:hunt_rift_cinder', name: 'hunt.kubejs.trial.cinder', color: 'DARK_RED', reward: 'kubejs:nether_organ_bag',
+        waves: [ { pad: 0, mobs: [
+            { entity: 'minecraft:wither_skeleton', count: 2, health: 38, shell: 0 },
+            { entity: 'minecraft:blaze', count: 2, health: 28, shell: 0 }
+        ] } ]
+    },
+    {
+        id: 'ribcage:hunt_rift_coven', name: 'hunt.kubejs.trial.coven', color: 'DARK_PURPLE', reward: 'kubejs:magic_organ_bag',
+        waves: [
+            { pad: 0, mobs: [{ entity: 'minecraft:pillager', count: 3, health: 25, shell: 0 }] },
+            { pad: 0, mobs: [
+                { entity: 'minecraft:witch', count: 1, health: 34, shell: 0, support: true },
+                { entity: 'minecraft:vindicator', count: 2, health: 30, shell: 270 }
+            ] }
+        ]
     }
 ]
 
@@ -81,7 +156,7 @@ function HuntTrialEvent(handler, event) {
     handler(event.getTrialId(), event.getInstanceId(), event.getInitiatorId(), event.getGate(), event.getData())
 }
 
-HuntStations.forEach(station => {
+HuntStations.concat(HuntEncounters).forEach(station => {
     GatewayEvents.opened(station.id, event => HuntTrialEvent($HuntTrial.opened, event))
     GatewayEvents.completed(station.id, event => HuntTrialEvent($HuntTrial.completed, event))
     GatewayEvents.closed(station.id, event => HuntTrialEvent($HuntTrial.closed, event))
@@ -102,7 +177,7 @@ HuntStations.forEach(station => {
  */
 function HuntBuildTrial(station) {
     let trial = GatewayBuilder.create(station.id).name(Text.translatable(station.name))
-        .size(GatewaySize.MEDIUM).color(station.id == 'ribcage:hunt_factory' ? Color.YELLOW : station.reward ? Color.GREEN : Color.AQUA)
+        .size(GatewaySize.MEDIUM).color(Color[station.color])
         .rules(new GatewayRules(7, 30, false, false, false, true, true, 48, 32, 0))
         .display(GatewayCurtainBossEventSettings).duration(3000).prepare(80)
     station.waves.forEach(phase => trial.wave(wave => {
@@ -111,24 +186,39 @@ function HuntBuildTrial(station) {
     return trial.build()
 }
 
+/**
+ * @param {Internal.ServerPlayer} player
+ * @param {Internal.ItemStack} necklace
+ */
+function HuntChallenge(player, necklace) {
+    const event = HuntEncounters[Math.floor(Math.random() * HuntEncounters.length)]
+    $HuntTrial.encounter(player, event.id, necklace, Item.of(event.reward), (data, pos) => {
+        return GatewayManager.trial(event.id).data(data).tryOpen(player.level, player, HuntBuildTrial(event),
+            pos.x + 0.5, pos.y, pos.z + 0.5)
+    })
+}
+
 BlockEvents.rightClicked('minecraft:lodestone', event => {
     let b = event.block
     if (String(event.level.dimension) != ROGUE_HUNT_DIM || b.y != 64) return
-    let station = HuntStations.find(s => s.x == b.x && s.z == b.z)
+    let address = String($HuntPavilion.huntAddress(event.level, b.pos))
+    let station = HuntStations.find(s => s.address == address)
     if (!station) return
     let p = event.player
     if (event.hand == 'main_hand' && IsLiveHunter(p)) {
-        let pendant = GetHuntPendant(p)
-        let tide = station.reward && pendant.route == 'challenger' ? pendant.stack.getTagElement('HuntTide') : null
-        let bonus = tide && tide.getInt('trials') > 0
-        let reward = station.reward ? Item.of(station.reward, bonus ? 2 : 1) : Item.empty
+        if (p.mainHandItem.isEmpty()) {
+            p.tell(Text.translatable('hunt.kubejs.trial.brief', Text.translatable(station.name),
+                Text.translatable(station.hint), Text.translatable(station.name.replace('.trial.', '.brief.'))))
+            event.cancel()
+            return
+        }
+        let reward = station.reward ? Item.of(station.reward) : Item.empty
         let ok = $HuntTrial.open(p, station.id, b.pos, Item.of(station.fee), reward, data => {
             let level = event.level
             let pos = b.pos.east(8)
             for (let dy = 0; dy <= 3; dy++) if (!level.isEmptyBlock(pos.above(dy))) return 'BLOCKED'
             return GatewayManager.trial(station.id).data(data).tryOpen(level, p, HuntBuildTrial(station), pos.x + 0.5, pos.y, pos.z + 0.5)
         })
-        if (ok && tide && bonus) tide.putInt('trials', tide.getInt('trials') - 1)
         if (!ok) p.tell(Text.translatable('hunt.kubejs.trial.failed',
             Text.translatable(station.name), Text.translatable(station.hint)))
     }
