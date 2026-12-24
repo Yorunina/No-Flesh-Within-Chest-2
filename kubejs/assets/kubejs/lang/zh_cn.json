@@ -2434,7 +2434,7 @@
     "tooltips.kubejs.construct_hunt_incense.shift.2": "    §6★§r 阶级信息：护甲++++ 数量-",
     "item.kubejs.rank_savings_jar": "阶级储蓄罐",
     "tooltips.kubejs.rank_savings_jar.default.1": "按猎物的阶级兑成钱",
-    "tooltips.kubejs.rank_savings_jar.shift.1": "    §6★§r 击杀掉落改为金币，数量随阶级成长",
+    "tooltips.kubejs.rank_savings_jar.shift.1": "    §6★§r 击杀猎物额外获得钱币，数量随猎物阶级提高",
     "tooltips.kubejs.rank_savings_jar.shift.2": "    §6★§r 金钱 = random() × 阶级^1.5 + max(阶级, 1)",
     "item.kubejs.health_savings_jar": "生命储蓄罐",
     "tooltips.kubejs.health_savings_jar.default.1": "按猎物的生命兑成钱",

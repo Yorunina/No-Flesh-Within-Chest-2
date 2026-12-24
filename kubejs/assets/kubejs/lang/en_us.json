@@ -2424,7 +2424,7 @@
     "tooltips.kubejs.construct_hunt_incense.shift.2": "    §6★§r Rank: Armor++++ Count-",
     "item.kubejs.rank_savings_jar": "Rank Savings Jar",
     "tooltips.kubejs.rank_savings_jar.default.1": "Turns prey rank into coin",
-    "tooltips.kubejs.rank_savings_jar.shift.1": "    §6★§r Replaces kill loot with coins that scale with rank",
+    "tooltips.kubejs.rank_savings_jar.shift.1": "    §6★§r Earn bonus coins for kills based on prey rank",
     "tooltips.kubejs.rank_savings_jar.shift.2": "    §6★§r Money = random() × rank^1.5 + max(rank, 1)",
     "item.kubejs.health_savings_jar": "Health Savings Jar",
     "tooltips.kubejs.health_savings_jar.default.1": "Turns prey health into coin",
