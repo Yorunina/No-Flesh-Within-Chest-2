@@ -52,8 +52,10 @@ function AddSkinToSlot(entity, type, skin) {
     for (let i = 0; i < wardrobe.getUnlockedSize(type); i++) {
         let curItem = wardrobe.getItem(type, i)
         if (!curItem || curItem.isEmpty()) {
+            let loaded = wardrobe.loadSkin(skin)
+            if (!loaded) return false
             let skinItem = Item.of('armourers_workshop:skin')
-            wardrobe.loadSkin(skin).addTo(skinItem)
+            loaded.addTo(skinItem)
             wardrobe.setItem(type, i, skinItem)
             wardrobe.broadcast()
             return true
@@ -84,5 +86,4 @@ function RemoveSkinFromSlot(entity, type, skin) {
     }
     return false
 }
-
 

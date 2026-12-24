@@ -12,6 +12,7 @@ PlayerEvents.loggedIn(event => {
  * @param {Internal.ServerPlayer} player 
  */
 function FirstLoginInit(player) {
+    if (!player['playershells$isInfLifeShell']()) return
     if (!player.persistentData.contains('inited') || !player.persistentData.get('inited')) {
         player.seenCredits = true
         player.persistentData.put('inited', true)

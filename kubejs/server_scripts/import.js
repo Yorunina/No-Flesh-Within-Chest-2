@@ -222,3 +222,8 @@ const $TetraThrownModularItemEntity = Java.loadClass('se.mickelus.tetra.items.mo
 const $SacrificeSpell = Java.loadClass('io.redspace.ironsspellbooks.spells.blood.SacrificeSpell')
 const $SpellOnCastEvent = Java.loadClass('io.redspace.ironsspellbooks.api.events.SpellOnCastEvent')
 const $Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
+
+const $HuntDimensionEvent = Java.loadClass('net.minecraftforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent')
+const $Hunt = Java.loadClass('com.ultramega.playershells.Hunt')
+const $HuntField = Java.loadClass('com.ultramega.playershells.HuntField')
+const $HuntTrial = Java.loadClass('com.ultramega.playershells.HuntTrial')

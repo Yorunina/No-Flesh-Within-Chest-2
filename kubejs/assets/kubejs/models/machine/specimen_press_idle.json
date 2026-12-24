@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "side": "kubejs:block/organ_processing_table_side",
+    "particle": "#side",
+    "down": "kubejs:block/organ_processing_table_bottom",
+    "up": "kubejs:block/specimen_press/top",
+    "north": "kubejs:block/specimen_press/front_idle",
+    "east": "#side",
+    "south": "#side",
+    "west": "#side"
+  }
+}

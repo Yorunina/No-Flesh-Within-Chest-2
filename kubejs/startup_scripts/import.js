@@ -82,6 +82,7 @@ const $PositionReference = Java.loadClass('com.ultramega.playershells.utils.Posi
 const $ShellSavedData = Java.loadClass('com.ultramega.playershells.storage.ShellSavedData')
 const $ShellSelectionHooks = Java.loadClass('com.ultramega.playershells.utils.ShellSelectionHooks')
 const $ShellForgeBlockEntity = Java.loadClass('com.ultramega.playershells.blockentities.ShellForgeBlockEntity')
+const $Hunt = Java.loadClass('com.ultramega.playershells.Hunt')
 const $FakePlayerFactory = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory')
 const $GameProfile = Java.loadClass('com.mojang.authlib.GameProfile')
 const $CuriosCapability = Java.loadClass('top.theillusivec4.curios.api.CuriosCapability')

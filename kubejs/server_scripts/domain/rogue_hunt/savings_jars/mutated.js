@@ -128,35 +128,3 @@ function MutatedSavingsJarCardFromNbt(nbt) {
     }
     return card
 }
-
-/**
- * @param {CuriosEventCustomData} customData
- * @param {Internal.LootContextJS} event
- * @param {Internal.ItemStack} curiosItem
- */
-function MutatedSavingsJarEntityLoot(customData, event, curiosItem) {
-    if (!IsRogueHuntSavingsJarLoot(event) || !curiosItem.hasNBT()) return
-    let tag = curiosItem.nbt.getCompound('savings_jar')
-    if (!tag.contains('terms')) return
-    let stats = GetSavingsJarStatMap(event.entity)
-    let value = 0
-    MutatedSavingsJarCardFromNbt(tag).terms.forEach(term => {
-        value += EvaluateMutatedSavingsJarTerm(term, stats, Math.random())
-    })
-    AddSavingsJarCoins(event, value)
-}
-
-/**
- * @param {CuriosEventCustomData} customData
- * @param {Internal.LootContextJS} event
- */
-function TryDropMutatedSavingsJar(customData, event) {
-    if (!IsRogueHuntSavingsJarLoot(event) || event.entity.isPlayer()) return
-    if (Math.random() >= MUTATED_SAVINGS_JAR_DROP_CHANCE) return
-    event.addLoot(CreateMutatedSavingsJar())
-}
-
-RegistryCuriosStrategy(new CuriosStrategyModel('kubejs:mutated_savings_jar')
-    .addStrategy('entity_loot', MutatedSavingsJarEntityLoot)
-)
-CuriosEntityLootEvent.addDefer(TryDropMutatedSavingsJar)

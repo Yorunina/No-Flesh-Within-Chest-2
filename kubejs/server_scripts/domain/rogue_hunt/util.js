@@ -1,7 +1,5 @@
 // priority: 1500
-const ROGUE_HUNT_SAFE_DIST = 128
-const ROGUE_HUNT_RANK_STEP = 32
-const ROGUE_HUNT_MOB_FLAG = 'rogue_hunt_mob'
+
 const ROGUE_HUNT_DIM = 'kubejs:rogue_hunt'
 const ROGUE_HUNT_PLAYER_TYPE = 'rogue_hunt'
 const ARENA_SUMMON_ID = 'kubejs_arena_summon_id'
@@ -11,97 +9,167 @@ const RogueHuntArmorUUID = UUID.fromString('51b8e0d4-9c27-4f1a-a6d3-08e7c4b92f15
 const RogueHuntFollowUUID = UUID.fromString('e2c09b74-5a16-4d8f-b3c1-7f04e68a9d22')
 const RogueHuntToughnessUUID = UUID.fromString('6d4a9e21-8b70-4c35-a1f2-3e59d80c7b46')
 const RogueHuntSpeedUUID = UUID.fromString('9f18c4e7-2d53-4a6b-b90e-5c71a84f0d38')
-const RogueHuntRelicsBossIds = [
-    'cataclysm:ancient_remnant',
-    'cataclysm:ignis',
-    'cataclysm:maledictus',
-    'cataclysm:netherite_monstrosity',
-    'cataclysm:scylla',
-    'cataclysm:the_harbinger',
-    'cataclysm:the_leviathan',
-    'block_factorys_bosses:yeti',
-    'block_factorys_bosses:infernal_dragon',
-    'block_factorys_bosses:sandworm',
-    'block_factorys_bosses:kraken',
-    'block_factorys_bosses:underworld_knight'
-]
-
-function CountRogueHuntMobs(level, player) {
-    let count = 0
-    level.getEntitiesWithin(player.boundingBox.inflate(64)).forEach(entity => {
-        if (entity.persistentData.getBoolean(ROGUE_HUNT_MOB_FLAG)) count++
-    })
-    return count
-}
-
-function PlaceRogueHuntMobAround(mob, player, minDist, maxDist, rank) {
-    let angle = Math.random() * Math.PI * 2
-    let dist = minDist + Math.random() * (maxDist - minDist)
-    let px = player.getX()
-    let pz = player.getZ()
-    let x = px + Math.cos(angle) * dist
-    let z = pz + Math.sin(angle) * dist
-    mob.setPos(x, 64, z)
-
-    mob.persistentData.putBoolean(ROGUE_HUNT_MOB_FLAG, true)
-    mob.persistentData.putInt('rogue_hunt_rank', rank)
-}
-
-
-function GetPlayerRank(player) {
-    let px = player.getX()
-    let pz = player.getZ()
-    return Math.max(0, Math.floor((Math.sqrt(px * px + pz * pz) - ROGUE_HUNT_SAFE_DIST) / ROGUE_HUNT_RANK_STEP))
-}
-
-function AggroRogueHuntMob(mob, player) {
-    if (mob.setAggressive) mob.setAggressive(true)
-    if (mob.setTarget) mob.setTarget(player)
-    let followAttr = mob.getAttribute('minecraft:generic.follow_range')
-    if (followAttr) followAttr.addPermanentModifier(new $AttributeModifier(RogueHuntFollowUUID, 'RogueHuntFollow', 32, 'addition'))
-}
 
 /**
- * @param {Internal.SimplePlayerEventJS} event
- * @param {WeightRandomModel} pool
- * @param {{interval: number, nearbyCap: number, baseCount: number, rankDiv: number, waveCap: number, health: number, attack: number, armor: number, toughness?: number, speed?: number}} spec
+ * @typedef {{interval: number, count: number, pool: WeightRandomModel,
+ *     health: number, attack: number, armor?: number, toughness?: number, speed?: number}} HuntIncenseSpec
  */
-function TickRogueHuntIncense(event, pool, spec) {
-    const player = event.player
-    const level = event.level
-    if (level.dimension != ROGUE_HUNT_DIM || level.difficulty.key == 'peaceful') return
-    if (player.age % (spec.interval * 20) != 0) return
 
-    let remain = spec.nearbyCap - CountRogueHuntMobs(level, player)
-    if (remain <= 0) return
-
-    const rank = GetPlayerRank(player)
-    let n = Math.floor(Math.min(Math.min(spec.baseCount + rank / spec.rankDiv, spec.waveCap), remain))
-    if (n <= 0) return
-
-    for (let i = 0; i < n; i++) {
-        let type = pool.getWeightRandomObj()
-        let mob = level.createEntity(type)
-        if (!mob) continue
-        PlaceRogueHuntMobAround(mob, player, 16, 32, rank)
-        ApplyRogueHuntMobAttributes(mob, rank, spec)
-        mob.setHealth(mob.getMaxHealth())
-        AggroRogueHuntMob(mob, player)
-        mob.spawn()
-    }
+/**
+ * @param {string} id
+ * @param {HuntIncenseSpec} spec
+ */
+function RegistryHuntIncense(id, spec) {
+    RegistryCuriosStrategy(new CuriosStrategyModel(id)
+        .addStrategy('player_tick', (data, event) => {
+            let player = event.player
+            if (player.age % (spec.interval * 20) == 0 && player.level.dimension == ROGUE_HUNT_DIM) {
+                SpawnHuntWave(player, spec)
+            }
+        }))
 }
 
 /**
- * @param {Internal.Entity} mob
+ * @param {Internal.ServerPlayer} player
+ * @returns {boolean}
+ */
+function IsLiveHunter(player) {
+    return $Hunt.isActive(player)
+}
+
+/**
+ * @param {Internal.ServerPlayer} player
+ * @param {string} slotName
+ * @returns {Internal.ItemStack}
+ */
+function HuntEquipped(player, slotName) {
+    let cap = GetCuriosInventoryCap(player)
+    let slot = cap && cap.getCurios().get(slotName)
+    return slot && slot.getSlots() > 0 ? slot.getStacks().getStackInSlot(0) : Item.empty
+}
+
+/**
+ * @param {Internal.ItemStack} stack
+ * @param {$CuriosEventIdType} eventId
+ * @param {object} data
+ * @param {Internal.LivingEntity} entity
+ */
+function RunHuntCurio(stack, eventId, data, entity) {
+    const model = CuriosStrategyMap[stack.id]
+    const handlers = model && model.strategyMap[eventId]
+    if (!handlers) return
+    handlers.forEach(handler => handler.getFunc()(data, entity, stack))
+}
+
+/**
+ * @param {Internal.ServerPlayer} player
+ * @param {HuntIncenseSpec} spec
+ */
+function SpawnHuntWave(player, spec) {
+    const pendant = GetHuntPendant(player)
+    const tracker = pendant.route == 'headhunter' ? pendant.stack : Item.empty
+    $HuntField.lure(player, tracker, spec.interval, spec.count,
+        () => player.level.createEntity(spec.pool.getWeightRandomObj()),
+        (mob, rank) => {
+            let follow = mob.getAttribute('minecraft:generic.follow_range')
+            if (follow) follow.addPermanentModifier(new $AttributeModifier(RogueHuntFollowUUID, 'RogueHuntFollow', 32, 'addition'))
+            if (rank > 0) ApplyRogueHuntMobAttributes(mob, rank, spec)
+        })
+}
+
+/**
+ * @param {Internal.ServerPlayer} player
+ * @param {Internal.Mob} mob
+ * @param {Internal.CompoundTag} tag
+ * @param {boolean} rapid
+ */
+function HuntAward(player, mob, tag, rapid) {
+    const pendant = GetHuntPendant(player)
+    const rank = tag.getInt('rogue_hunt_rank')
+    if (pendant.route && tag.getInt('tideGain') > 0) {
+        let node = $HuntField.advanceTide(pendant.stack, tag)
+        if (node && pendant.onNode) pendant.onNode(player, node, pendant.stack)
+        HuntSyncTide(player, node)
+    }
+    const baseValue = Math.floor(Math.max(0, HuntJarValue(mob, HuntEquipped(player, 'savings_jar'), rank)))
+    const value = 1 + Math.floor(baseValue * pendant.coinMultiplier)
+    ConvertMoneyIntoCoinItemList(CoinList, value).forEach(stack => $HuntField.grant(player, stack))
+    if (rank > 0) {
+        let stage = tag.getInt('tideEvent')
+        let bonus = stage > 0 ? 25 : 0
+        let count = stage == 3 ? 2 : 1
+        if (rapid && Math.random() * 100 < 20 + bonus) {
+            $HuntField.grant(player, Item.of('kubejs:swarm_specimen', count))
+        }
+        let health = mob.maxHealth
+        if (health >= 40 && Math.random() * 100 < Math.min(60, 20 + health - 40) + bonus) {
+            $HuntField.grant(player, Item.of('kubejs:heavy_specimen', count))
+        }
+    }
+    if (Math.random() < 0.2) {
+        let organ = HuntRollOrgan()
+        if (organ) $HuntField.grant(player, Item.of(organ))
+    }
+    if (Math.random() < MUTATED_SAVINGS_JAR_DROP_CHANCE) $HuntField.grant(player, CreateMutatedSavingsJar())
+}
+
+$HuntField.register(HuntAward)
+
+/** @type {Record<string, string>} */
+const HuntTideSent = {}
+
+/**
+ * @param {Internal.ServerPlayer} player
+ * @param {number} [node]
+ */
+function HuntSyncTide(player, node) {
+    const key = String(player.uuid)
+    let route = ''
+    let units = -1
+    if (String(player.level.dimension) == ROGUE_HUNT_DIM && IsLiveHunter(player)) {
+        let pendant = GetHuntPendant(player)
+        route = pendant.route
+        if (route) units = $HuntField.tideCharge(pendant.stack)
+    }
+    const state = route + ':' + units
+    if (HuntTideSent[key] == state && !node) return
+    HuntTideSent[key] = state
+    const packet = new $CompoundTag()
+    packet.putString('route', route)
+    packet.putInt('units', units)
+    packet.putInt('node', node || 0)
+    player.sendData('hunt_tide', packet)
+}
+
+/** @param {Internal.ServerPlayer} player */
+function RefreshHuntTide(player) {
+    player.server.scheduleInTicks(1, () => {
+        if (!player.isRemoved()) HuntSyncTide(player)
+    })
+}
+
+PlayerEvents.loggedIn(event => RefreshHuntTide(event.player))
+NativeEvents.onEvent($EventPriority.NORMAL, false, $HuntDimensionEvent, event => {
+    RefreshHuntTide(event.entity)
+})
+NativeEvents.onEvent($EventPriority.NORMAL, false, $CurioChangeEvent, event => {
+    let player = event.entity
+    if (event.getIdentifier() == 'necklace' && player.isPlayer() && !player.level.isClientSide() && player.level.dimension == ROGUE_HUNT_DIM) {
+        RefreshHuntTide(player)
+    }
+})
+
+PlayerEvents.loggedOut(event => {
+    delete HuntTideSent[String(event.player.uuid)]
+})
+
+/**
+ * @param {Internal.Mob} mob
  * @param {number} rank
- * @param {{health: number, attack: number, armor: number, toughness?: number, speed?: number}} spec
+ * @param {HuntIncenseSpec} spec
  */
 function ApplyRogueHuntMobAttributes(mob, rank, spec) {
     let healthAttr = mob.getAttribute('minecraft:generic.max_health')
-    if (rank <= 0) {
-        if (healthAttr) healthAttr.setBaseValue(1)
-        return
-    }
     if (healthAttr && spec.health) {
         healthAttr.addPermanentModifier(new $AttributeModifier(RogueHuntHealthUUID, 'RogueHuntHealth', rank * spec.health, 'multiply_base'))
     }

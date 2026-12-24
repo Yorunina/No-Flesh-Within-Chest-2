@@ -9,6 +9,8 @@
  *     | 'new_day'
  *     | 'player_tick'
  *     | 'xp_level_change'
+ *     | 'hunt_jar'
+ *     | 'hunt_pendant'
  * } $CuriosEventIdType
  */
 

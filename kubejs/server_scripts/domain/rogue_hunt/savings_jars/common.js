@@ -16,8 +16,6 @@ function GetSavingsJarAttributeValue(entity, attributeId) {
  */
 function GetSavingsJarStat(entity, stat) {
     switch (stat) {
-        case 'rank':
-            return entity.persistentData.getInt('rogue_hunt_rank')
         case 'health':
             return entity.maxHealth
         case 'armor':
@@ -33,11 +31,12 @@ function GetSavingsJarStat(entity, stat) {
 
 /**
  * @param {Internal.LivingEntity} entity
+ * @param {number} rank
  * @returns {object}
  */
-function GetSavingsJarStatMap(entity) {
+function GetSavingsJarStatMap(entity, rank) {
     return {
-        rank: GetSavingsJarStat(entity, 'rank'),
+        rank: rank,
         health: GetSavingsJarStat(entity, 'health'),
         armor: GetSavingsJarStat(entity, 'armor'),
         toughness: GetSavingsJarStat(entity, 'toughness'),
@@ -46,49 +45,54 @@ function GetSavingsJarStatMap(entity) {
 }
 
 /**
- * @param {Internal.LootContextJS} event
- * @param {number} value
- */
-function AddSavingsJarCoins(event, value) {
-    ConvertMoneyIntoCoinItemList(CoinList, Math.floor(Math.max(0, value))).forEach(item => event.addLoot(item))
-}
-
-/**
- * @param {Internal.LootContextJS} event
- * @returns {boolean}
- */
-function IsRogueHuntSavingsJarLoot(event) {
-    return event.level.dimension == ROGUE_HUNT_DIM && event.entity
-}
-
-/**
  * @param {string} id
- * @param {function(Internal.LivingEntity): number} compute
- * @param {boolean} [clearLoot]
- * @param {number} [priority]
+ * @param {function(Internal.Mob, Internal.ItemStack, number): number} compute
  */
-function RegistrySavingsJarLoot(id, compute, clearLoot, priority) {
+function RegistryHuntSavingsJar(id, compute) {
     RegistryCuriosStrategy(new CuriosStrategyModel(id)
-        .addStrategy('entity_loot', (customData, event) => {
-            if (!IsRogueHuntSavingsJarLoot(event)) return
-            if (clearLoot) event.removeLoot(Ingredient.all)
-            AddSavingsJarCoins(event, compute(event.entity))
-        }, priority))
+        .addStrategy('hunt_jar', (data, mob, jar) => {
+            data.value = compute(mob, jar, data.rank)
+        }))
 }
 
-RegistrySavingsJarLoot('kubejs:rank_savings_jar', entity => {
-    let rank = GetSavingsJarStat(entity, 'rank')
+/**
+ * @param {Internal.Mob} mob
+ * @param {Internal.ItemStack} jar
+ * @param {number} rank
+ * @returns {number}
+ */
+function HuntJarValue(mob, jar, rank) {
+    const data = { rank: rank, value: 0 }
+    RunHuntCurio(jar, 'hunt_jar', data, mob)
+    return data.value
+}
+
+RegistryHuntSavingsJar('kubejs:rank_savings_jar', (mob, jar, rank) => {
     return Math.ceil(Math.random() * Math.pow(rank, 1.5) + Math.max(rank, 1))
-}, true, 100)
-RegistrySavingsJarLoot('kubejs:health_savings_jar', entity => {
-    let health = GetSavingsJarStat(entity, 'health')
+})
+
+RegistryHuntSavingsJar('kubejs:health_savings_jar', mob => {
+    const health = GetSavingsJarStat(mob, 'health')
     return Math.random() * health / 20 + health / 100
 })
-RegistrySavingsJarLoot('kubejs:armor_savings_jar', entity => {
-    let armor = GetSavingsJarStat(entity, 'armor')
-    return Math.random() * armor * (1 + GetSavingsJarStat(entity, 'toughness') / 4) + armor
+
+RegistryHuntSavingsJar('kubejs:armor_savings_jar', mob => {
+    const armor = GetSavingsJarStat(mob, 'armor')
+    return Math.random() * armor * (1 + GetSavingsJarStat(mob, 'toughness') / 4) + armor
 })
-RegistrySavingsJarLoot('kubejs:attack_savings_jar', entity => {
-    let attack = GetSavingsJarStat(entity, 'attack')
+
+RegistryHuntSavingsJar('kubejs:attack_savings_jar', mob => {
+    const attack = GetSavingsJarStat(mob, 'attack')
     return Math.random() * attack * 5 + attack
+})
+
+RegistryHuntSavingsJar('kubejs:mutated_savings_jar', (mob, jar, rank) => {
+    if (!jar.hasNBT()) return 0
+    const card = MutatedSavingsJarCardFromNbt(jar.nbt.getCompound('savings_jar'))
+    const stats = GetSavingsJarStatMap(mob, rank)
+    let value = 0
+    card.terms.forEach(term => {
+        value += EvaluateMutatedSavingsJarTerm(term, stats, Math.random())
+    })
+    return value
 })

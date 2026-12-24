@@ -40,3 +40,5 @@ const $Player = Java.loadClass('net.minecraft.world.entity.player.Player')
 const $LivingEntity = Java.loadClass('net.minecraft.world.entity.LivingEntity')
 
 const $ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
+
+const $HuntTideView = Java.loadClass('com.ultramega.playershells.HuntTideView')
