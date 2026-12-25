@@ -103,11 +103,12 @@ function HuntAward(player, mob, tag, rapid) {
             let category = RandomGet(HuntOrganCategories())
             if (category) $HuntField.grant(player, Item.of('kubejs:' + category + '_organ_bag'))
         }
-        if (rapid && Math.random() * 100 < 20 + bonus) {
+        if (rapid && Math.random() * 100 < 25 + bonus) {
             $HuntField.grant(player, Item.of('kubejs:swarm_specimen', count))
         }
-        let health = mob.maxHealth
-        if (health >= 40 && Math.random() * 100 < Math.min(60, 20 + health - 40) + bonus) {
+        // 按强化后的生命上限计算，猎首追加目标的加成在基础封顶后再结算。
+        const health = mob.maxHealth
+        if (health >= 60 && Math.random() * 100 < Math.min(30, 10 + (health - 60) / 4) + bonus) {
             $HuntField.grant(player, Item.of('kubejs:heavy_specimen', count))
         }
     }
