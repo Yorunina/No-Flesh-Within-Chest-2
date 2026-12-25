@@ -1,7 +1,6 @@
 {
   "chestcavity": "kubejs:cc_types/nether/ghast.json",
   "entities": [
-    "minecraft:ghast",
-    "minecraft:happy_ghast"
+    "minecraft:ghast"
   ]
 }

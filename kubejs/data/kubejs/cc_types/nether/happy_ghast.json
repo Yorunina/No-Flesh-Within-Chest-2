@@ -1,0 +1,25 @@
+{
+  "defaultChestCavity": [
+    {"item": "kubejs:fireproof_rib", "position": 0},
+    {"item": "kubejs:fireproof_muscle", "position": 1},
+    {"item": "kubejs:fireproof_lung", "position": 2},
+    {"item": "kubejs:fireproof_heart", "position": 3},
+    {"item": "kubejs:fireproof_lung", "position": 4},
+    {"item": "kubejs:fireproof_muscle", "position": 5},
+    {"item": "kubejs:fireproof_rib", "position": 6},
+    {"item": "kubejs:fireproof_rib", "position": 7},
+    {"item": "kubejs:fireproof_spleen", "position": 8},
+    {"item": "kubejs:fireproof_liver", "position": 9},
+    {"item": "kubejs:fireproof_stomach", "position": 10},
+    {"item": "kubejs:ghast_sac", "position": 11},
+    {"item": "kubejs:fireproof_intestine", "position": 12},
+    {"item": "kubejs:fireproof_intestine", "position": 13},
+    {"item": "kubejs:fireproof_appendix", "position": 14},
+    {"item": "kubejs:fireproof_rib", "position": 15},
+    {"item": "kubejs:fireproof_kidney", "position": 16},
+    {"item": "kubejs:fireproof_spine", "position": 17},
+    {"item": "kubejs:fireproof_kidney", "position": 18}
+  ],
+  "baseOrganScores": [],
+  "inventoryType": "kubejs:medium_terra"
+}
