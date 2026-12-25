@@ -261,9 +261,10 @@ function HuntChallenge(player, necklace) {
     const id = 'ribcage:hunt_rift_' + theme + ['_start', '', '_end'][issued % 3]
     const event = HuntEncounters.find(station => station.id == id)
     if (!event) return
-    $HuntTrial.encounter(player, event.id, necklace, Item.of(/** @type {Special.Item} */ (event.reward)), (data, pos) => {
+    const opened = $HuntTrial.encounter(player, event.id, necklace, Item.of(/** @type {Special.Item} */ (event.reward)), (data, pos) => {
         return HuntBuildTrial(event).data(data).open(player, pos)
     })
+    if (opened && issued % 3 == 2) HuntQueuedFocus(tide, 'challenger')
 }
 
 BlockEvents.rightClicked('minecraft:lodestone', event => {
@@ -276,7 +277,8 @@ BlockEvents.rightClicked('minecraft:lodestone', event => {
     if (event.hand == 'main_hand' && IsLiveHunter(p)) {
         if (p.mainHandItem.isEmpty()) {
             p.tell(Text.translatable('hunt.kubejs.trial.brief', Text.translatable(station.name),
-                Text.translatable(station.hint), Text.translatable(station.name.replace('.trial.', '.brief.'))))
+                Text.translatable(station.hint), Text.translatable(station.name.replace('.trial.', '.brief.')),
+                Text.translatable(station.name.replace('.trial.', '.influence.'))))
             event.cancel()
             return
         }

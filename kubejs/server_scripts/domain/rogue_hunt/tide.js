@@ -73,6 +73,19 @@ function HuntRollRound(player, tide, route) {
     tide.putString('focus', HuntRoundFocus(tide, route, round))
     for (let i = 0; i < slots.length; i++) tide.putString('slot' + i, slots[i])
     tide.putString('mode', mode)
+    if (round && (route == 'headhunter' || route == 'challenger')) HuntQueuedFocus(tide, route)
+}
+
+/**
+ * @param {Internal.CompoundTag} tide
+ * @param {string} route
+ */
+function HuntQueuedFocus(tide, route) {
+    // 只给提示保留最早未出场那轮的主题，结算仍以 delivered 为准。
+    const waiting = Math.floor(tide.getLong('delivered') / 3)
+    const current = Math.floor(tide.getLong('total') / (HuntTideNodeUnits * 3))
+    if (waiting < current) tide.putString('queuedFocus', HuntRoundFocus(tide, route, waiting))
+    else tide.remove('queuedFocus')
 }
 
 /**

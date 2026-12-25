@@ -101,6 +101,7 @@ function SpawnHuntWave(player, spec, pendant, tide, interval) {
                 }
             }
         })
+    if (leader && tide.getLong('delivered') != issued) HuntQueuedFocus(tide, 'headhunter')
 }
 
 /**
