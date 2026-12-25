@@ -10,16 +10,17 @@ function OneTurnOneKillEntityDamageFirst(customData, event, effectSource) {
     if (!event || event.amount <= 0 || effectSource.level <= 0) return
 
     const sourceEntity = event.source.actual
-    if (!TetraAttackFullCharge(sourceEntity)) return
+    if (!(sourceEntity instanceof $LivingEntity) || !TetraAttackFullCharge(sourceEntity)) return
 
-    const weapon = effectSource.stack
-    if (!weapon || weapon.isEmpty()) return
+    const weapon = sourceEntity.getMainHandItem()
+    if (weapon.isEmpty() || !$ItemStack.isSameItemSameTags(weapon, effectSource.stack)) return
 
     const consumedDurability = weapon.getMaxDamage() - weapon.getDamageValue()
     if (consumedDurability <= 0) return
 
+    const modularItem = /** @type {Internal.ModularItem} */ (weapon.getItem())
     event.amount = event.amount * consumedDurability
-    weapon.getItem().applyDamage(consumedDurability, weapon, sourceEntity)
+    modularItem.applyDamage(consumedDurability, weapon, sourceEntity)
     weapon.setCount(0)
 }
 
