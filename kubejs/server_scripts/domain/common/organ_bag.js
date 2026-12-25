@@ -12,14 +12,17 @@ ItemEvents.rightClicked(event => {
     let category = global.OrganBagCategories.find(category => event.item.id == 'kubejs:' + category + '_organ_bag')
     if (rank == undefined && category == undefined) return
 
-    let pool = []
-    OrganList.forEach(organ => {
-        if (category != undefined) {
-            if (organ.rank >= 0 && organ.rank < 6 && Item.of(organ.itemId).hasTag('kubejs:' + category)) pool.push(organ.itemId)
-        } else if (organ.rank == rank) {
-            pool.push(organ.itemId)
-        }
-    })
+    let tideBag = category != undefined && event.item.hasNBT() && event.item.getNbt().getBoolean('HuntTideBag')
+    let pool = tideBag ? HuntOrganPool(category) : []
+    if (!tideBag) {
+        OrganList.forEach(organ => {
+            if (category != undefined) {
+                if (organ.rank >= 0 && organ.rank < 6 && Item.of(organ.itemId).hasTag('kubejs:' + category)) pool.push(organ.itemId)
+            } else if (organ.rank == rank) {
+                pool.push(organ.itemId)
+            }
+        })
+    }
     let organId = RandomGet(pool)
     if (!organId) return
 

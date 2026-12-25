@@ -24,9 +24,18 @@ ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:legendary_organ_bag')
     .addShift(Text.translatable('tooltips.kubejs.legendary_organ_bag.shift.1'))
 )
 
+/**
+ * @param {Internal.List<any>} text
+ * @param {Internal.ItemStack} item
+ */
+function OrganBagCategoryTip(text, item) {
+    if (item.hasNBT() && item.getNbt().getBoolean('HuntTideBag')) return [Text.translatable('hunt.kubejs.tide_bag').gold()]
+    return [Text.translatable('tooltips.kubejs.tag_organ_bag.default.1').gray()]
+}
+
 global.OrganBagCategories.forEach(category => {
     ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:' + category + '_organ_bag')
-        .addDefault(Text.translatable('tooltips.kubejs.tag_organ_bag.default.1').gray())
+        .addDefault(OrganBagCategoryTip)
         .addShift(Text.translatable('tooltips.kubejs.tag_organ_bag.shift.1', OrganTagMap['kubejs:' + category]))
     )
 })

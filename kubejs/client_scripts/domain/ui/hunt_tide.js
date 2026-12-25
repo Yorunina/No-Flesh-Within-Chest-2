@@ -10,13 +10,20 @@
     let panel
     /** @type {ReturnType<typeof sprite>} */
     let fill
+    /** @type {ReturnType<typeof sprite>} */
+    let rail
+    /** @type {ReturnType<typeof sprite>} */
+    let pendant
+    let screenHeight = 0
+    let railLength = 0
     /** @type {ReturnType<typeof sprite>[]} */
     let marks
     let units = -1
     let shown = false
     let idle = 0
     let flash = 0
-    let bright = -1
+    let brightEvent = -1
+    let brightBag = -1
 
     function image(element, key) {
         if (!sprites.has(key)) sprites.set(key, SpriteTexture.of(base + key + '.png'))
@@ -33,14 +40,35 @@
         return part
     }
 
+    /** @param {number} height */
+    function position(height) {
+        screenHeight = height
+        let step = Math.max(16, Math.min(24, Math.floor((height - 80) / marks.length)))
+        railLength = step * marks.length
+        let bottom = 10 + railLength
+        let total = bottom + 22
+        panel.getLayout().top(Math.floor((height - total) / 2)).height(total)
+        rail.getLayout().height(railLength)
+        pendant.getLayout().top(bottom)
+        for (let i = 0; i < marks.length; i++) {
+            marks[i].getLayout().top(bottom - step * (i + 1) - (i % 2 == 0 ? 6 : 7))
+        }
+    }
+
     function mount() {
         let root = new UIElement()
         root.getLayout().widthPercent(100).heightPercent(100)
         root.setAllowHitTest(false)
-        panel = sprite(root, 'panel', 8, 10, 118, 22)
-        fill = sprite(panel, 'fill', 22, 9, 1, 4)
+        panel = sprite(root, 'panel', 6, 0, 22, 1)
+        rail = sprite(panel, 'rail', 7, 10, 8, 1)
+        fill = sprite(panel, 'fill', 9, 10, 4, 1)
+        pendant = sprite(panel, 'pendant', 0, 0, 22, 22)
         marks = []
-        for (let i = 0; i < 3; i++) marks.push(sprite(panel, 'node-' + i, 43 + i * 28, 3, 15, 15))
+        for (let i = 0; i < 3; i++) {
+            marks.push(sprite(panel, 'bag-' + i, 6, 0, 11, 12))
+            marks.push(sprite(panel, 'node-' + i, 4, 0, 15, 15))
+        }
+        position(Client.window.guiScaledHeight)
         MAAHud.mount(id, new ModularUI(UI.of(root)))
         MAAHud.setVisible(id, false)
         shown = false
@@ -48,23 +76,28 @@
 
     function paint() {
         let prefix = route == 'headhunter' ? '' : route + '_'
-        image(panel, prefix + 'rail')
+        image(rail, prefix + 'rail')
+        image(pendant, prefix + 'pendant')
         image(fill, prefix + 'fill')
-        let progress = flash && bright == 2 ? 3 * node : units
+        let progress = flash && brightEvent == marks.length - 1 ? 3 * node : units
         fill.setVisible(progress > 0)
-        fill.getLayout().width(Math.max(1, Math.round(28 * progress / node)))
-        let next = Math.floor(progress / node)
-        for (let i = 0; i < 3; i++) {
+        let filled = Math.max(1, Math.round(railLength * progress / (3 * node)))
+        fill.getLayout().top(10 + railLength - filled).height(filled)
+        let next = Math.floor(progress / (node / 2))
+        for (let i = 0; i < marks.length; i++) {
+            let key = i % 2 == 0 ? 'bag' : prefix + Math.floor(i / 2)
             let state = i < next ? 'lit' : i == next ? 'next' : 'cold'
-            image(marks[i], prefix + i + '_' + (flash && bright == i ? 'flash' : state))
+            if (flash && (brightEvent == i || brightBag == i)) state = 'flash'
+            image(marks[i], key + '_' + state)
         }
     }
 
     NetworkEvents.dataReceived(id, event => {
         route = String(event.data.getString('route'))
         units = event.data.getInt('units')
-        bright = event.data.getInt('node') - 1
-        flash = shown && bright >= 0 ? 10 : 0
+        brightEvent = event.data.getInt('node') * 2 - 1
+        brightBag = event.data.getInt('bag') * 2 - 2
+        flash = shown && (brightEvent >= 0 || brightBag >= 0) ? 10 : 0
         if (units < 0) {
             if (panel) MAAHud.setVisible(id, false)
             shown = false
@@ -83,6 +116,10 @@
             paint()
         }
         let win = Client.window
+        if (screenHeight != win.guiScaledHeight) {
+            position(win.guiScaledHeight)
+            paint()
+        }
         let visible = Client.screen == null && win.guiScaledWidth >= 320 && win.guiScaledHeight >= 180 && !$HuntTideView.gateVisible()
         if (visible != shown) {
             shown = visible

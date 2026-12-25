@@ -2,6 +2,7 @@
 
 const ROGUE_HUNT_DIM = 'kubejs:rogue_hunt'
 const ROGUE_HUNT_PLAYER_TYPE = 'rogue_hunt'
+const HuntTideNodeUnits = 1200
 const ARENA_SUMMON_ID = 'kubejs_arena_summon_id'
 const RogueHuntHealthUUID = UUID.fromString('3c7d2a91-6e54-4b18-9f0d-1a8c4b7e2f63')
 const RogueHuntAttackUUID = UUID.fromString('a91f4c22-0b7e-4d65-8c13-9e6a2d5f84b0')
@@ -86,11 +87,21 @@ function SpawnHuntWave(player, spec) {
 function HuntAward(player, mob, tag, rapid) {
     const pendant = GetHuntPendant(player)
     const rank = tag.getInt('rogue_hunt_rank')
-    if (pendant.route && tag.getInt('tideGain') > 0) {
+    const gain = tag.getInt('tideGain')
+    if (pendant.route && gain > 0) {
+        let before = $HuntField.tideCharge(pendant.stack)
         let node = $HuntField.advanceTide(pendant.stack, tag)
+        let bag = 0
+        let half = HuntTideNodeUnits / 2
+        // 用回卷前的进度判断，最后一个徽章与下一轮的首袋可同时跨过。
+        let nextBag = Math.floor((before + half) / HuntTideNodeUnits)
+        if (nextBag * HuntTideNodeUnits + half <= before + gain) {
+            HuntGiveTideBag(player)
+            bag = nextBag % 3 + 1
+        }
         if (node && pendant.onNode) pendant.onNode(player)
         if (pendant.encounter) pendant.encounter(player, pendant.stack)
-        HuntSyncTide(player, node)
+        HuntSyncTide(player, node, bag)
     }
     const baseValue = Math.floor(Math.max(0, HuntJarValue(mob, HuntEquipped(player, 'savings_jar'), rank)))
     const value = 1 + baseValue
@@ -112,10 +123,6 @@ function HuntAward(player, mob, tag, rapid) {
             $HuntField.grant(player, Item.of('kubejs:heavy_specimen', count))
         }
     }
-    if (Math.random() < 0.2) {
-        let organ = HuntRollOrgan()
-        if (organ) $HuntField.grant(player, Item.of(organ))
-    }
     if (Math.random() < MUTATED_SAVINGS_JAR_DROP_CHANCE) $HuntField.grant(player, CreateMutatedSavingsJar())
 }
 
@@ -127,8 +134,9 @@ const HuntTideSent = {}
 /**
  * @param {Internal.ServerPlayer} player
  * @param {number} [node]
+ * @param {number} [bag]
  */
-function HuntSyncTide(player, node) {
+function HuntSyncTide(player, node, bag) {
     const key = String(player.uuid)
     let route = ''
     let units = -1
@@ -138,12 +146,13 @@ function HuntSyncTide(player, node) {
         if (route) units = $HuntField.tideCharge(pendant.stack)
     }
     const state = route + ':' + units
-    if (HuntTideSent[key] == state && !node) return
+    if (HuntTideSent[key] == state && !node && !bag) return
     HuntTideSent[key] = state
     const packet = new $CompoundTag()
     packet.putString('route', route)
     packet.putInt('units', units)
     packet.putInt('node', node || 0)
+    packet.putInt('bag', bag || 0)
     player.sendData('hunt_tide', packet)
 }
 

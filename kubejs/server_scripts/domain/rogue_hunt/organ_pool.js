@@ -1,14 +1,18 @@
 // priority: 800
+/** @type {Record<string, Special.Item[]>} */
 const HuntOrganPools = {}
+/** @type {string[]} */
 const HuntOrganTypes = []
 
 function HuntBuildOrganPools() {
+    if (HuntOrganTypes.length) return
     let cores = global.HuntPressRecipes.filter(recipe => recipe.guide).map(recipe => 'kubejs:' + recipe.result)
     let ordinary = OrganList.filter(o => o.rank >= 0 && o.rank <= 3 && !o.pseudoOrgan && cores.indexOf(String(o.itemId)) < 0)
     global.OrganBagCategories.forEach(category => {
+        /** @type {Special.Item[]} */
         let pool = []
         ordinary.forEach(o => {
-            let id = String(o.itemId)
+            let id = /** @type {Special.Item} */ (String(o.itemId))
             if (Item.of(id).hasTag('kubejs:' + category) && pool.indexOf(id) < 0) pool.push(id)
         })
         HuntOrganPools[category] = pool
@@ -18,15 +22,20 @@ function HuntBuildOrganPools() {
 
 /** @returns {string[]} */
 function HuntOrganCategories() {
-    if (!HuntOrganTypes.length) HuntBuildOrganPools()
+    HuntBuildOrganPools()
     return HuntOrganTypes
 }
 
-/** @returns {string | null} */
-function HuntRollOrgan() {
-    const types = HuntOrganCategories()
-    if (!types.length) return null
-    let category = types[Math.floor(Math.random() * types.length)]
-    let pool = HuntOrganPools[category]
-    return pool[Math.floor(Math.random() * pool.length)]
+/** @param {string} category */
+function HuntOrganPool(category) {
+    HuntBuildOrganPools()
+    return HuntOrganPools[category] || []
+}
+
+/** @param {Internal.ServerPlayer} player */
+function HuntGiveTideBag(player) {
+    const category = RandomGet(HuntOrganCategories())
+    if (!category) return
+    const id = /** @type {Special.Item} */ ('kubejs:' + category + '_organ_bag')
+    $HuntField.grant(player, Item.of(id, { HuntTideBag: true }))
 }
