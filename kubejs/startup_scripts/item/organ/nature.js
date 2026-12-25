@@ -1,5 +1,7 @@
 // priority: 500
 StartupEvents.registry('item', event => {
+    event.create('kubejs:cloud_sac').maxStackSize(1).tag('kubejs:nature').texture('kubejs:item/organs/nature/cloud_sac').tag('kubejs:lung')
+
     event.create('kubejs:sea_bunny_skin').food(food => food.hunger(1).saturation(0.5)).maxStackSize(1).texture('kubejs:item/organs/nature/sea_bunny_skin').tag('kubejs:nature')
 
     event.create('kubejs:mammary_gland').food(food => food.hunger(1).saturation(0.5)).maxStackSize(1).texture('kubejs:item/organs/nature/mammary_gland').tag('kubejs:nature')

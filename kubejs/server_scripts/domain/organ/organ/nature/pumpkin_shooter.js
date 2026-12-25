@@ -19,6 +19,8 @@ function PumpkinShooterEntityTick(customData, event, organItem, organIndex, slot
         SpitTowardFacing(entity, level)
     } else if (query.getItemSlotCount('kubejs:ghast_sac', false, null) > 0) {
         SummonFireballTowardFacing(entity, level)
+    } else if (query.getItemSlotCount('kubejs:cloud_sac', false, null) > 0) {
+        ExhaleCloud(entity, false)
     } else if (query.getItemSlotCount('kubejs:weevil_mouth', false, null) > 0) {
         SummonMudTowardFacing(entity, level)
     } else {
