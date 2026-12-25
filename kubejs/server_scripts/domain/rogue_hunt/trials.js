@@ -250,6 +250,28 @@ function HuntBuildTrial(station) {
 }
 
 /**
+ * @param {HuntStation} station
+ * @param {Player | Internal.ServerPlayer} player
+ * @param {BlockPos} pos
+ * @param {Internal.CompoundTag} data
+ * @returns {Internal.Entity | null}
+ */
+function HuntOpenGate(station, player, pos, data) {
+    const level = player.level
+    const attempt = String(data.getUUID('attemptId'))
+    const run = String(data.getString('runId'))
+    if (HuntBuildTrial(station).data(data).open(player, pos) != 'SUCCESS') return null
+    const nearby = level.getEntitiesWithin(AABB.ofBlock(pos).inflate(2))
+    for (let i = 0; i < nearby.size(); i++) {
+        let gate = /** @type {Internal.Entity & {getTrialId(): string, getTrialData(): Internal.CompoundTag}} */ (nearby.get(i))
+        if (!(gate instanceof $GatewayEntity) || String(gate.getTrialId()) != station.id) continue
+        let tag = gate.getTrialData()
+        if (tag && tag.hasUUID('attemptId') && String(tag.getUUID('attemptId')) == attempt && String(tag.getString('runId')) == run) return gate
+    }
+    return null
+}
+
+/**
  * @param {Internal.ServerPlayer} player
  * @param {Internal.ItemStack} necklace
  */
@@ -262,18 +284,19 @@ function HuntChallenge(player, necklace) {
     const event = HuntEncounters.find(station => station.id == id)
     if (!event) return
     const opened = $HuntTrial.encounter(player, event.id, necklace, Item.of(/** @type {Special.Item} */ (event.reward)), (data, pos) => {
-        return HuntBuildTrial(event).data(data).open(player, pos)
+        return HuntOpenGate(event, player, pos, data)
     })
     if (opened && issued % 3 == 2) HuntQueuedFocus(tide, 'challenger')
 }
 
-BlockEvents.rightClicked('minecraft:lodestone', event => {
-    let b = event.block
-    if (String(event.level.dimension) != ROGUE_HUNT_DIM || b.y != 64) return
-    let address = String($HuntPavilion.huntAddress(event.level, b.pos))
-    let station = HuntStations.find(s => s.address == address)
+BlockEvents.rightClicked(/** @type {Special.Block} */ ('kubejs:hunt_altar'), event => {
+    const b = event.block
+    const level = event.level
+    if (String(level.dimension) != ROGUE_HUNT_DIM || b.y != 64) return
+    const address = String($HuntPavilion.huntAddress(level, b.pos))
+    const station = HuntStations.find(s => s.address == address)
     if (!station) return
-    let p = event.player
+    const p = event.player
     if (event.hand == 'main_hand' && IsLiveHunter(p)) {
         if (p.mainHandItem.isEmpty()) {
             p.tell(Text.translatable('hunt.kubejs.trial.brief', Text.translatable(station.name),
@@ -282,13 +305,15 @@ BlockEvents.rightClicked('minecraft:lodestone', event => {
             event.cancel()
             return
         }
-        let reward = station.reward ? Item.of(station.reward) : Item.empty
-        let ok = $HuntTrial.open(p, station.id, b.pos, Item.of(station.fee), reward, data => {
-            let level = event.level
-            let pos = b.pos.east(8)
-            for (let dy = 0; dy <= 3; dy++) if (!level.isEmptyBlock(pos.above(dy))) return 'BLOCKED'
-            return GatewayManager.trial(station.id).data(data).tryOpen(level, p, HuntBuildTrial(station).build(), pos.x + 0.5, pos.y, pos.z + 0.5)
-        })
+        let fee = Item.of(/** @type {Special.Item} */ (station.fee))
+        let reward = station.reward ? Item.of(/** @type {Special.Item} */ (station.reward)) : Item.empty
+        let pos = /** @type {BlockPos} */ (b.pos.east(8))
+        /** @type {(data: Internal.CompoundTag) => Internal.Entity | null} */
+        let spawn = data => {
+            for (let dy = 0; dy <= 3; dy++) if (!level.isEmptyBlock(pos.above(dy))) return null
+            return HuntOpenGate(station, p, pos, data)
+        }
+        let ok = $HuntTrial.offer(p, station.id, b.pos, fee, reward, spawn)
         if (!ok) p.tell(Text.translatable('hunt.kubejs.trial.failed',
             Text.translatable(station.name), Text.translatable(station.hint)))
     }

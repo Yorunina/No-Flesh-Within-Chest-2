@@ -1,0 +1,18 @@
+// priority: 500
+StartupEvents.registry('block', event => {
+    event.create('kubejs:hunt_altar')
+        .model('kubejs:block/hunt/hunt_altar')
+        .textureAll(/** @type {Special.Texture} */ ('kubejs:block/hunt_altar/carving'))
+        .unbreakable()
+        .noDrops()
+        .noItem()
+        .defaultCutout()
+        .lightLevel(0.5)
+        .box(0, 0, 0, 16, 3, 16)
+        .box(2, 3, 2, 14, 10, 14)
+        .box(0, 10, 0, 16, 14, 16)
+        .box(0, 14, 0, 3, 16, 3)
+        .box(13, 14, 0, 16, 16, 3)
+        .box(0, 14, 13, 3, 16, 16)
+        .box(13, 14, 13, 16, 16, 16)
+})
