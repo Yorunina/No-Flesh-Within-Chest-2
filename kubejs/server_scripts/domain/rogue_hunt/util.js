@@ -21,12 +21,17 @@ const RogueHuntSpeedUUID = UUID.fromString('9f18c4e7-2d53-4a6b-b90e-5c71a84f0d38
  * @param {HuntIncenseSpec} spec
  */
 function RegistryHuntIncense(id, spec) {
+    const fastInterval = Math.ceil(spec.interval * 0.8)
     RegistryCuriosStrategy(new CuriosStrategyModel(id)
         .addStrategy('player_tick', (data, event) => {
             let player = event.player
-            if (player.age % (spec.interval * 20) == 0 && player.level.dimension == ROGUE_HUNT_DIM) {
-                SpawnHuntWave(player, spec)
-            }
+            if (player.age % (spec.interval * 20) != 0 && player.age % (fastInterval * 20) != 0) return
+            if (player.level.dimension != ROGUE_HUNT_DIM || !IsLiveHunter(player)) return
+            let pendant = GetHuntPendant(player)
+            let outer = player.x * player.x + player.z * player.z >= 160 * 160
+            let tide = outer && pendant.route ? HuntCurrentRound(player, pendant) : null
+            let interval = tide && tide.getString('mode') == 'crowd' ? fastInterval : spec.interval
+            if (player.age % (interval * 20) == 0) SpawnHuntWave(player, spec, pendant, tide, interval)
         }))
 }
 
@@ -65,16 +70,36 @@ function RunHuntCurio(stack, eventId, data, entity) {
 /**
  * @param {Internal.ServerPlayer} player
  * @param {HuntIncenseSpec} spec
+ * @param {ReturnType<typeof GetHuntPendant>} pendant
+ * @param {Internal.CompoundTag | null} tide
+ * @param {number} interval
  */
-function SpawnHuntWave(player, spec) {
-    const pendant = GetHuntPendant(player)
+function SpawnHuntWave(player, spec, pendant, tide, interval) {
     const tracker = pendant.route == 'headhunter' ? pendant.stack : Item.empty
-    $HuntField.lure(player, tracker, spec.interval, spec.count,
-        () => player.level.createEntity(spec.pool.getWeightRandomObj()),
+    const issued = tide ? tide.getLong('delivered') : 0
+    const leader = tide && pendant.route == 'headhunter' && issued % 3 == 2 &&
+        tide.getLong('total') >= (issued + 1) * HuntTideNodeUnits
+    $HuntField.lure(player, tracker, interval, spec.count,
+        () => {
+            // 只有追加猎物成功入场，原接口才会推进 delivered。
+            if (leader && tide.getLong('delivered') == issued) {
+                let type = HuntRoundFocus(tide, 'headhunter', Math.floor(issued / 3))
+                return player.level.createEntity(/** @type {Special.EntityType} */ ('minecraft:' + type))
+            }
+            return player.level.createEntity(spec.pool.getWeightRandomObj())
+        },
         (mob, rank) => {
             let follow = mob.getAttribute('minecraft:generic.follow_range')
             if (follow) follow.addPermanentModifier(new $AttributeModifier(RogueHuntFollowUUID, 'RogueHuntFollow', 32, 'addition'))
-            if (rank > 0) ApplyRogueHuntMobAttributes(mob, rank, spec)
+            if (rank <= 0) return
+            ApplyRogueHuntMobAttributes(mob, rank, spec)
+            if (tide && tide.getString('mode') == 'tough') {
+                let health = mob.getAttribute('minecraft:generic.max_health')
+                if (health) {
+                    health.setBaseValue(health.getBaseValue() * 1.25)
+                    mob.persistentData.putBoolean('HuntTough', true)
+                }
+            }
         })
 }
 
@@ -88,23 +113,29 @@ function HuntAward(player, mob, tag, rapid) {
     const pendant = GetHuntPendant(player)
     const rank = tag.getInt('rogue_hunt_rank')
     const gain = tag.getInt('tideGain')
+    let extra = rank > 0 && mob.persistentData.getBoolean('HuntTough') ? 2 : 0
     if (pendant.route && gain > 0) {
+        let tide = HuntCurrentRound(player, pendant)
+        if (!extra && tide.getString('mode') == 'pay') extra = 1
         let before = $HuntField.tideCharge(pendant.stack)
         let node = $HuntField.advanceTide(pendant.stack, tag)
         let bag = 0
         let half = HuntTideNodeUnits / 2
-        // 用回卷前的进度判断，最后一个徽章与下一轮的首袋可同时跨过。
         let nextBag = Math.floor((before + half) / HuntTideNodeUnits)
-        if (nextBag * HuntTideNodeUnits + half <= before + gain) {
-            HuntGiveTideBag(player)
-            bag = nextBag % 3 + 1
+        if (nextBag * HuntTideNodeUnits + half <= before + gain) bag = nextBag % 3 + 1
+        // 单击跨轮时，末节点按旧轮结算，越过的首袋按新轮结算。
+        if (bag && nextBag < 3) {
+            let count = nextBag == 2 && tide.getString('mode') == 'bags' ? 2 : 1
+            HuntGiveReward(player, String(tide.getString('slot' + nextBag)), count)
         }
-        if (node && pendant.onNode) pendant.onNode(player)
+        if (node && pendant.onNode) pendant.onNode(player, node, tide)
+        if (node == 3) HuntRollRound(player, tide, pendant.route)
+        if (bag && nextBag == 3) HuntGiveReward(player, String(tide.getString('slot0')))
         if (pendant.encounter) pendant.encounter(player, pendant.stack)
         HuntSyncTide(player, node, bag)
     }
     const baseValue = Math.floor(Math.max(0, HuntJarValue(mob, HuntEquipped(player, 'savings_jar'), rank)))
-    const value = 1 + baseValue
+    const value = 1 + baseValue + extra
     ConvertMoneyIntoCoinItemList(CoinList, value).forEach(stack => $HuntField.grant(player, stack))
     if (rank > 0) {
         let stage = tag.getInt('tideEvent')
@@ -118,7 +149,7 @@ function HuntAward(player, mob, tag, rapid) {
             $HuntField.grant(player, Item.of('kubejs:swarm_specimen', count))
         }
         // 按强化后的生命上限计算，猎首追加目标的加成在基础封顶后再结算。
-        const health = mob.maxHealth
+        let health = mob.maxHealth
         if (health >= 60 && Math.random() * 100 < Math.min(30, 10 + (health - 60) / 4) + bonus) {
             $HuntField.grant(player, Item.of('kubejs:heavy_specimen', count))
         }
@@ -140,15 +171,24 @@ function HuntSyncTide(player, node, bag) {
     const key = String(player.uuid)
     let route = ''
     let units = -1
+    let state = ''
+    const packet = new $CompoundTag()
     if (String(player.level.dimension) == ROGUE_HUNT_DIM && IsLiveHunter(player)) {
         let pendant = GetHuntPendant(player)
         route = pendant.route
-        if (route) units = $HuntField.tideCharge(pendant.stack)
+        if (route) {
+            units = $HuntField.tideCharge(pendant.stack)
+            let tide = HuntCurrentRound(player, pendant)
+            for (let field of ['mode', 'slot0', 'slot1', 'slot2', 'focus', 'site']) {
+                let value = String(tide.getString(field))
+                packet.putString(field, value)
+                state += ':' + value
+            }
+        }
     }
-    const state = route + ':' + units
+    state = route + ':' + units + state
     if (HuntTideSent[key] == state && !node && !bag) return
     HuntTideSent[key] = state
-    const packet = new $CompoundTag()
     packet.putString('route', route)
     packet.putInt('units', units)
     packet.putInt('node', node || 0)
@@ -163,8 +203,12 @@ function RefreshHuntTide(player) {
     })
 }
 
-PlayerEvents.loggedIn(event => RefreshHuntTide(event.player))
+PlayerEvents.loggedIn(event => {
+    HuntResumeTideEffects(event.player)
+    RefreshHuntTide(event.player)
+})
 NativeEvents.onEvent($EventPriority.NORMAL, false, $HuntDimensionEvent, event => {
+    if (String(event.getFrom().location()) == ROGUE_HUNT_DIM) HuntEndTideEffects(event.entity)
     RefreshHuntTide(event.entity)
 })
 NativeEvents.onEvent($EventPriority.NORMAL, false, $CurioChangeEvent, event => {
@@ -175,7 +219,11 @@ NativeEvents.onEvent($EventPriority.NORMAL, false, $CurioChangeEvent, event => {
 })
 
 PlayerEvents.loggedOut(event => {
-    delete HuntTideSent[String(event.player.uuid)]
+    let player = event.player
+    if (String(player.level.dimension) == ROGUE_HUNT_DIM) {
+        player.persistentData.putLong('hunt_tide_paused', player.level.time)
+    }
+    delete HuntTideSent[String(player.uuid)]
 })
 
 /**

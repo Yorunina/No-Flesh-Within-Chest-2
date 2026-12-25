@@ -32,10 +32,13 @@ function HuntOrganPool(category) {
     return HuntOrganPools[category] || []
 }
 
-/** @param {Internal.ServerPlayer} player */
-function HuntGiveTideBag(player) {
-    const category = RandomGet(HuntOrganCategories())
-    if (!category) return
+/**
+ * @param {Internal.ServerPlayer} player
+ * @param {string} category
+ * @param {number} count
+ */
+function HuntGiveTideBag(player, category, count) {
+    if (!HuntOrganPool(category).length) return
     const id = /** @type {Special.Item} */ ('kubejs:' + category + '_organ_bag')
-    $HuntField.grant(player, Item.of(id, { HuntTideBag: true }))
+    $HuntField.grant(player, Item.of(id, count, { HuntTideBag: true }))
 }

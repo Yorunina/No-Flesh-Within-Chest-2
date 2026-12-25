@@ -123,11 +123,40 @@ const HuntStations = [
 /** @type {HuntStation[]} */
 const HuntEncounters = [
     {
+        id: 'ribcage:hunt_rift_web_start', name: 'hunt.kubejs.trial.web_start', color: 'GREEN', reward: 'kubejs:infected_organ_bag',
+        waves: [
+            { pad: 0, mobs: [
+                { entity: 'minecraft:spider', count: 4, health: 18, shell: 0 }
+            ] }
+        ]
+    },
+    {
         id: 'ribcage:hunt_rift_web', name: 'hunt.kubejs.trial.web', color: 'GREEN', reward: 'kubejs:infected_organ_bag',
         waves: [ { pad: 0, mobs: [
             { entity: 'minecraft:cave_spider', count: 2, health: 18, shell: 0, support: true },
             { entity: 'minecraft:spider', count: 4, health: 26, shell: 234 }
         ] } ]
+    },
+    {
+        id: 'ribcage:hunt_rift_web_end', name: 'hunt.kubejs.trial.web_end', color: 'GREEN', reward: 'kubejs:infected_organ_bag',
+        waves: [
+            { pad: 0, mobs: [
+                { entity: 'minecraft:spider', count: 3, health: 24, shell: 0 },
+                { entity: 'minecraft:cave_spider', count: 2, health: 16, shell: 0 }
+            ] },
+            { pad: 0, mobs: [
+                { entity: 'minecraft:cave_spider', count: 3, health: 18, shell: 0, support: true },
+                { entity: 'minecraft:spider', count: 1, health: 86, shell: 620 }
+            ] }
+        ]
+    },
+    {
+        id: 'ribcage:hunt_rift_cinder_start', name: 'hunt.kubejs.trial.cinder_start', color: 'DARK_RED', reward: 'kubejs:nether_organ_bag',
+        waves: [
+            { pad: 0, mobs: [
+                { entity: 'minecraft:wither_skeleton', count: 2, health: 26, shell: 0 }
+            ] }
+        ]
     },
     {
         id: 'ribcage:hunt_rift_cinder', name: 'hunt.kubejs.trial.cinder', color: 'DARK_RED', reward: 'kubejs:nether_organ_bag',
@@ -137,12 +166,46 @@ const HuntEncounters = [
         ] } ]
     },
     {
+        id: 'ribcage:hunt_rift_cinder_end', name: 'hunt.kubejs.trial.cinder_end', color: 'DARK_RED', reward: 'kubejs:nether_organ_bag',
+        waves: [
+            { pad: 0, mobs: [
+                { entity: 'minecraft:blaze', count: 2, health: 24, shell: 0 }
+            ] },
+            { pad: 0, mobs: [
+                { entity: 'minecraft:wither_skeleton', count: 2, health: 30, shell: 0, support: true },
+                { entity: 'minecraft:zoglin', count: 1, health: 84, shell: 530 }
+            ] }
+        ]
+    },
+    {
+        id: 'ribcage:hunt_rift_coven_start', name: 'hunt.kubejs.trial.coven_start', color: 'DARK_PURPLE', reward: 'kubejs:magic_organ_bag',
+        waves: [
+            { pad: 0, mobs: [
+                { entity: 'minecraft:witch', count: 1, health: 26, shell: 0 },
+                { entity: 'minecraft:vindicator', count: 1, health: 20, shell: 0 }
+            ] }
+        ]
+    },
+    {
         id: 'ribcage:hunt_rift_coven', name: 'hunt.kubejs.trial.coven', color: 'DARK_PURPLE', reward: 'kubejs:magic_organ_bag',
         waves: [
             { pad: 0, mobs: [{ entity: 'minecraft:pillager', count: 3, health: 25, shell: 0 }] },
             { pad: 0, mobs: [
                 { entity: 'minecraft:witch', count: 1, health: 34, shell: 0, support: true },
                 { entity: 'minecraft:vindicator', count: 2, health: 30, shell: 270 }
+            ] }
+        ]
+    },
+    {
+        id: 'ribcage:hunt_rift_coven_end', name: 'hunt.kubejs.trial.coven_end', color: 'DARK_PURPLE', reward: 'kubejs:magic_organ_bag',
+        waves: [
+            { pad: 0, mobs: [
+                { entity: 'minecraft:vindicator', count: 2, health: 26, shell: 0 },
+                { entity: 'minecraft:witch', count: 1, health: 24, shell: 0 }
+            ] },
+            { pad: 0, mobs: [
+                { entity: 'minecraft:witch', count: 2, health: 26, shell: 0, support: true },
+                { entity: 'minecraft:evoker', count: 1, health: 54, shell: 390 }
             ] }
         ]
     }
@@ -183,7 +246,7 @@ function HuntBuildTrial(station) {
     station.waves.forEach(phase => trial.wave(wave => {
         phase.mobs.forEach(spec => wave.mob(spec.entity, spec.count))
     }))
-    return trial.build()
+    return trial
 }
 
 /**
@@ -191,10 +254,15 @@ function HuntBuildTrial(station) {
  * @param {Internal.ItemStack} necklace
  */
 function HuntChallenge(player, necklace) {
-    const event = HuntEncounters[Math.floor(Math.random() * HuntEncounters.length)]
-    $HuntTrial.encounter(player, event.id, necklace, Item.of(event.reward), (data, pos) => {
-        return GatewayManager.trial(event.id).data(data).tryOpen(player.level, player, HuntBuildTrial(event),
-            pos.x + 0.5, pos.y, pos.z + 0.5)
+    const tide = necklace.getTagElement('HuntTide')
+    const issued = tide.getLong('delivered')
+    if (issued >= Math.floor(tide.getLong('total') / HuntTideNodeUnits)) return
+    const theme = HuntRoundFocus(tide, 'challenger', Math.floor(issued / 3))
+    const id = 'ribcage:hunt_rift_' + theme + ['_start', '', '_end'][issued % 3]
+    const event = HuntEncounters.find(station => station.id == id)
+    if (!event) return
+    $HuntTrial.encounter(player, event.id, necklace, Item.of(/** @type {Special.Item} */ (event.reward)), (data, pos) => {
+        return HuntBuildTrial(event).data(data).open(player, pos)
     })
 }
 
@@ -217,7 +285,7 @@ BlockEvents.rightClicked('minecraft:lodestone', event => {
             let level = event.level
             let pos = b.pos.east(8)
             for (let dy = 0; dy <= 3; dy++) if (!level.isEmptyBlock(pos.above(dy))) return 'BLOCKED'
-            return GatewayManager.trial(station.id).data(data).tryOpen(level, p, HuntBuildTrial(station), pos.x + 0.5, pos.y, pos.z + 0.5)
+            return GatewayManager.trial(station.id).data(data).tryOpen(level, p, HuntBuildTrial(station).build(), pos.x + 0.5, pos.y, pos.z + 0.5)
         })
         if (!ok) p.tell(Text.translatable('hunt.kubejs.trial.failed',
             Text.translatable(station.name), Text.translatable(station.hint)))

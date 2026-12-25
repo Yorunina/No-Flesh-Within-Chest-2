@@ -23,6 +23,7 @@ function CreateRogueHuntPlayerData(level) {
     pack.setItem(3, Item.of('kubejs:undead_hunt_incense'))
     pack.setItem(4, Item.of('kubejs:rank_savings_jar'))
     pack.setItem(5, Item.of('chestcavity:chest_opener'))
+    pack.setItem(6, Item.of(/** @type {Special.Item} */ ('kubejs:basic_necklace')))
     let playerData = fake.saveWithoutId(new $CompoundTag())
     playerData.putInt('playerGameType', 2)
     playerData.putInt('previousPlayerGameType', 0)
@@ -37,7 +38,7 @@ $ShellSelectionHooks.registerOption(RogueHuntEnterOption, 'menu.kubejs.rogue_hun
     RogueHuntEntry)
 
 StartupEvents.registry('item', event => {
-    for (let id of ['xp_necklace', 'headhunter_necklace', 'anatomist_necklace', 'challenger_necklace']) {
+    for (let id of ['xp_necklace', 'basic_necklace', 'headhunter_necklace', 'anatomist_necklace', 'challenger_necklace']) {
         event.create('kubejs:' + id)
             .texture('kubejs:item/curios/' + id)
             .maxStackSize(1)
