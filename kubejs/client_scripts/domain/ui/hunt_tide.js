@@ -1,5 +1,5 @@
 // priority: 500
-;(() => {
+function InitHuntTide() {
 
     const id = 'hunt_tide'
     const base = 'kubejs:textures/gui/hud/hunt_tide/'
@@ -189,4 +189,6 @@
         panel = null
         MAAHud.unmount(id)
     })
-})()
+}
+
+InitHuntTide()

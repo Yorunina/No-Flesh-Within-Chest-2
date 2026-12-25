@@ -1,5 +1,5 @@
 // priority: 500
-;(() => {
+function InitOrganEffectOverlay() {
     if (typeof MAAHud === 'undefined' || MAAHud == null ||
         typeof UIElement === 'undefined' || typeof ModularUI === 'undefined' ||
         typeof UI === 'undefined' || typeof SpriteTexture === 'undefined' ||
@@ -225,4 +225,6 @@
     if (typeof Client !== 'undefined' && Client.player != null) {
         apply(loadSnapshot())
     }
-})()
+}
+
+InitOrganEffectOverlay()
