@@ -17,13 +17,10 @@ function CreateRogueHuntPlayerData(level) {
     }
     // 只随新建的猎体保存；续局从原有身体读取，永不补发。
     const pack = fake.getInventory()
-    pack.setItem(0, Item.of('minecraft:bread', 8))
-    pack.setItem(1, Item.of('minecraft:stick', 4))
-    pack.setItem(2, Item.of('minecraft:cobblestone', 6))
-    pack.setItem(3, Item.of('kubejs:undead_hunt_incense'))
-    pack.setItem(4, Item.of('kubejs:rank_savings_jar'))
-    pack.setItem(5, Item.of('chestcavity:chest_opener'))
-    pack.setItem(6, Item.of(/** @type {Special.Item} */ ('kubejs:basic_necklace')))
+    pack.setItem(0, Item.of(/** @type {Special.Item} */ ('kubejs:undead_hunt_incense')))
+    pack.setItem(1, Item.of(/** @type {Special.Item} */ ('kubejs:rank_savings_jar')))
+    pack.setItem(2, Item.of('chestcavity:chest_opener'))
+    pack.setItem(3, Item.of(/** @type {Special.Item} */ ('kubejs:basic_necklace')))
     let playerData = fake.saveWithoutId(new $CompoundTag())
     playerData.putInt('playerGameType', 2)
     playerData.putInt('previousPlayerGameType', 0)

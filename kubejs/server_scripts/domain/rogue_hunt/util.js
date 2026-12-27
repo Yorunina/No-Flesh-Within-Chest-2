@@ -28,8 +28,8 @@ function RegistryHuntIncense(id, spec) {
             if (player.age % (spec.interval * 20) != 0 && player.age % (fastInterval * 20) != 0) return
             if (player.level.dimension != ROGUE_HUNT_DIM || !IsLiveHunter(player)) return
             let pendant = GetHuntPendant(player)
-            let outer = player.x * player.x + player.z * player.z >= 160 * 160
-            let tide = outer && pendant.route ? HuntCurrentRound(player, pendant) : null
+            if (player.x * player.x + player.z * player.z < 64 * 64) return
+            let tide = pendant.route ? HuntCurrentRound(player, pendant) : null
             let interval = tide && tide.getString('mode') == 'crowd' ? fastInterval : spec.interval
             if (player.age % (interval * 20) == 0) SpawnHuntWave(player, spec, pendant, tide, interval)
         }))
@@ -77,9 +77,10 @@ function RunHuntCurio(stack, eventId, data, entity) {
 function SpawnHuntWave(player, spec, pendant, tide, interval) {
     const tracker = pendant.route == 'headhunter' ? pendant.stack : Item.empty
     const issued = tide ? tide.getLong('delivered') : 0
-    const leader = tide && pendant.route == 'headhunter' && issued % 3 == 2 &&
-        tide.getLong('total') >= (issued + 1) * HuntTideNodeUnits
+    const pending = tide && pendant.route == 'headhunter' && tide.getLong('total') >= (issued + 1) * HuntTideNodeUnits
+    const leader = pending && issued % 3 == 2
     const site = String($HuntPavilion.huntSiteWithin(player.level, player.blockPosition(), 24))
+    let giant = site == 'ribs' && Math.random() < 0.5
     const shoal = site == 'wreck' && spec.count >= 4 && spec.count < 8
     $HuntField.lure(player, tracker, interval, shoal ? spec.count + 1 : spec.count,
         () => {
@@ -93,13 +94,16 @@ function SpawnHuntWave(player, spec, pendant, tide, interval) {
         (mob, rank) => {
             let follow = mob.getAttribute('minecraft:generic.follow_range')
             if (follow) follow.addPermanentModifier(new $AttributeModifier(RogueHuntFollowUUID, 'RogueHuntFollow', 32, 'addition'))
-            if (rank <= 0) return
-            ApplyRogueHuntMobAttributes(mob, rank, spec)
-            if (tide && tide.getString('mode') == 'tough') {
+            if (rank > 0) ApplyRogueHuntMobAttributes(mob, rank, spec)
+            let heavy = giant && (!pending || tide.getLong('delivered') != issued)
+            if (heavy || (tide && tide.getString('mode') == 'tough')) {
                 let health = mob.getAttribute('minecraft:generic.max_health')
-                if (health) {
-                    health.setBaseValue(health.getBaseValue() * 1.25)
-                    mob.persistentData.putBoolean('HuntTough', true)
+                if (!health) return
+                health.setBaseValue(health.getBaseValue() * (heavy ? 2 : 1.25))
+                mob.persistentData.putBoolean('HuntTough', true)
+                if (heavy) {
+                    giant = false
+                    mob.setGlowing(true)
                 }
             }
         })
@@ -116,7 +120,7 @@ function HuntAward(player, mob, tag, rapid) {
     const pendant = GetHuntPendant(player)
     const rank = tag.getInt('rogue_hunt_rank')
     const gain = tag.getInt('tideGain')
-    let extra = rank > 0 && mob.persistentData.getBoolean('HuntTough') ? 2 : 0
+    let extra = mob.persistentData.getBoolean('HuntTough') ? 2 : 0
     if (pendant.route && gain > 0) {
         let tide = HuntCurrentRound(player, pendant)
         if (!extra && tide.getString('mode') == 'pay') extra = 1
@@ -140,20 +144,21 @@ function HuntAward(player, mob, tag, rapid) {
     const baseValue = Math.floor(Math.max(0, HuntJarValue(mob, HuntEquipped(player, 'savings_jar'), rank)))
     const value = 1 + baseValue + extra
     ConvertMoneyIntoCoinItemList(CoinList, value).forEach(stack => $HuntField.grant(player, stack))
+    const stage = tag.getInt('tideEvent')
+    if (stage == 3) {
+        let category = RandomGet(HuntOrganCategories())
+        if (category) $HuntField.grant(player, Item.of(/** @type {Special.Item} */ ('kubejs:' + category + '_organ_bag')))
+    }
     if (rank > 0) {
-        let stage = tag.getInt('tideEvent')
         let bonus = stage > 0 ? 25 : 0
         let count = stage == 3 ? 2 : 1
-        if (stage == 3) {
-            let category = RandomGet(HuntOrganCategories())
-            if (category) $HuntField.grant(player, Item.of('kubejs:' + category + '_organ_bag'))
-        }
         if (rapid && Math.random() * 100 < 25 + bonus) {
             $HuntField.grant(player, Item.of('kubejs:swarm_specimen', count))
         }
         // 按强化后的生命上限计算，猎首追加目标的加成在基础封顶后再结算。
         let health = mob.maxHealth
-        if (health >= 60 && Math.random() * 100 < Math.min(30, 10 + (health - 60) / 4) + bonus) {
+        let referenceHealth = 20 + 8 * rank + 2 * rank * rank
+        if (health >= 60 && Math.random() * 100 < Math.min(64, Math.pow(health / referenceHealth, 2)) + bonus) {
             $HuntField.grant(player, Item.of('kubejs:heavy_specimen', count))
         }
     }
@@ -237,11 +242,11 @@ PlayerEvents.loggedOut(event => {
 function ApplyRogueHuntMobAttributes(mob, rank, spec) {
     let healthAttr = mob.getAttribute('minecraft:generic.max_health')
     if (healthAttr && spec.health) {
-        healthAttr.addPermanentModifier(new $AttributeModifier(RogueHuntHealthUUID, 'RogueHuntHealth', rank * spec.health, 'multiply_base'))
+        healthAttr.addPermanentModifier(new $AttributeModifier(RogueHuntHealthUUID, 'RogueHuntHealth', rank * (2 + rank * 0.5) * spec.health, 'multiply_base'))
     }
     if (spec.attack) {
         let attackAttr = mob.getAttribute('minecraft:generic.attack_damage')
-        if (attackAttr) attackAttr.addPermanentModifier(new $AttributeModifier(RogueHuntAttackUUID, 'RogueHuntAttack', rank * spec.attack, 'multiply_base'))
+        if (attackAttr) attackAttr.addPermanentModifier(new $AttributeModifier(RogueHuntAttackUUID, 'RogueHuntAttack', rank * 2 * spec.attack, 'multiply_base'))
     }
     if (spec.armor) {
         let armorAttr = mob.getAttribute('minecraft:generic.armor')

@@ -25,6 +25,7 @@ ServerEvents.recipes(event => {
     event.recipes.biomancy.bio_forging([Item.of('kubejs:player_25_injection', 1), Item.of('biomancy:bloomberry', 1), Item.of('biomancy:frenzy_serum', 1)], Item.of('kubejs:player_27_injection'), 'biomancy:organ', 50)
 
     event.recipes.biomancy.bio_forging([Item.of('graveyard:dark_iron_block', 1), Item.of('kubejs:small_acid_tank', 2), Item.of('minecraft:glass', 6)], Item.of('mbd2:growth_vat'), 'biomancy:machines', 50)
+    event.recipes.biomancy.bio_forging([Item.of('minecraft:iron_block', 2), Item.of('biomancy:living_flesh', 8), Item.of('biomancy:healing_additive', 2), Item.of('minecraft:ender_pearl')], Item.of(/** @type {Special.Item} */ ('playershells:shell_forge')), 'biomancy:machines', 50).id('kubejs:shell_forge')
 
     event.recipes.biomancy.bio_forging([Item.of('biomancy:malignant_flesh', 1), Item.of('biomancy:acid_extract', 4)], Item.of('biomancy:primal_orifice'), 'biomancy:misc', 10)
 

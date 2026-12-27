@@ -39,7 +39,9 @@ function FormatMutatedSavingsJarTooltip(item) {
         if (piece) parts.push(piece)
     }
     if (parts.length == 0) return empty
-    return [Text.translatable('tooltips.kubejs.mutated_savings_jar.shift.1', parts.join(' + '))]
+    let lines = [Text.translatable('tooltips.kubejs.mutated_savings_jar.shift.1')]
+    parts.forEach(part => lines.push(Text.translatable('tooltips.kubejs.mutated_savings_jar.shift.2', part)))
+    return lines
 }
 
 /**
@@ -52,7 +54,10 @@ function FormatMutatedSavingsJarTerm(term) {
     let rand = term.getFloat('rand')
     let constant = term.getFloat('constant')
     if (rand > 0) chunks.push('random() x ' + FormatSavingsJarCoef(rand) + ' x ' + FormatSavingsJarStatExpr(stat, term.getFloat('randPower'), term.getBoolean('toughness')))
-    if (constant > 0) chunks.push(FormatSavingsJarCoef(constant) + ' x ' + FormatSavingsJarStatExpr(stat, term.getBoolean('rankFloor') ? 1 : term.getFloat('constPower'), false))
+    if (constant > 0) {
+        let base = term.getBoolean('rankFloor') ? 'max(' + stat + ', 1)' : FormatSavingsJarStatExpr(stat, term.getFloat('constPower'), false)
+        chunks.push(FormatSavingsJarCoef(constant) + ' x ' + base)
+    }
     return chunks.join(' + ')
 }
 

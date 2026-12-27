@@ -1,16 +1,5 @@
 // priority: 600
 const MUTATED_SAVINGS_JAR_DROP_CHANCE = 0.02
-const MutatedSavingsJarStatCaps = {
-    rank: { randMax: 1, randPower: 1.5, constMax: 1, constPower: 1, toughness: false, rankFloor: true },
-    health: { randMax: 0.05, randPower: 1, constMax: 0.01, constPower: 1, toughness: false, rankFloor: false },
-    armor: { randMax: 1, randPower: 1, constMax: 1, constPower: 1, toughness: true, rankFloor: false },
-    attack: { randMax: 5, randPower: 1, constMax: 1, constPower: 1, toughness: false, rankFloor: false }
-}
-const MutatedSavingsJarSamples = [
-    { rank: 10, health: 220, armor: 12, toughness: 0, attack: 4.5 },
-    { rank: 10, health: 2000, armor: 20, toughness: 4, attack: 15 },
-    { rank: 20, health: 100000000, armor: 40, toughness: 8, attack: 30 }
-]
 
 /**
  * @returns {Internal.ItemStack}
@@ -22,71 +11,30 @@ function CreateMutatedSavingsJar() {
 }
 
 /**
- * @returns {{terms: object[]}}
+ * @returns {{terms: typeof SavingsJarTerms}}
  */
 function GenerateMutatedSavingsJarCard() {
-    let pool = ['rank', 'health', 'armor', 'attack']
-    let stats = [pool.splice(Math.floor(Math.random() * pool.length), 1)[0]]
-    if (Math.random() >= 0.5) stats.push(pool[Math.floor(Math.random() * pool.length)])
-    let mix = stats.length == 1 ? 1 : 0.62
-    let card = { terms: [] }
-    stats.forEach(stat => {
-        let cap = MutatedSavingsJarStatCaps[stat]
-        let ratio = 0.45 + Math.random() * 0.55
-        card.terms.push({
-            stat: stat,
-            rand: cap.randMax * ratio * mix,
-            randPower: cap.randPower,
-            constant: cap.constMax * ratio * mix,
-            constPower: cap.constPower,
-            toughness: cap.toughness,
-            rankFloor: cap.rankFloor
-        })
-    })
-    CapMutatedSavingsJarCard(card)
-    return card
-}
-
-/**
- * @param {{terms: object[]}} card
- */
-function CapMutatedSavingsJarCard(card) {
-    let scale = 1
-    MutatedSavingsJarSamples.forEach(stats => {
-        let ev = 0
-        card.terms.forEach(term => ev += EvaluateMutatedSavingsJarTerm(term, stats, 0.5))
-        let best = Math.max(
-            0.5 * Math.pow(stats.rank, 1.5) + Math.max(stats.rank, 1),
-            stats.health / 40 + stats.health / 100,
-            0.5 * stats.armor * (1 + stats.toughness / 4) + stats.armor,
-            0.5 * stats.attack * 5 + stats.attack
-        )
-        if (ev > 0.9 * best && ev > 0) scale = Math.min(scale, 0.9 * best / ev)
-    })
-    if (scale < 1) {
-        card.terms.forEach(term => {
-            term.rand *= scale
-            term.constant *= scale
+    const pool = SavingsJarTerms.slice()
+    const picked = [pool.splice(Math.floor(Math.random() * pool.length), 1)[0]]
+    if (Math.random() >= 0.5) picked.push(pool[Math.floor(Math.random() * pool.length)])
+    return {
+        terms: picked.map(term => {
+            let ratio = (0.8 + Math.random() * 0.4) / picked.length
+            return {
+                stat: term.stat,
+                rand: term.rand * ratio,
+                randPower: term.randPower,
+                constant: term.constant * ratio,
+                constPower: term.constPower,
+                toughness: term.toughness,
+                rankFloor: term.rankFloor
+            }
         })
     }
 }
 
 /**
- * @param {object} term
- * @param {object} stats
- * @param {number} randValue
- * @returns {number}
- */
-function EvaluateMutatedSavingsJarTerm(term, stats, randValue) {
-    let stat = stats[term.stat] || 0
-    let randStat = Math.pow(stat, term.randPower)
-    let constStat = term.rankFloor ? Math.max(stat, 1) : Math.pow(stat, term.constPower)
-    let toughnessMul = term.toughness ? (1 + (stats.toughness || 0) / 4) : 1
-    return randValue * term.rand * toughnessMul * randStat + term.constant * constStat
-}
-
-/**
- * @param {{terms: object[]}} card
+ * @param {{terms: typeof SavingsJarTerms}} card
  * @returns {Internal.CompoundTag}
  */
 function MutatedSavingsJarCardToNbt(card) {
@@ -109,9 +57,10 @@ function MutatedSavingsJarCardToNbt(card) {
 
 /**
  * @param {Internal.CompoundTag} nbt
- * @returns {{terms: object[]}}
+ * @returns {{terms: typeof SavingsJarTerms}}
  */
 function MutatedSavingsJarCardFromNbt(nbt) {
+    /** @type {{terms: typeof SavingsJarTerms}} */
     let card = { terms: [] }
     let terms = nbt.getList('terms', 10)
     for (let i = 0; i < terms.size(); i++) {

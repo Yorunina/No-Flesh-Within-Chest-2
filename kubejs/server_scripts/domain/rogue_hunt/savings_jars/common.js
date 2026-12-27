@@ -1,7 +1,7 @@
 // priority: 800
 /**
  * @param {Internal.LivingEntity} entity
- * @param {string} attributeId
+ * @param {Internal.Attribute_} attributeId
  * @returns {number}
  */
 function GetSavingsJarAttributeValue(entity, attributeId) {
@@ -29,19 +29,23 @@ function GetSavingsJarStat(entity, stat) {
     }
 }
 
+const SavingsJarTerms = [
+    { stat: 'rank', rand: 1, randPower: 1.5, constant: 1, constPower: 1, toughness: false, rankFloor: true },
+    { stat: 'health', rand: 0.08, randPower: 0.75, constant: 0.08, constPower: 0.75, toughness: false, rankFloor: false },
+    { stat: 'armor', rand: 0.4, randPower: 1, constant: 0.7, constPower: 1, toughness: true, rankFloor: false },
+    { stat: 'attack', rand: 0.25, randPower: 1.5, constant: 0.25, constPower: 1, toughness: false, rankFloor: false }
+]
+
 /**
- * @param {Internal.LivingEntity} entity
+ * @param {typeof SavingsJarTerms[number]} term
+ * @param {Internal.Mob} mob
  * @param {number} rank
- * @returns {object}
  */
-function GetSavingsJarStatMap(entity, rank) {
-    return {
-        rank: rank,
-        health: GetSavingsJarStat(entity, 'health'),
-        armor: GetSavingsJarStat(entity, 'armor'),
-        toughness: GetSavingsJarStat(entity, 'toughness'),
-        attack: GetSavingsJarStat(entity, 'attack')
-    }
+function EvaluateSavingsJarTerm(term, mob, rank) {
+    const stat = term.stat == 'rank' ? rank : GetSavingsJarStat(mob, term.stat)
+    const base = term.rankFloor ? Math.max(stat, 1) : Math.pow(stat, term.constPower)
+    const factor = term.toughness ? 1 + GetSavingsJarStat(mob, 'toughness') / 4 : 1
+    return term.constant * base + Math.random() * term.rand * Math.pow(stat, term.randPower) * factor
 }
 
 /**
@@ -49,10 +53,11 @@ function GetSavingsJarStatMap(entity, rank) {
  * @param {function(Internal.Mob, Internal.ItemStack, number): number} compute
  */
 function RegistryHuntSavingsJar(id, compute) {
-    RegistryCuriosStrategy(new CuriosStrategyModel(id)
-        .addStrategy('hunt_jar', (data, mob, jar) => {
-            data.value = compute(mob, jar, data.rank)
-        }))
+    /** @type {(data: {rank: number, value: number}, mob: Internal.Mob, jar: Internal.ItemStack) => void} */
+    const settle = (data, mob, jar) => {
+        data.value = compute(mob, jar, data.rank)
+    }
+    RegistryCuriosStrategy(new CuriosStrategyModel(id).addStrategy('hunt_jar', settle, 0))
 }
 
 /**
@@ -67,32 +72,19 @@ function HuntJarValue(mob, jar, rank) {
     return data.value
 }
 
-RegistryHuntSavingsJar('kubejs:rank_savings_jar', (mob, jar, rank) => {
-    return Math.ceil(Math.random() * Math.pow(rank, 1.5) + Math.max(rank, 1))
-})
-
-RegistryHuntSavingsJar('kubejs:health_savings_jar', mob => {
-    const health = GetSavingsJarStat(mob, 'health')
-    return Math.random() * health / 20 + health / 100
-})
-
-RegistryHuntSavingsJar('kubejs:armor_savings_jar', mob => {
-    const armor = GetSavingsJarStat(mob, 'armor')
-    return Math.random() * armor * (1 + GetSavingsJarStat(mob, 'toughness') / 4) + armor
-})
-
-RegistryHuntSavingsJar('kubejs:attack_savings_jar', mob => {
-    const attack = GetSavingsJarStat(mob, 'attack')
-    return Math.random() * attack * 5 + attack
+SavingsJarTerms.forEach(term => {
+    RegistryHuntSavingsJar('kubejs:' + term.stat + '_savings_jar', (mob, jar, rank) => {
+        const value = EvaluateSavingsJarTerm(term, mob, rank)
+        return term.rankFloor ? Math.ceil(value) : value
+    })
 })
 
 RegistryHuntSavingsJar('kubejs:mutated_savings_jar', (mob, jar, rank) => {
     if (!jar.hasNBT()) return 0
     const card = MutatedSavingsJarCardFromNbt(jar.nbt.getCompound('savings_jar'))
-    const stats = GetSavingsJarStatMap(mob, rank)
     let value = 0
     card.terms.forEach(term => {
-        value += EvaluateMutatedSavingsJarTerm(term, stats, Math.random())
+        value += EvaluateSavingsJarTerm(term, mob, rank)
     })
     return value
 })
