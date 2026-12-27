@@ -123,6 +123,7 @@
   "recipe.mbd2.specimen_press/p02.detail.short": "Heavy Specimen + Simple Culture Medium",
   "item.kubejs.basic_necklace": "Basic Necklace",
   "item.kubejs.headhunter_necklace": "Tracker Pendant",
+  "hunt.kubejs.tip.wreck_wave": "    §6★§r Within 24 blocks of a shipwreck’s center, each wave can attract 1 more ordinary prey.",
   "hunt.kubejs.tip.tide": "Equip and hunt prey lured 160+ blocks from center.",
   "hunt.kubejs.tip.basic": "Crests give supplies. Find more necklaces at the guild.",
   "hunt.kubejs.tip.equip": "Equip in the hunting grounds to lock in this round.",
