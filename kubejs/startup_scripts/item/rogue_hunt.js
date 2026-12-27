@@ -16,11 +16,7 @@ function CreateRogueHuntPlayerData(level) {
         curiosCap.resolve().get().addPermanentSlotModifier('savings_jar', RogueHuntSavingsJarSlotUUID, 'RogueHuntSavingsJar', 1, $Operation.ADDITION)
     }
     // 只随新建的猎体保存；续局从原有身体读取，永不补发。
-    const pack = fake.getInventory()
-    pack.setItem(0, Item.of(/** @type {Special.Item} */ ('kubejs:undead_hunt_incense')))
-    pack.setItem(1, Item.of(/** @type {Special.Item} */ ('kubejs:rank_savings_jar')))
-    pack.setItem(2, Item.of('chestcavity:chest_opener'))
-    pack.setItem(3, Item.of(/** @type {Special.Item} */ ('kubejs:basic_necklace')))
+    fake.getInventory().setItem(0, Item.of('kubejs:hunt_starter_bag'))
     let playerData = fake.saveWithoutId(new $CompoundTag())
     playerData.putInt('playerGameType', 2)
     playerData.putInt('previousPlayerGameType', 0)
@@ -35,6 +31,11 @@ $ShellSelectionHooks.registerOption(RogueHuntEnterOption, 'menu.kubejs.rogue_hun
     RogueHuntEntry)
 
 StartupEvents.registry('item', event => {
+    event.create('kubejs:hunt_starter_bag')
+        .texture('kubejs:item/tools/hunt_starter_bag')
+        .maxStackSize(1)
+        .tooltip(Text.translatable('hunt.kubejs.tip.starter_bag').gray())
+
     for (let id of ['xp_necklace', 'basic_necklace', 'headhunter_necklace', 'anatomist_necklace', 'challenger_necklace']) {
         event.create('kubejs:' + id)
             .texture('kubejs:item/curios/' + id)
