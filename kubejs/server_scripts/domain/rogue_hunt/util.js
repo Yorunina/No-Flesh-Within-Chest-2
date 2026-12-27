@@ -79,8 +79,8 @@ function SpawnHuntWave(player, spec, pendant, tide, interval) {
     const issued = tide ? tide.getLong('delivered') : 0
     const leader = tide && pendant.route == 'headhunter' && issued % 3 == 2 &&
         tide.getLong('total') >= (issued + 1) * HuntTideNodeUnits
-    const site = HuntNearbySite(player, 24)
-    const shoal = (site == 'wreck' || site == 'wreck_b') && spec.count >= 4 && spec.count < 8
+    const site = String($HuntPavilion.huntSiteWithin(player.level, player.blockPosition(), 24))
+    const shoal = site == 'wreck' && spec.count >= 4 && spec.count < 8
     $HuntField.lure(player, tracker, interval, shoal ? spec.count + 1 : spec.count,
         () => {
             // 只有追加猎物成功入场，原接口才会推进 delivered。

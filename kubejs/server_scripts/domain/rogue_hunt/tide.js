@@ -18,18 +18,6 @@ const HuntTideEffects = {
 }
 
 /**
- * @param {Internal.ServerPlayer} player
- * @param {number} radius
- */
-function HuntNearbySite(player, radius) {
-    const address = String($HuntPavilion.huntAddress(player.level, player.blockPosition()))
-    if (!address) return ''
-    const parts = address.split(':')
-    const offset = parts[1].split(',').map(Number)
-    return offset[0] * offset[0] + offset[1] * offset[1] <= radius * radius ? parts[0] : ''
-}
-
-/**
  * @param {Internal.CompoundTag} tide
  * @param {string} route
  * @param {number} round
@@ -49,7 +37,7 @@ function HuntRoundFocus(tide, route, round) {
 function HuntRollRound(player, tide, route) {
     if (!tide.contains('routeSeed')) tide.putInt('routeSeed', Math.floor(Math.random() * 2147483647))
     const round = Math.floor(tide.getLong('total') / (HuntTideNodeUnits * 3))
-    const nearby = HuntNearbySite(player, 48)
+    const nearby = String($HuntPavilion.huntSiteWithin(player.level, player.blockPosition(), 48))
     const site = HuntTideSites[nearby] ? nearby : ''
     const types = HuntOrganCategories()
     const local = (HuntTideSites[site] || []).filter(type => types.indexOf(type) >= 0)
