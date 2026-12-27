@@ -10,28 +10,42 @@ function HuntIncenseArea() {
     return [Text.translatable('hunt.kubejs.incense.area.outer', String(rank))]
 }
 
-for (let kind of ['undead', 'nether', 'brood', 'pillager', 'vindicator', 'occult', 'wilden', 'construct']) {
-    let id = kind + '_hunt_incense'
+for (let incense of [
+    { kind: 'undead', interval: 30, rows: 1, wreck: true },
+    { kind: 'nether', interval: 45, rows: 2 },
+    { kind: 'brood', interval: 18, rows: 2 },
+    { kind: 'pillager', interval: 22, rows: 2, wreck: true },
+    { kind: 'vindicator', interval: 35, rows: 2 },
+    { kind: 'occult', interval: 40, rows: 4 },
+    { kind: 'wilden', interval: 25, rows: 2, wreck: true },
+    { kind: 'construct', interval: 50, rows: 1 }
+]) {
+    let id = incense.kind + '_hunt_incense'
     let key = 'tooltips.kubejs.' + id
     let tip = new MultiStateTooltip('kubejs:' + id)
         .addDefault(Text.translatable(key + '.default.1').gray())
         .addDefault(HuntIncenseArea)
         .setShiftDescription(Text.translatable('hunt.kubejs.incense.shift'))
-        .setShiftHoldingDescription(Text.translatable('hunt.kubejs.incense.hunt'))
-        .addShift(Text.translatable(key + '.shift.1'))
-        .addShift(Text.translatable(key + '.shift.2'))
-        .addShift(Text.translatable('hunt.kubejs.incense.shore'))
-        .addShift(Text.translatable('hunt.kubejs.incense.outer'))
+        .setShiftHoldingDescription(Text.translatable('hunt.kubejs.incense.hunt', String(incense.interval)))
         .setAltDescription(Text.translatable('hunt.kubejs.incense.alt'))
         .setAltHoldingDescription(Text.translatable('hunt.kubejs.incense.specimens'))
         .addAlt(Text.translatable('hunt.kubejs.incense.spawn'))
+        .addAlt(Text.empty())
         .addAlt(Text.translatable('hunt.kubejs.incense.swarm'))
+        .addAlt(Text.translatable('hunt.kubejs.incense.chain'))
         .addAlt(Text.translatable('hunt.kubejs.incense.heavy'))
         .addAlt(Text.translatable('hunt.kubejs.incense.scale'))
+        .addAlt(Text.empty())
         .addAlt(Text.translatable('hunt.kubejs.incense.press'))
 
-    if (['undead', 'pillager', 'wilden'].includes(kind)) {
-        tip.addShift(Text.translatable('hunt.kubejs.tip.wreck_wave'))
+    for (let i = 1; i <= incense.rows; i++) {
+        tip.addShift(Text.translatable(key + '.prey.' + i))
     }
+    tip.addShift(Text.translatable(key + '.growth'))
+        .addShift(Text.empty())
+        .addShift(Text.translatable('hunt.kubejs.incense.range'))
+        .addShift(Text.translatable('hunt.kubejs.incense.shore'))
+        .addShift(Text.translatable('hunt.kubejs.incense.outer'))
+    if (incense.wreck) tip.addShift(Text.translatable('hunt.kubejs.tip.wreck_wave'))
     ApplyMultiStateTooltip(tip)
 }
