@@ -79,5 +79,8 @@ for (let id of ['basic', 'headhunter', 'anatomist', 'challenger']) {
 }
 for (let id of ['swarm_specimen', 'heavy_specimen']) {
     ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:' + id)
-        .addDefault(Text.translatable('hunt.kubejs.tip.' + id).gray()))
+        .addDefault(Text.translatable('hunt.kubejs.tip.specimen_range'))
+        .addDefault(Text.translatable('hunt.kubejs.tip.' + id))
+        .addDefault(Text.translatable('hunt.kubejs.tip.' + id + '.rate'))
+        .addDefault(Text.translatable('hunt.kubejs.tip.specimen_use')))
 }
