@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "kubejs:limbo",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "kubejs:limbo/fin",
+  "size": 1,
+  "start_height": {
+    "absolute": -5
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "max_distance_from_center": 32,
+  "use_expansion_hack": false
+}

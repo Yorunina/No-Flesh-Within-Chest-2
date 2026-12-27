@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "kubejs:sealed_tomb",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 18,
+    "separation": 8,
+    "salt": 4112713,
+    "locate_offset": [
+      0,
+      0,
+      0
+    ]
+  }
+}

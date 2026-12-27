@@ -1,0 +1,7 @@
+{
+    "criteria": {
+        "call": {
+            "trigger": "minecraft:impossible"
+        }
+    }
+}

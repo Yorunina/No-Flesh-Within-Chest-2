@@ -1,4 +1,9 @@
 // priority: 900
+RegistryOrganTooltip(new MultiStateTooltip('kubejs:lingering_heart')
+    .addDefault(Text.translatable('tooltips.kubejs.lingering_heart.default.1').gray())
+    .addAlt(Text.translatable('tooltips.kubejs.lingering_heart.alt.1'))
+)
+
 RegistryOrganTooltip(new MultiStateTooltip('kubejs:tumor')
     .addDefault(Text.translatable('tooltips.kubejs.tumor.default.1').gray())
     .addAlt(Text.translatable('tooltips.kubejs.tumor.alt.1'))

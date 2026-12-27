@@ -1,3 +1,4 @@
 {
-    "type": "chestcavity:prevent_chest_cavity_replacement"
+    "type": "chestcavity:prevent_chest_cavity_replacement",
+    "hidden": true
 }

@@ -1,0 +1,5 @@
+{
+    "type": "astages:grant_stage",
+    "stages": ["buried_recipes"],
+    "hidden": true
+}

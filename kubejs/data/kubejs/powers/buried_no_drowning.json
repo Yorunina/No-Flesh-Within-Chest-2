@@ -1,3 +1,7 @@
 {
-    "type": "origins:water_breathing"
+    "type": "origins:water_breathing",
+    "condition": {
+        "type": "apoli:submerged_in",
+        "fluid": "minecraft:water"
+    }
 }

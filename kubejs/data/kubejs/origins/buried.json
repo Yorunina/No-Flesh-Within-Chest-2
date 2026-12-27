@@ -6,7 +6,8 @@
         "kubejs:buried_no_poison",
         "kubejs:buried_no_drowning",
         "kubejs:buried_soul_song",
-        "kubejs:buried_lock"
+        "kubejs:buried_lock",
+        "kubejs:buried_recipes"
     ],
     "icon": {
         "texture": "kubejs:textures/gui/origin/buried.png",
@@ -15,5 +16,11 @@
     "impact": 3,
     "order": 0,
     "name": "origin.kubejs.buried.name",
-    "description": "origin.kubejs.buried.description"
+    "description": "origin.kubejs.buried.description",
+    "upgrades": [
+        {
+            "condition": "kubejs:fourth_day",
+            "origin": "kubejs:reborn"
+        }
+    ]
 }

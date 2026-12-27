@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "kubejs:limbo/fin",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 4,
+    "separation": 2,
+    "salt": 4112841,
+    "exclusion_zone": {
+      "other_set": "kubejs:sealed_tomb",
+      "chunk_count": 2
+    }
+  }
+}

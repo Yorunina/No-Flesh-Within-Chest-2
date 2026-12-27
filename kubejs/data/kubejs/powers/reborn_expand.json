@@ -1,0 +1,8 @@
+{
+    "type": "chestcavity:init_chest_cavity",
+    "mode": "expand",
+    "from_inventory_type": "kubejs:dead_undead",
+    "inventory_type": "kubejs:reborn_undead",
+    "slot_map": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17],
+    "hidden": true
+}

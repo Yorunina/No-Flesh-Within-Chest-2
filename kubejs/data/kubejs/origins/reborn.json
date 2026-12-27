@@ -1,0 +1,14 @@
+{
+    "powers": [
+        "kubejs:buried_no_regen",
+        "kubejs:buried_no_hunger",
+        "kubejs:buried_no_poison",
+        "kubejs:buried_no_drowning",
+        "kubejs:buried_lock",
+        "kubejs:reborn_expand"
+    ],
+    "unchoosable": true,
+    "icon": {
+        "item": "kubejs:soul_cage"
+    }
+}

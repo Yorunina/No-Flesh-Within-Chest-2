@@ -1,0 +1,37 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.72,
+  "downfall": 0.0,
+  "spawn_costs": {},
+  "spawners": {},
+  "carvers": {},
+  "effects": {
+    "sky_color": 10990006,
+    "fog_color": 12832208,
+    "water_color": 5527386,
+    "water_fog_color": 2434602,
+    "particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.0015
+    },
+    "grass_color": 6515555,
+    "foliage_color": 5726045
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "kubejs:limbo/oak",
+      "kubejs:limbo/floor"
+    ]
+  ]
+}

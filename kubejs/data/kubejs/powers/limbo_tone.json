@@ -1,0 +1,9 @@
+{
+  "type": "apoli:shader",
+  "shader": "kubejs:shaders/post/limbo.json",
+  "condition": {
+    "type": "apoli:dimension",
+    "dimension": "infinity:limbo"
+  },
+  "hidden": true
+}
