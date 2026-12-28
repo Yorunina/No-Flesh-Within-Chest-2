@@ -11,14 +11,14 @@ function HuntIncenseArea() {
 }
 
 for (let incense of [
-    { kind: 'undead', interval: 30, rows: 1, wreck: true },
-    { kind: 'nether', interval: 45, rows: 2 },
-    { kind: 'brood', interval: 18, rows: 2 },
-    { kind: 'pillager', interval: 22, rows: 2, wreck: true },
-    { kind: 'vindicator', interval: 35, rows: 2 },
-    { kind: 'occult', interval: 40, rows: 4 },
-    { kind: 'wilden', interval: 25, rows: 2, wreck: true },
-    { kind: 'construct', interval: 50, rows: 1 }
+    { kind: 'undead', interval: 30, prey: 2, growth: 4, wreck: true },
+    { kind: 'nether', interval: 45, prey: 4, growth: 3 },
+    { kind: 'brood', interval: 18, prey: 3, growth: 3 },
+    { kind: 'pillager', interval: 22, prey: 4, growth: 2, wreck: true },
+    { kind: 'vindicator', interval: 35, prey: 4, growth: 3 },
+    { kind: 'occult', interval: 40, prey: 7, growth: 2 },
+    { kind: 'wilden', interval: 25, prey: 3, growth: 2, wreck: true },
+    { kind: 'construct', interval: 50, prey: 2, growth: 2 }
 ]) {
     let id = incense.kind + '_hunt_incense'
     let key = 'tooltips.kubejs.' + id
@@ -36,10 +36,13 @@ for (let incense of [
         .setCtrlDescription(Text.translatable('hunt.kubejs.incense.ctrl'))
         .setCtrlHoldingDescription(Text.translatable('hunt.kubejs.incense.ctrl_holding'))
         .addCtrl(Text.translatable('hunt.kubejs.incense.rank'))
-        .addCtrl(Text.translatable(key + '.growth'))
+        .addCtrl(Text.translatable('hunt.kubejs.incense.growth'))
 
-    for (let i = 1; i <= incense.rows; i++) {
+    for (let i = 1; i <= incense.prey; i++) {
         tip.addShift(Text.translatable(key + '.prey.' + i))
+    }
+    for (let i = 1; i <= incense.growth; i++) {
+        tip.addCtrl(Text.translatable(key + '.growth.' + i))
     }
     if (incense.wreck) tip.addAlt(Text.translatable('hunt.kubejs.tip.wreck_wave'))
     ApplyMultiStateTooltip(tip)
