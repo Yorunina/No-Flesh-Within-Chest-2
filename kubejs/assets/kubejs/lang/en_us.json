@@ -229,7 +229,7 @@
     "tooltips.kubejs.overlay.kubejs:machine.6": " (6) Health below 1 becomes 1",
     "tooltips.kubejs.overlay.kubejs:nether.3": " (3) Immune to Wither",
     "tooltips.kubejs.overlay.kubejs:nether.6": " (6) Immune to Slowness",
-    "tooltips.kubejs.overlay.kubejs:ender.6": " (6) Attack Dodge +30",
+    "tooltips.kubejs.overlay.kubejs:ender.6": " (6) Attack Dodge +15",
     "tooltips.kubejs.overlay.kubejs:food.3": " (3) Eating food grants Sustenance for 30 seconds",
     "tooltips.kubejs.overlay.kubejs:food.6": " (6) Eating food grants Farmer's Blessing for 30 seconds",
     "tooltips.kubejs.overlay.kubejs:plant.3": " (3) Each Photosynthesis point grants 3% attack",

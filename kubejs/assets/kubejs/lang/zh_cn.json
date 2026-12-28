@@ -229,7 +229,7 @@
     "tooltips.kubejs.overlay.kubejs:machine.6": "（6）健康若低于1则设为1",
     "tooltips.kubejs.overlay.kubejs:nether.3": "（3）玩家不再受凋零效果影响",
     "tooltips.kubejs.overlay.kubejs:nether.6": "（6）玩家不再受缓慢效果影响",
-    "tooltips.kubejs.overlay.kubejs:ender.6": "（6）攻击闪避 +30",
+    "tooltips.kubejs.overlay.kubejs:ender.6": "（6）攻击闪避 +15",
     "tooltips.kubejs.overlay.kubejs:food.3": "（3）食用食物时会获得半分钟美餐效果",
     "tooltips.kubejs.overlay.kubejs:food.6": "（6）食用食物时会获得半分钟农夫的祝福效果",
     "tooltips.kubejs.overlay.kubejs:plant.3": "（3）每点光合作用会额外提供3%攻击力",

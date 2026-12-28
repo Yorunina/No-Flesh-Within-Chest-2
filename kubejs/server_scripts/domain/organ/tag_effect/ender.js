@@ -9,7 +9,7 @@
 function EnderChestCavityUpdate(customData, event, tagId, count) {
     if (count < 6) return
     const chestCavity = event.chestCavity
-    chestCavity.setOrganScore('kubejs:attack_dodge', chestCavity.getOrganScore('kubejs:attack_dodge') + 30)
+    chestCavity.setOrganScore('kubejs:attack_dodge', chestCavity.getOrganScore('kubejs:attack_dodge') + 15)
 }
 
 RegistryTagStrategy(

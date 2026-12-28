@@ -17,7 +17,7 @@ function AttackDodgeUpdateOrganScore(event) {
             AttackDodgeDodgeChanceUpUUID,
             AttackDodgeDodgeChanceUpIdentifier,
             organScoreValue / 100 * 3,
-            $Operation.MULTIPLY_BASE)
+            $Operation.ADDITION)
     )
 }
 
