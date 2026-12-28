@@ -14,9 +14,9 @@ function DogTailEntityTick(customData, event, organItem, organIndex, slotType) {
     const entity = event.entity
     const level = event.level
     if (entity.age % 200 != 0) return
-    let tamedLivingList = GetTamedEntityWithinRadius(level, entity, 16)
+    const tamedLivingList = EntityQuery.tamed(level, entity, 16)
 
-    if (tamedLivingList.length <= 0) return
+    if (tamedLivingList.isEmpty()) return
     tamedLivingList.forEach(pTarget => {
         pTarget.potionEffects.add('minecraft:regeneration', 20 * 30, 0, false, false)
     })

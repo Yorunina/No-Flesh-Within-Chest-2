@@ -25,10 +25,7 @@ function NewPickItemForPlayerGoal(entity) {
             if (!mob.owner || !mob.owner.isPlayer()) return
             const level = mob.level
             const pos = mob.position()
-            /** @type {Internal.ItemEntity} */
-            let targetItemEntity = GetNearestEntityVec3d(level, pos, 16, (level, entity) => {
-                if (entity instanceof $ItemEntity) return true
-            })
+            const targetItemEntity = EntityQuery.nearestItem(level, pos, 16)
             if (!targetItemEntity) return
             let targetPos = targetItemEntity.position()
             if (mob.position().distanceTo(targetPos) <= 2) {
@@ -37,7 +34,7 @@ function NewPickItemForPlayerGoal(entity) {
                 level.playSound(null, targetPos.x(), targetPos.y(), targetPos.z(), 'entity.item.pickup', mob.getSoundSource(), 1, 1)
                 targetItemEntity.discard()
             } else {
-                NavigateWithDegradeVec3d(mob, targetPos, 1.0)
+                NavigateWithDegrade(mob, targetPos, 1.0)
             }
         },
     )

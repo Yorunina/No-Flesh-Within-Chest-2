@@ -18,8 +18,7 @@ function ExplosionCavityKeyActive(customData, event, organItem, organIndex, slot
     let playerPos = player.position()
     if (fireTick <= 200) return
     let damageAmount = Math.floor(fireTick / 20)
-    /**@type {Internal.LivingEntity[]} */
-    let entityList = GetLivingWithinRadiusVec3d(level, playerPos, 5, (plevel, pEntity) => !pEntity.equals(player))
+    const entityList = EntityQuery.livingExcept(level, playerPos, 5, player)
     let damageSource = level.damageSources().explosion(player, player)
     entityList.forEach(pEntity => pEntity.attack(damageSource, damageAmount))
     level.createExplosion(playerPos.x(), playerPos.y(), playerPos.z()).explode()

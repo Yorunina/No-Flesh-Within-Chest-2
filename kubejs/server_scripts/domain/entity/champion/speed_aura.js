@@ -8,8 +8,7 @@
  */
 function ChampionSpeedAuraEntityTick(customData, event, championKey, championLevel) {
     const entity = event.entity
-    ApplyAuraEffect(entity, 16,
-        (mob) => !mob.isPlayer() && mob.isMonster() && mob.isAlive(),
+    UpdateAuraTargets(entity, EntityQuery.monsters(entity.level, entity, 16),
         (mob) => mob.potionEffects.add('minecraft:speed', 40, championLevel, false, false),
         null,
         'auraMobsSpeed'

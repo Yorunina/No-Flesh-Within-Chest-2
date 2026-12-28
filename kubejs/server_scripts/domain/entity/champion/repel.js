@@ -13,10 +13,10 @@ function ChampionRepelEntityTick(customData, event, championKey, championLevel) 
 
     const entityPos = entity.position()
     const strength = 1.5
-    const players = GetLivingWithinRadiusVec3d(level, entityPos, 16, (pLevel, pMob) => pMob.isPlayer())
+    const players = EntityQuery.players(level, entityPos, 16)
     players.forEach(player => {
-        let dir = Vec3dNormalize(player.position().subtract(entityPos))
-        player.setDeltaMovement(dir.x() * strength, dir.y() * strength + 0.4, dir.z() * strength)
+        const motion = MAAPos.normalize(player.position().subtract(entityPos)).scale(strength)
+        player.setDeltaMovement(motion.add(0, 0.4, 0))
     })
 }
 

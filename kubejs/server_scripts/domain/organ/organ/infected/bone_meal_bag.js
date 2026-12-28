@@ -34,7 +34,7 @@ function BoneMealBagKeyActive(customData, event, organItem, organIndex, slotType
     if (!gunpowderItem.is('minecraft:bone_meal')) return
     let boneMealCount = gunpowderItem.getCount()
     /**@type {Internal.LivingEntity[]} */
-    let entityList = GetLivingWithinRadiusVec3d(level, playerPos, 5, (plevel, pEntity) => true)
+    let entityList = EntityQuery.living(level, playerPos, 5)
     entityList.forEach(pEntity => pEntity.potionEffects.add('minecraft:blindness', 20 * boneMealCount, 0, false, true))
     RemoveBundleItem(organItem, 0, boneMealCount)
     level.createExplosion(playerPos.x(), playerPos.y(), playerPos.z()).explode()

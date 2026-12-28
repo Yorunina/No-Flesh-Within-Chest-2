@@ -15,10 +15,10 @@ function ProwlerRotatingShaftEntityBeHurt(customData, event, organItem, organInd
     if (!entity.isPlayer()) return
     if (event.amount <= 1) return
     const level = entity.level
-    let tamedLivingList = GetTamedEntityWithinRadius(level, entity, 16)
+    const tamedLivingList = EntityQuery.tamed(level, entity, 16)
 
-    if (tamedLivingList.length <= 0) return
-    let sharedAmount = event.amount / (tamedLivingList.length + 1)
+    if (tamedLivingList.isEmpty()) return
+    let sharedAmount = event.amount / (tamedLivingList.size() + 1)
 
     for (let target of tamedLivingList) {
         if (target.invulnerableTime > 0) continue

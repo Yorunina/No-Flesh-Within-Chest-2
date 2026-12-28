@@ -33,7 +33,7 @@ function ExplosionBagKeyActive(customData, event, organItem, organIndex, slotTyp
     if (!gunpowderItem.is('minecraft:gunpowder')) return
     let gunpowderCount = gunpowderItem.getCount()
     /**@type {Internal.LivingEntity[]} */
-    let entityList = GetLivingWithinRadiusVec3d(level, playerPos, 5, (plevel, pEntity) => true)
+    let entityList = EntityQuery.living(level, playerPos, 5)
     let damageSource = level.damageSources().explosion(player, null)
     entityList.forEach(pEntity => pEntity.attack(damageSource, gunpowderCount))
     RemoveBundleItem(organItem, 0, gunpowderCount)

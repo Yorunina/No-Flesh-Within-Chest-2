@@ -13,10 +13,10 @@ function ChampionPullEntityTick(customData, event, championKey, championLevel) {
 
     const entityPos = entity.position()
     const strength = 1.5
-    const players = GetLivingWithinRadiusVec3d(level, entityPos, 16, (pLevel, pMob) => pMob.isPlayer())
+    const players = EntityQuery.players(level, entityPos, 16)
     players.forEach(player => {
-        let dir = Vec3dNormalize(entityPos.subtract(player.position()))
-        player.setDeltaMovement(dir.x() * strength, dir.y() * strength, dir.z() * strength)
+        const motion = MAAPos.normalize(entityPos.subtract(player.position())).scale(strength)
+        player.setDeltaMovement(motion)
     })
 }
 

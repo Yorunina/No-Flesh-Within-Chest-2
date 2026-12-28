@@ -19,12 +19,7 @@ function SpreadCloudPlatform(level, center) {
             if (level.isOutsideBuildHeight(pos) || pos.x < border.getMinX() || pos.x + 1 > border.getMaxX()
                 || pos.z < border.getMinZ() || pos.z + 1 > border.getMaxZ()
                 || !level.hasChunkAt(pos) || !level.isEmptyBlock(pos)) continue
-            let bounds = AABB.of(pos.x, pos.y, pos.z, pos.x + 1, pos.y + 1, pos.z + 1)
-            let occupied = false
-            level.getEntitiesWithin(bounds).forEach(entity => {
-                if (entity.isLiving() && !entity.isSpectator()) occupied = true
-            })
-            if (occupied || !level.setBlockAndUpdate(pos, cloud)) continue
+            if (!level.getEntitiesOfClass($LivingEntity, AABB.ofBlock(pos)).isEmpty() || !level.setBlockAndUpdate(pos, cloud)) continue
             let be = level.getBlockEntity(pos)
             be.data.putLong('expires', expires)
             be.setChanged()
@@ -45,12 +40,16 @@ function CloudPuffTarget(entity, start, end) {
     const area = AABB.of(start.x(), start.y(), start.z(), end.x(), end.y(), end.z()).inflate(0.25)
     let nearest = null
     let distance = Infinity
-    entity.level.getEntitiesWithin(area).forEach(target => {
-        if (target == entity || !target.isLiving() || !target.isAlive() || target.isSpectator()) return
+    entity.level.getEntitiesOfClass($LivingEntity, area).forEach(target => {
+        if (target == entity || !target.isAlive()) return
         let bounds = target.getBoundingBox().inflate(0.2)
-        let hit = bounds.clip(start, end)
-        if (!hit.isPresent() && !bounds.contains(start)) return
-        let d = bounds.contains(start) ? 0 : start.distanceTo(hit.get())
+        if (distance == 0) return
+        let d = 0
+        if (!bounds.contains(start)) {
+            let hit = bounds.clip(start, end)
+            if (!hit.isPresent()) return
+            d = start.distanceTo(hit.get())
+        }
         if (d < distance) {
             nearest = target
             distance = d

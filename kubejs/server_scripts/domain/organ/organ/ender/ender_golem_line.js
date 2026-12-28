@@ -17,10 +17,7 @@ function EnderGolemLineKeyActive(customData, event, organItem, organIndex, slotT
     const chestCavity = player.getChestCavityInstance()
     const strengthScore = chestCavity.getOrganScoreOrDefault('chestcavity:strength', 0)
     let playerPos = player.position()
-    let entityList = GetLivingWithinRadiusVec3d(level, playerPos, 32, (level, entity) => {
-        return !entity.equals(player)
-    })
-    entityList.forEach(entity => {
+    EntityQuery.livingExcept(level, playerPos, 32, player).forEach(entity => {
         let entityPos = entity.position()
         let diff = playerPos.subtract(entityPos)
         entity.setDeltaMovement(Vec3dNormalize(diff).scale(strengthScore))

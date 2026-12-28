@@ -14,7 +14,7 @@ function WolfFangKeyActive(customData, event, organItem, organIndex, slotType) {
     const player = event.player
     const level = event.level
     let target = player.lastHurtMob
-    let tamedLivingList = GetTamedEntityWithinRadius(level, player, 16)
+    const tamedLivingList = EntityQuery.tamed(level, player, 16)
     tamedLivingList.forEach(pEntity => {
         if (pEntity instanceof $PathfinderMob) {
             pEntity.setTarget(target)

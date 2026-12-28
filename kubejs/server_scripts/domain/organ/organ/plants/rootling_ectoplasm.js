@@ -19,12 +19,13 @@ function RootlingEctoplasmEntityTick(customData, event, organItem, organIndex, s
     const hasHarvester = query.hasItem('kubejs:tentacles_harvester', true, null)
     const keepGrowth = hasHarvester && query.hasItem('kubejs:whirlisprig_star_gem', true, null)
     const radius = 4
-    const entityPos = entity.position()
+    const pos = MAAPos.xyz(entity)
+    const center = new BlockPos(Math.floor(pos.x), Math.ceil(pos.y), Math.floor(pos.z))
 
     for (let l = 0; l <= radius; ++l) {
         for (let i = 0; i <= l; i = i > 0 ? -i : 1 - i) {
             for (let j = i < l && i > -l ? l : 0; j <= l; j = j > 0 ? -j : 1 - j) {
-                let targetBlockPos = new BlockPos(Math.floor(entityPos.x() + i), Math.ceil(entityPos.y()), Math.floor(entityPos.z() + j))
+                let targetBlockPos = center.offset(i, 0, j)
                 if (!level.hasChunkAt(targetBlockPos)) continue
                 let targetBlockState = level.getBlockState(targetBlockPos)
                 let targetBlock = targetBlockState.block
@@ -32,37 +33,25 @@ function RootlingEctoplasmEntityTick(customData, event, organItem, organIndex, s
 
                 if (!hasHarvester) continue
 
+                let age = null
                 if (targetBlockState.hasProperty(BlockProperties.AGE_2) && targetBlockState.getValue(BlockProperties.AGE_2).intValue() == 2) {
-                    let lootContext = new $LootParamsBuilder(level)
-                        .withParameter($LootContextParams.ORIGIN, new Vec3d(targetBlockPos.getX(), targetBlockPos.getY(), targetBlockPos.getZ()))
-                        .withParameter($LootContextParams.BLOCK_STATE, targetBlockState)
-                        .withParameter($LootContextParams.THIS_ENTITY, entity)
-                        .withParameter($LootContextParams.TOOL, entity.getMainHandItem())
-                    targetBlockState.getDrops(lootContext).forEach(pItem => {
-                        $Containers.dropItemStack(level, targetBlockPos.getX(), targetBlockPos.getY(), targetBlockPos.getZ(), pItem)
-                    })
-                    level.spawnParticles('minecraft:glow', true, targetBlockPos.x + 0.2, targetBlockPos.y + 0.3, targetBlockPos.z - 0.4, 0, 0.1, 0, 2, 0)
-                    level.spawnParticles('minecraft:glow', true, targetBlockPos.x + 0.1, targetBlockPos.y + 0.2, targetBlockPos.z + 0.3, 0, 0.1, 0, 2, 0)
-                    if (!keepGrowth) {
-                        targetBlockState = targetBlockState.setValue(BlockProperties.AGE_2, Int2Integer(0))
-                        level.setBlockAndUpdate(targetBlockPos, targetBlockState)
-                    }
-                    continue
+                    age = BlockProperties.AGE_2
+                } else if (targetBlockState.hasProperty(BlockProperties.AGE_7) && targetBlockState.getValue(BlockProperties.AGE_7).intValue() == 7 && !(targetBlock instanceof $StemGrownBlock)) {
+                    age = BlockProperties.AGE_7
                 }
-
-                if (targetBlockState.hasProperty(BlockProperties.AGE_7) && targetBlockState.getValue(BlockProperties.AGE_7).intValue() == 7 && !(targetBlock instanceof $StemGrownBlock)) {
+                if (age) {
                     let lootContext = new $LootParamsBuilder(level)
-                        .withParameter($LootContextParams.ORIGIN, new Vec3d(targetBlockPos.getX(), targetBlockPos.getY(), targetBlockPos.getZ()))
+                        .withParameter($LootContextParams.ORIGIN, MAAPos.vec(targetBlockPos))
                         .withParameter($LootContextParams.BLOCK_STATE, targetBlockState)
                         .withParameter($LootContextParams.THIS_ENTITY, entity)
                         .withParameter($LootContextParams.TOOL, entity.getMainHandItem())
                     targetBlockState.getDrops(lootContext).forEach(pItem => {
-                        $Containers.dropItemStack(level, targetBlockPos.getX(), targetBlockPos.getY(), targetBlockPos.getZ(), pItem)
+                        $Containers.dropItemStack(level, targetBlockPos.x, targetBlockPos.y, targetBlockPos.z, pItem)
                     })
                     level.spawnParticles('minecraft:glow', true, targetBlockPos.x + 0.2, targetBlockPos.y + 0.3, targetBlockPos.z - 0.4, 0, 0.1, 0, 2, 0)
                     level.spawnParticles('minecraft:glow', true, targetBlockPos.x + 0.1, targetBlockPos.y + 0.2, targetBlockPos.z + 0.3, 0, 0.1, 0, 2, 0)
                     if (!keepGrowth) {
-                        targetBlockState = targetBlockState.setValue(BlockProperties.AGE_7, Int2Integer(0))
+                        targetBlockState = targetBlockState.setValue(age, Int2Integer(0))
                         level.setBlockAndUpdate(targetBlockPos, targetBlockState)
                     }
                     continue
@@ -73,7 +62,7 @@ function RootlingEctoplasmEntityTick(customData, event, organItem, organIndex, s
                     if (!pBlockEntity.canBeHarvested()) continue
 
                     pBlockEntity.getHarvestProducts(pItem => {
-                        $Containers.dropItemStack(level, targetBlockPos.getX(), targetBlockPos.getY(), targetBlockPos.getZ(), pItem)
+                        $Containers.dropItemStack(level, targetBlockPos.x, targetBlockPos.y, targetBlockPos.z, pItem)
                     })
                     level.spawnParticles('minecraft:glow', true, targetBlockPos.x + 0.2, targetBlockPos.y + 0.3, targetBlockPos.z - 0.4, 0, 0.1, 0, 2, 0)
                     level.spawnParticles('minecraft:glow', true, targetBlockPos.x + 0.1, targetBlockPos.y + 0.2, targetBlockPos.z + 0.3, 0, 0.1, 0, 2, 0)

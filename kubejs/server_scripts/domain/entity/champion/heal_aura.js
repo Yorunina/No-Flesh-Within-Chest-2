@@ -9,10 +9,7 @@ function ChampionHealAuraEntityTick(customData, event, championKey, championLeve
     const entity = event.entity
 
     if (entity.age % 200 == 0) {
-        let nearByMobs = GetLivingWithinRadiusVec3d(entity.level, entity.position(), 16,
-            (pLevel, pMob) => !pMob.isPlayer() && pMob.isMonster() && pMob.isAlive()
-        )
-        nearByMobs.forEach(pMob => {
+        EntityQuery.monsters(entity.level, entity, 16).forEach(pMob => {
             pMob.heal(championLevel * pMob.maxHealth * 0.05)
             entity.level.spawnParticles($ParticleTypes.HEART, true, pMob.x, pMob.y + 1, pMob.z, 0.3, 0.3, 0.3, 5, 0.1)
         })

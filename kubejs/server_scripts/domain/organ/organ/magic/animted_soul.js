@@ -14,10 +14,7 @@ function AnimtedSoulKeyActive(customData, event, organItem, organIndex, slotType
     const player = event.player
     const level = event.level
     let playerPos = player.blockPosition()
-    /**@type {Internal.LivingEntity[]} */
-    let playerList = GetLivingWithinRadius(level, playerPos, 10, (level, entity) => {
-        return entity.isPlayer()
-    })
+    const playerList = EntityQuery.players(level, playerPos, 10)
     let playerUuid = player.getUuid()
     let target = player.lastHurtMob
     playerList.forEach(entity => {

@@ -137,28 +137,23 @@ function AddIfNotExist(arr, item) {
     }
 }
 
-/**
- * @param {Vec3i} vec3i 
- * @returns {BlockPos}
- */
-function ConvertVec3i2BlockPos(vec3i) {
-    return new BlockPos(vec3i.x, vec3i.y, vec3i.z)
+/** @param {Vec3i | Vec3d | BlockPos} pos */
+function ConvertVec3i2BlockPos(pos) {
+    return MAAPos.block(pos)
 }
 
 /**
- * @param {vec3d} vec3d 
- * @returns {BlockPos}
+ * 兼容旧版：负小数向零截断。需要所在方块时请使用 MAAPos.block(pos)。
+ * @param {Vec3d | BlockPos} pos
  */
-function ConvertVec3d2BlockPos(vec3d) {
-    return new BlockPos(vec3d.x(), vec3d.y(), vec3d.z())
+function ConvertVec3d2BlockPos(pos) {
+    let point = MAAPos.xyz(pos)
+    return new BlockPos(point.x, point.y, point.z)
 }
 
-/**
- * @param {BlockPos} blockPos 
- * @returns {Vec3d}
- */
-function ConvertBlockPos2Vec3d(blockPos) {
-    return new Vec3d(blockPos.x, blockPos.y, blockPos.z)
+/** @param {Vec3d | BlockPos} pos */
+function ConvertBlockPos2Vec3d(pos) {
+    return MAAPos.vec(pos)
 }
 
 
@@ -220,24 +215,23 @@ function NormalRandom(mean, sigma) {
 
 /**
  * Vec3d normalize替代方法
- * @param {Internal.Vec3d} vec3d 
- * @returns {Internal.Vec3d}
+ * @param {Vec3d | BlockPos} vec3d
+ * @returns {Vec3d}
  */
 function Vec3dNormalize(vec3d) {
-    let i = Math.sqrt(vec3d.x() * vec3d.x() + vec3d.y() * vec3d.y() + vec3d.z() * vec3d.z())
-    return i < 1.0E-4 ? Vec3d.ZERO : new Vec3d(vec3d.x() / i, vec3d.y() / i, vec3d.z() / i)
+    return MAAPos.normalize(vec3d)
 }
 
 /**
  * Vec3d multiply替代方法
- * @param {Internal.Vec3d} vec3d 
+ * @param {Vec3d | BlockPos} vec3d
  * @param {number} pFactorX 
  * @param {number} pFactorY 
  * @param {number} pFactorZ 
- * @returns {Internal.Vec3d}
+ * @returns {Vec3d}
  */
 function Vec3dMultiply(vec3d, pFactorX, pFactorY, pFactorZ) {
-    return new Vec3d(vec3d.x() * pFactorX, vec3d.y() * pFactorY, vec3d.z() * pFactorZ)
+    return MAAPos.multiply(vec3d, pFactorX, pFactorY, pFactorZ)
 }
 
 /**

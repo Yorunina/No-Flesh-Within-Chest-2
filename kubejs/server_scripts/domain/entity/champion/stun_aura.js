@@ -12,7 +12,7 @@ function ChampionStunAuraEntityTick(customData, event, championKey, championLeve
     if (entity.age % interval != 0) return
 
     const entityPos = entity.position()
-    const players = GetLivingWithinRadiusVec3d(level, entityPos, 16, (pLevel, pMob) => pMob.isPlayer())
+    const players = EntityQuery.players(level, entityPos, 16)
     players.forEach(player => {
         player.potionEffects.add('cataclysm:stun', 60, 0, false, false)
     })

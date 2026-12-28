@@ -46,10 +46,10 @@ function FrostBulwarkItemCooldownStarted(customData, event) {
         break
     }
     if (!shield) return
-    let targets = GetLivingWithinRadiusVec3d(player.level, player.position(),
-        shield.getItem().getEffectEfficiency(shield, 'kubejs:frost_bulwark'),
-        (level, entity) => !entity.isPlayer() && entity.isMonster() && !entity.isPassenger() && !entity.isSpectator())
-    targets.forEach(target => FrostBulwarkFreeze(target))
+    const radius = shield.getItem().getEffectEfficiency(shield, 'kubejs:frost_bulwark')
+    EntityQuery.monsters(player.level, player, radius).forEach(target => {
+        if (!target.isPassenger()) FrostBulwarkFreeze(target)
+    })
 }
 
 RegistryTetraEffectStrategy(

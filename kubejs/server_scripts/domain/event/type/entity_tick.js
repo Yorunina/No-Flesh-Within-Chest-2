@@ -13,11 +13,3 @@ ChestCavityEvents.openedEntityTick(event => {
     OrganEntityTickEvent.run(entity, customData, [event])
     PhotosynthesisEntityTick(event)
 })
-
-// 实际EntityTick事件
-NativeEvents.onEvent($LivingTickEvent, /**@param {Internal.LivingEvent$LivingTickEvent} event **/event => {
-    const entity = event.entity
-    if (!entity || entity.age % 20 != 0) return
-    let customData = {}
-    ChampionEntityTickEvent.run(entity, customData, [event])
-})

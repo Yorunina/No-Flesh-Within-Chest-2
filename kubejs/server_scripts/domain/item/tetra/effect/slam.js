@@ -89,9 +89,8 @@ function SlamItemHurtEnemy(customData, event, effectSource) {
     level.playSound(null, target.getX(), target.getY(), target.getZ(),
         'minecraft:entity.zombie.attack_iron_door', target.getSoundSource(), 1, 1)
 
-    let victims = GetLivingWithinRadiusVec3d(level, center, effectSource.efficiency,
-        (lvl, e) => e != target && e != player)
-    if (victims.length == 0) return
+    let victims = EntityQuery.livingExcept(level, center, effectSource.efficiency, player, target)
+    if (victims.isEmpty()) return
 
     SlamDealSplash(player, victims, splashAmount)
 }
@@ -126,9 +125,8 @@ function SlamBlockLeftClicked(customData, event, effectSource) {
     stack.getItem().applyDamage(1, stack, player)
 
     let center = new $Vec3(cx, cy, cz)
-    let victims = GetLivingWithinRadiusVec3d(level, center, slamEff,
-        (lvl, e) => e != player)
-    if (victims.length == 0) return
+    let victims = EntityQuery.livingExcept(level, center, slamEff, player)
+    if (victims.isEmpty()) return
 
     SlamDealSplash(player, victims, splash)
 }

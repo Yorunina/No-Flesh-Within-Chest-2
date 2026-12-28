@@ -15,11 +15,7 @@ function RatEarEntityTick(customData, event, organItem, organIndex, slotType) {
     const entity = event.entity
     const level = event.level
     const blockPos = entity.blockPosition()
-    /**@type {Internal.LivingEntity[]} */
-    let nearEntities = GetLivingWithinRadius(level, blockPos, 16, (pLevel, pEntity) => {
-        return !pEntity.isPlayer() && pEntity.isAlive()
-    })
-    nearEntities.forEach(pEntity => {
+    EntityQuery.nonPlayers(level, blockPos, 16).forEach(pEntity => {
         pEntity.potionEffects.add('minecraft:glowing', 20 * 12, 0, false, false)
     })
 }

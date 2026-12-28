@@ -8,8 +8,8 @@ const ChampionDamageAuraAttackUpIdentifier = 'ChampionDamageAuraAttackUp'
  * @param {number} championLevel
  */
 function ChampionDamageAuraEntityTick(customData, event, championKey, championLevel) {
-    ApplyAuraEffect(event.entity, 16,
-        (mob) => !mob.isPlayer() && mob.isMonster() && mob.isAlive(),
+    const entity = event.entity
+    UpdateAuraTargets(entity, EntityQuery.monsters(entity.level, entity, 16),
         (mob) => {
             let attribute = mob.getAttribute('minecraft:generic.attack_damage')
             if (!attribute) return

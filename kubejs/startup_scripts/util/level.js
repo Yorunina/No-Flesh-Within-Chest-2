@@ -2,11 +2,12 @@
 /**
  * 
  * @param {Internal.Level} level 
- * @param {Vec3d} start 
+ * @param {BlockPos | Vec3d} origin
  * @param {number} maxSteps 
  * @returns {number}
  */
-function GetGroundLevel(level, start, maxSteps) {
+function GetGroundLevel(level, origin, maxSteps) {
+    let start = MAAPos.vec(origin)
     if (!level.getBlockState(BlockPos.containing(start)).isAir()) {
         for (let i = 0; i < maxSteps; i++) {
             start = start.add(0, 1, 0)

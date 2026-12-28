@@ -26,12 +26,13 @@ function SeekingArrowTick(arrow) {
         /**@type {Internal.Entity} */
         let closest = null
         let closestDistance = Number.MAX_VALUE
+        const arrowPos = arrow.position()
 
         candidates.forEach(candidate => {
             if (candidate == arrow || !candidate.isAlive()) return
             if (owner != null && (candidate == owner || ISSDamageSources.isFriendlyFireBetween(candidate, owner))) return
 
-            let distance = candidate.position().distanceTo(arrow.position())
+            let distance = candidate.position().distanceTo(arrowPos)
             if (distance < closestDistance) {
                 closest = candidate
                 closestDistance = distance

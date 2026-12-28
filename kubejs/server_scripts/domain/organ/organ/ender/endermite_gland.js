@@ -13,15 +13,10 @@ RegistryOrgan('kubejs:endermite_gland').setRank(3)
 function EndermiteGlandEntityTick(customData, event, organItem, organIndex, slotType) {
     const entity = event.entity
     const level = event.level
-    /**@type {Internal.PathfinderMob} */
-    let entities = GetLivingWithinRadiusVec3d(level, entity.position(), 16, (pLevel, pEntity) => {
-        if (!(pEntity instanceof $PathfinderMob)) return false
-        if (!pEntity.isMonster()) return false
-        if (pEntity.getTarget() && pEntity.getTarget().equals(entity)) return false
-        return true
-    })
-    entities.forEach((pEntity) => {
-        pEntity.setTarget(entity)
+    EntityQuery.monsters(level, entity, 16).forEach(mob => {
+        if (!(mob instanceof $PathfinderMob)) return
+        const target = mob.getTarget()
+        if (!target || !target.equals(entity)) mob.setTarget(entity)
     })
 }
 

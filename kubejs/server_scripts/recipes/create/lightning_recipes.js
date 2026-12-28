@@ -3,7 +3,7 @@ EntityEvents.spawned('minecraft:lightning_bolt', event => {
    const entity = event.entity
    const level = event.level
    const pos = entity.blockPosition()
-   let nearbyItemEntities = GetItemEntityWithinRadius(level, pos, 3, () => true)
+   let nearbyItemEntities = EntityQuery.items(level, pos, 3)
    let brassIngotCount = 0
    let amethystShardCount = 0
    nearbyItemEntities.forEach(itemEntity => {

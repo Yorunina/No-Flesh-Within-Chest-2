@@ -42,12 +42,11 @@ function GetChunkStructureResourceKeys(level, chunkPos) {
 /**
  * 获取某维度的某坐标对应的Chunk信息
  * @param {Internal.Level} level
- * @param {BlockPos} pos
+ * @param {BlockPos | Vec3d} pos
  * @returns {Internal.LevelChunk}
  */
 function GetChunkAccess(level, pos) {
-    let chunkAccess = level.getChunkAt(pos)
-    return chunkAccess
+    return level.getChunkAt(MAAPos.block(pos))
 }
 
 
@@ -55,11 +54,12 @@ function GetChunkAccess(level, pos) {
 /**
  * @param {Internal.Level} level 
  * @param {Object<string, Internal.ChunkAccess>} chunkMap 
- * @param {BlockPos} pos 
+ * @param {BlockPos | Vec3d} pos
  */
 function GetChunkFromMap(level, chunkMap, pos) {
-    let chunkX = Math.floor(pos.x / 16)
-    let chunkZ = Math.floor(pos.z / 16)
+    const point = MAAPos.block(pos)
+    let chunkX = Math.floor(point.x / 16)
+    let chunkZ = Math.floor(point.z / 16)
     let chunkKey = chunkX + ',' + chunkZ
     let chunkAccess = chunkMap[chunkKey]
     if (!chunkAccess) {
@@ -73,12 +73,13 @@ function GetChunkFromMap(level, chunkMap, pos) {
 /**
  * 在某区块设定生态群系
  * @param {Internal.ServerLevel} level 
- * @param {Internal.Position} pos
+ * @param {BlockPos | Vec3d} pos
  * @param {string} biomeName
  */
 function SetBiomeByPosChunk(level, pos, biomeName) {
-    const chunkX = Math.floor(pos.x / 16)
-    const chunkZ = Math.floor(pos.z / 16)
+    const point = MAAPos.block(pos)
+    const chunkX = Math.floor(point.x / 16)
+    const chunkZ = Math.floor(point.z / 16)
     const minX = chunkX * 16
     const minZ = chunkZ * 16
     const maxX = minX + 15
@@ -90,13 +91,14 @@ function SetBiomeByPosChunk(level, pos, biomeName) {
 /**
  * 检查目标位置是否在任何结构中
  * @param {Internal.ServerLevel} level 
- * @param {BlockPos} targetPos 
+ * @param {BlockPos | Vec3d} targetPos
  * @returns {Internal.ResourceKey}
  */
 function GetPosInSturcture(level, targetPos) {
-    const x = targetPos.getX()
-    const y = targetPos.getY()
-    const z = targetPos.getZ()
+    const point = MAAPos.block(targetPos)
+    const x = point.x
+    const y = point.y
+    const z = point.z
 
     let chunkPos = new $ChunkPos(x >> 4, z >> 4)
     let structList = level.structureManager().startsForStructure(chunkPos, _ => true)
@@ -113,11 +115,12 @@ function GetPosInSturcture(level, targetPos) {
 /**
  * 
  * @param {Internal.Level} level 
- * @param {Vec3d} start 
+ * @param {BlockPos | Vec3d} origin
  * @param {number} maxSteps 
  * @returns {number}
  */
-function GetGroundLevel(level, start, maxSteps) {
+function GetGroundLevel(level, origin, maxSteps) {
+    let start = MAAPos.vec(origin)
     if (!level.getBlockState(BlockPos.containing(start)).isAir()) {
         for (let i = 0; i < maxSteps; i++) {
             start = start.add(0, 1, 0)
@@ -127,5 +130,5 @@ function GetGroundLevel(level, start, maxSteps) {
         }
     }
     let lower = level.clip(new $ClipContext(start, start.add(0, maxSteps * -2, 0), 'collider', 'none', null)).getLocation()
-    return lower.getY()
+    return lower.y()
 }

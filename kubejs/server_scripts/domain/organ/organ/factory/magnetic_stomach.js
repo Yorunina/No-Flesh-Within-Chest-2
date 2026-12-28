@@ -23,42 +23,21 @@ function MagneticStomachEntityBeInteracted(customData, event, organItem, organIn
     const chestCavity = entity.chestCavityInstance
     const ccInv = chestCavity.inventory
     const invTypeData = chestCavity.getInventoryTypeData()
-    let contents = GetBundleContents(organItem)
-    let filterItem = contents[0]
-    let items = null
-    if (filterItem == null) {
-        items = GetItemEntityWithinRadius(level, pos, 3, (level, entity) => true)
-        if (items.isEmpty()) return
-    } else {
-        items = GetItemEntityWithinRadius(level, pos, 3, (level, entity) => {
-            if (entity.getItem().getId() == filterItem.getId()) return true
-        })
-        if (items.isEmpty()) return
-    }
-    if (items.length > 0) {
-        let firstItemEntity = items[0]
-        let itemStack = firstItemEntity.getItem()
-        let targetSlot = GetItemDirectionSlots(invTypeData, organItem, organIndex)
-        if (targetSlot.length == 0) return
-        let targetSlotDef = targetSlot[0]
-        let targetSlotIndex = targetSlotDef.getId()
-        let targetItem = ccInv.getStackInSlot(targetSlotIndex)
-        if (!CanMergeItemStacks(targetItem, itemStack, ccInv.getMaxStackSize())) return
-        if (!targetItem.isEmpty()) {
-            firstItemEntity.discard()
-            let newItem = itemStack.copy()
-            newItem.setCount(itemStack.getCount() + targetItem.getCount())
-            let targetIndex = targetSlot[0].getId()
-            let targetSlotType = chestCavity.inventoryTypeData.getSlotType(targetIndex)
-            SetChestCavityOrgan(customData, chestCavity, newItem, targetIndex, targetSlotType, true)
-            entity.addItemCooldown(organItem, 20 * 5)
-        } else if (targetItem.isEmpty()) {
-            firstItemEntity.discard()
-            let targetIndex = targetSlot[0].getId()
-            let targetSlotType = chestCavity.inventoryTypeData.getSlotType(targetIndex)
-            SetChestCavityOrgan(customData, chestCavity, itemStack, targetIndex, targetSlotType, true)
-        }
-    }
+    const filter = GetBundleContents(organItem)[0]
+    const drop = EntityQuery.firstItem(level, pos, 3, filter || null)
+    if (!drop) return
+    const slots = GetItemDirectionSlots(invTypeData, organItem, organIndex)
+    if (!slots.length) return
+    const index = slots[0].getId()
+    const target = ccInv.getStackInSlot(index)
+    const stack = drop.getItem()
+    if (!CanMergeItemStacks(target, stack, ccInv.getMaxStackSize())) return
+    const merging = !target.isEmpty()
+    const result = merging ? stack.copy() : stack
+    if (merging) result.setCount(stack.getCount() + target.getCount())
+    drop.discard()
+    SetChestCavityOrgan(customData, chestCavity, result, index, invTypeData.getSlotType(index), true)
+    if (merging) entity.addItemCooldown(organItem, 20 * 5)
 }
 
 RegistryOrganStrategy(

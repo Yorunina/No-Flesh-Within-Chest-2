@@ -172,23 +172,15 @@ function FindDirectionNearestBlock(mob, searchRange, verticalSearchRange, vertic
     return null
 }
 
-/**
- * 获取生物Position，并且输出对应的BlockPos
- * @param {Internal.PathfinderMob} mob 
- * @param {BlockPos} status
- */
+/** @param {Internal.PathfinderMob} mob */
 function GetEntityPosition(mob) {
-    let pos = mob.getPosition(1.0)
-    return new BlockPos(pos.x(), pos.y(), pos.z())
+    return ConvertVec3d2BlockPos(mob.getPosition(1.0))
 }
 
-
 /**
- * 
- * @param {Internal.PathfinderMob} mob 
- * @param {BlockPos} pos 
- * @param {Number} speed 
- * @returns 
+ * @param {Internal.PathfinderMob} mob
+ * @param {BlockPos | Vec3d} pos
+ * @param {number} speed
  */
 function NavigateWithDegrade(mob, pos, speed) {
     if (!pos) return false
@@ -196,250 +188,112 @@ function NavigateWithDegrade(mob, pos, speed) {
     if (navigation.isInProgress() && mob.isInFluidType() && Math.random() < 0.8) {
         mob.jumpControl.jump()
     }
-    if (!navigation.isInProgress() || !navigation.targetPos.equals(pos)) {
-        navigation.moveTo(pos.x, pos.y, pos.z, speed)
-        return true
+    if (!navigation.isInProgress() || !navigation.targetPos || !navigation.targetPos.equals(pos)) {
+        let point = MAAPos.xyz(pos)
+        navigation.moveTo(point.x, point.y, point.z, speed)
     }
     return true
 }
 
+var NavigateWithDegradeVec3d = NavigateWithDegrade
+
 /**
- * 
- * @param {Internal.PathfinderMob} mob 
- * @param {Vec3d} pos 
- * @param {Number} speed 
- * @returns 
+ * @param {Internal.Level} level
+ * @param {BlockPos | Vec3d} pos
+ * @param {number} radius
+ * @param {(level: Internal.Level, entity: Internal.LivingEntity) => boolean} [entityTester]
+ * @returns {Internal.LivingEntity[]}
  */
-function NavigateWithDegradeVec3d(mob, pos, speed) {
-    if (!pos) return false
-    let navigation = mob.getNavigation()
-    if (navigation.isInProgress() && mob.isInFluidType() && Math.random() < 0.8) {
-        mob.jumpControl.jump()
-    }
-    if (!navigation.isInProgress() || !navigation.targetPos.equals(pos)) {
-        navigation.moveTo(pos.x(), pos.y(), pos.z(), speed)
-        return true
-    }
-    return true
-}
-
-/**
-* 获取某个半径内的实体
-* @param {Internal.Level} level
-* @param {BlockPos} pos
-* @param {Number} radius
-* @param {function(Internal.Level, Internal.PathfinderMob):boolean} entityTester
-* @returns {Array<Internal.LivingEntity>}
-*/
 function GetLivingWithinRadius(level, pos, radius, entityTester) {
-    let area = AABB.of(pos.x - radius, pos.y - radius, pos.z - radius, pos.x + radius, pos.y + radius, pos.z + radius)
-    let entityAABBList = level.getEntitiesWithin(area)
-    let entityList = []
-    entityAABBList.forEach(entity => {
-        if (entity.position() && entity.position().distanceTo(pos) <= radius && entity.isLiving() && entity.isAlive()) {
-            if (entityTester(level, entity)) {
-                entityList.push(entity)
-            }
-        }
+    /** @type {Internal.LivingEntity[]} */
+    let result = []
+    EntityQuery.living(level, pos, radius).forEach(entity => {
+        if (!entityTester || entityTester(level, entity)) result.push(entity)
     })
-    return entityList
+    return result
 }
 
-/**
-* 获取某个半径内的实体
-* @param {Internal.Level} level
-* @param {Vec3d} pos
-* @param {Number} radius
-* @param {function(Internal.Level, Internal.PathfinderMob):boolean} entityTester
-* @returns {Array<Internal.LivingEntity>}
-*/
-function GetLivingWithinRadiusVec3d(level, pos, radius, entityTester) {
-    let area = AABB.of(pos.x() - radius, pos.y() - radius, pos.z() - radius, pos.x() + radius, pos.y() + radius, pos.z() + radius)
-    let entityAABBList = level.getEntitiesWithin(area)
-    let entityList = []
-    entityAABBList.forEach(entity => {
-        if (entity.position() && entity.position().distanceTo(pos) <= radius && entity.isLiving() && entity.isAlive()) {
-            if (entityTester(level, entity)) {
-                entityList.push(entity)
-            }
-        }
-    })
-    return entityList
-}
+var GetLivingWithinRadiusVec3d = GetLivingWithinRadius
 
 /**
-* 获取某个半径内的实体
-* @param {Internal.Level} level
-* @param {BlockPos} pos
-* @param {Number} radius
-* @param {function(Internal.Level, Internal.PathfinderMob):boolean} entityTester
-* @returns {Array<Internal.LivingEntity>}
-*/
+ * @param {Internal.Level} level
+ * @param {BlockPos | Vec3d} pos
+ * @param {number} radius
+ * @param {(level: Internal.Level, entity: Internal.Entity) => boolean} [entityTester]
+ * @returns {Internal.Entity[]}
+ */
 function GetEntityWithinRadius(level, pos, radius, entityTester) {
-    let area = AABB.of(pos.x - radius, pos.y - radius, pos.z - radius, pos.x + radius, pos.y + radius, pos.z + radius)
-    let entityAABBList = level.getEntitiesWithin(area)
-    let entityList = []
-    entityAABBList.forEach(entity => {
-        if (entity.position() && entity.position().distanceTo(pos) <= radius) {
-            if (entityTester(level, entity)) {
-                entityList.push(entity)
-            }
-        }
+    /** @type {Internal.Entity[]} */
+    let result = []
+    EntityQuery.entities(level, pos, radius).forEach(entity => {
+        if (!entityTester || entityTester(level, entity)) result.push(entity)
     })
-    return entityList
+    return result
 }
 
-/**
-* 获取某个半径内的实体
-* @param {Internal.Level} level
-* @param {Vec3d} pos
-* @param {Number} radius
-* @param {function(Internal.Level, Internal.PathfinderMob):boolean} entityTester
-* @returns {Array<Internal.LivingEntity>}
-*/
-function GetEntityWithinRadiusVec3d(level, pos, radius, entityTester) {
-    let area = AABB.of(pos.x() - radius, pos.y() - radius, pos.z() - radius, pos.x() + radius, pos.y() + radius, pos.z() + radius)
-    let entityAABBList = level.getEntitiesWithin(area)
-    let entityList = []
-    entityAABBList.forEach(entity => {
-        if (entity.position() && entity.position().distanceTo(pos) <= radius) {
-            if (entityTester(level, entity)) {
-                entityList.push(entity)
-            }
-        }
-    })
-    return entityList
-}
+var GetEntityWithinRadiusVec3d = GetEntityWithinRadius
 
 /**
-* 获取某个半径内的被驯服的实体
-* @param {Internal.Level} level
-* @param {Player} player
-* @param {Number} radius
-* @returns {Array<Internal.LivingEntity>}
-*/
+ * @param {Internal.Level} level
+ * @param {Internal.LivingEntity} player
+ * @param {number} radius
+ * @returns {Internal.LivingEntity[]}
+ */
 function GetTamedEntityWithinRadius(level, player, radius) {
-    let pos = player.blockPosition()
-    let area = AABB.of(pos.x - radius, pos.y - radius, pos.z - radius, pos.x + radius, pos.y + radius, pos.z + radius)
-    let entityAABBList = level.getEntitiesWithin(area)
-    let entityList = []
-    entityAABBList.forEach(pEntity => {
-        if (pEntity.position() && pEntity.position().distanceTo(pos) <= radius) {
-            if (pEntity instanceof $OwnableEntity) {
-                if (pEntity.owner && pEntity.owner.is(player)) {
-                    entityList.push(pEntity)
-                }
-                return
-            }
-            if (pEntity instanceof $AbstractGolem) {
-                if (pEntity.getOwner() && pEntity.getOwner().is(player)) {
-                    entityList.push(pEntity)
-                }
-                return
-            }
-        }
-    })
-    return entityList
+    /** @type {Internal.LivingEntity[]} */
+    let result = []
+    EntityQuery.tamed(level, player, radius).forEach(entity => result.push(entity))
+    return result
 }
 
 
 /**
  * 生成一个物品实体
  * @param {Internal.Level} level 
- * @param {BlockPos} pos 
+ * @param {BlockPos | Vec3d} pos
  * @param {Internal.ItemStack} itemStack 
  * @param {Vec3d} movement
  */
 function SpawnItemEntityWithMovement(level, pos, itemStack, movement) {
-    let itemEntity = new $ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), itemStack)
+    const point = MAAPos.xyz(pos)
+    let itemEntity = new $ItemEntity(level, point.x, point.y, point.z, itemStack)
     itemEntity.addDeltaMovement(movement)
     itemEntity.setDefaultPickUpDelay()
     level.addFreshEntity(itemEntity)
 }
 
 /**
-* 获取某个半径内的物品实体
-* @param {Internal.Level} level
-* @param {BlockPos} pos
-* @param {Number} radius
-* @param {function(Internal.Level, Internal.ItemEntity):boolean} entityTester
-* @returns {Array<Internal.ItemEntity>}
-*/
+ * @param {Internal.Level} level
+ * @param {BlockPos | Vec3d} pos
+ * @param {number} radius
+ * @param {(level: Internal.Level, entity: Internal.ItemEntity) => boolean} [entityTester]
+ */
 function GetItemEntityWithinRadius(level, pos, radius, entityTester) {
-    let area = AABB.of(pos.x - radius, pos.y - radius, pos.z - radius, pos.x + radius, pos.y + radius, pos.z + radius)
-    let entityList = level.getEntitiesOfClass($ItemEntity, area, entity => {
-        if (entity.position() && entity.position().distanceTo(pos) <= radius) {
-            if (entityTester(level, entity)) {
-                return true
-            }
-        }
-        return false
-    })
-
-    return entityList
+    let items = EntityQuery.items(level, pos, radius)
+    if (entityTester) items.removeIf(entity => !entityTester(level, entity))
+    return items
 }
 
 /**
- * 获取最近的实体
- * @param {Internal.Level} level 
- * @param {BlockPos} pos 
- * @param {Number} radius 
- * @param {function(Internal.Level, Internal.Entity):boolean} entityTester 
- * @returns {Internal.Entity}
+ * @param {Internal.Level} level
+ * @param {BlockPos | Vec3d} pos
+ * @param {number} radius
+ * @param {(level: Internal.Level, entity: Internal.Entity) => boolean} [entityTester]
  */
 function GetNearestEntity(level, pos, radius, entityTester) {
-    let area = AABB.of(pos.x - radius, pos.y - radius, pos.z - radius, pos.x + radius, pos.y + radius, pos.z + radius)
-    let entityAABBList = level.getEntitiesWithin(area)
-    if (entityAABBList.size() <= 0) return null
-    let result = null
-    let minDist = Number.MAX_VALUE
-    entityAABBList.forEach(entity => {
-        if (!entity.position()) return
-        if (!entityTester(level, entity)) return
-        let dist = entity.position().distanceTo(pos)
-        if (dist <= radius && dist < minDist) {
-            result = entity
-            minDist = dist
-        }
-    })
-    return result
+    if (!entityTester) return EntityQuery.nearest(level, pos, radius)
+    return EntityQuery.nearestMatching(level, pos, radius, entity => !!entityTester(level, entity))
 }
 
-/**
- * 获取最近的实体
- * @param {Internal.Level} level 
- * @param {Vec3d} pos 
- * @param {Number} radius 
- * @param {function(Internal.Level, Internal.Entity):boolean} entityTester 
- * @returns {Internal.Entity}
- */
-function GetNearestEntityVec3d(level, pos, radius, entityTester) {
-    let area = AABB.of(pos.x() - radius, pos.y() - radius, pos.z() - radius, pos.x() + radius, pos.y() + radius, pos.z() + radius)
-    let entityAABBList = level.getEntitiesWithin(area)
-    if (entityAABBList.size() <= 0) return null
-    let result = null
-    let minDist = Number.MAX_VALUE
-    entityAABBList.forEach(entity => {
-        if (!entity.position()) return
-        if (!entityTester(level, entity)) return
-        let dist = entity.position().distanceTo(pos)
-        if (dist <= radius && dist < minDist) {
-            result = entity
-            minDist = dist
-        }
-    })
-    return result
-}
+var GetNearestEntityVec3d = GetNearestEntity
 
 /**
- * 获取最近的玩家
- * @param {Internal.Level} level 
- * @param {BlockPos} pos 
- * @param {Number} radius 
- * @returns {Internal.ServerPlayer}
+ * @param {Internal.Level} level
+ * @param {BlockPos | Vec3d} pos
+ * @param {number} radius
  */
 function GetNearestPlayer(level, pos, radius) {
-    return level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), radius, false)
+    return EntityQuery.nearestPlayer(level, pos, radius)
 }
 
 /**
@@ -567,51 +421,33 @@ function IsSunBurn(level, entity) {
  * @param {string} [dataKey='auraMobs'] 持久化数据键名
  */
 function ApplyAuraEffect(entity, radius, filterFn, onEnter, onLeave, dataKey = 'auraMobs') {
-    const level = entity.level
-    const pos = entity.position()
-    const persistentData = entity.persistentData
-    const prevMobIds = persistentData.getList(dataKey, TAG_STRING).stream().map(id => id.getAsString()).toArray()
-    const prevMobSet = new Set(prevMobIds)
-
-    const nearByMobs = GetLivingWithinRadiusVec3d(level, pos, radius, (pLevel, pMob) => filterFn(pMob))
-    const curMobIds = nearByMobs.map(mob => String(UUID.toString(mob.uuid)))
-    const curMobSet = new Set(curMobIds)
-    persistentData.put(dataKey, curMobIds)
-
-    if (onEnter) {
-        nearByMobs.forEach(mob => {
-            if (!prevMobSet.has(UUID.toString(mob.uuid))) onEnter(mob)
-        })
-    }
-
-    if (onLeave) {
-        prevMobIds.forEach(pId => {
-            if (!curMobSet.has(String(pId))) {
-                const mob = level.getEntity(UUID.fromString(pId))
-                if (mob) onLeave(mob)
-            }
-        })
-    }
+    const targets = GetLivingWithinRadius(entity.level, entity, radius, (_, mob) => filterFn(mob))
+    UpdateAuraTargets(entity, targets, onEnter, onLeave, dataKey)
 }
 
-/**
- * 
- * @param {Internal.LivingEntity} entity 
- * @param {(mob: Internal.LivingEntity) => void} onLeave 
- * @param {string} [dataKey='auraMobs']
- */
+function UpdateAuraTargets(entity, targets, onEnter, onLeave, dataKey) {
+    const data = entity.persistentData
+    const previous = new Set()
+    const stored = data.getList(dataKey, TAG_STRING)
+    for (let i = 0; i < stored.size(); i++) previous.add(String(stored.getString(i)))
+    const ids = []
+    const entered = []
+    targets.forEach(mob => {
+        const id = String(mob.uuid)
+        ids.push(id)
+        if (!previous.delete(id) && onEnter) entered.push(mob)
+    })
+    if (ids.length) data.put(dataKey, ids)
+    else data.remove(dataKey)
+    if (onEnter) entered.forEach(mob => onEnter(mob))
+    if (onLeave) previous.forEach(id => {
+        const mob = entity.level.getEntity(UUID.fromString(id))
+        if (mob) onLeave(mob)
+    })
+}
+
 function RemoveAuraEffect(entity, onLeave, dataKey = 'auraMobs') {
-    const level = entity.level
-    const persistentData = entity.persistentData
-    const prevMobIds = persistentData.getList(dataKey, TAG_STRING).stream().map(id => id.getAsString()).toArray()
-    if (onLeave) {
-        prevMobIds.forEach(pId => {
-            if (!curMobSet.has(String(pId))) {
-                const mob = level.getEntity(UUID.fromString(pId))
-                if (mob) onLeave(mob)
-            }
-        })
-    }
+    UpdateAuraTargets(entity, [], null, onLeave, dataKey)
 }
 
 /**

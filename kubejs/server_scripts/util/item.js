@@ -20,10 +20,11 @@ function DeserializeItemFromNbt(data) {
 /**
  * 创建标记指定坐标的藏宝图。
  * @param {Internal.ServerLevel} level
- * @param {Internal.BlockPos} pos
+ * @param {BlockPos | Vec3d} target
  * @returns {Internal.ItemStack}
  */
-function GetTreaseMapItem(level, pos) {
+function GetTreaseMapItem(level, target) {
+    const pos = MAAPos.block(target)
     let mapItem = $MapItem.create(level, pos.x, pos.z, 1, true, true)
     $MapItem.renderBiomePreviewMap(level, mapItem)
     $MapItemSavedData.addTargetDecoration(mapItem, pos, '+', $MapDecorationType.RED_X)
@@ -44,42 +45,25 @@ function GetLootTable(lootId) {
 /**
  * 
  * @param {Internal.Level} level 
- * @param {BlockPos} blockPos 
+ * @param {BlockPos | Vec3d} pos
  * @param {Internal.ItemStack[]} lootList 
  */
-function SpawnLootAtLocation(level, blockPos, lootList) {
+function SpawnLootAtLocation(level, pos, lootList) {
+    const point = MAAPos.xyz(pos)
     /**@type {Internal.ItemStack[][]} */
     let itemChunks = SliceChunkArray(lootList, 10)
     let tickCounter = 3
     itemChunks.forEach(itemChunk => {
         level.server.scheduleInTicks(tickCounter, callback => {
             itemChunk.forEach(item => {
-                $Containers.dropItemStack(level, blockPos.x, blockPos.y, blockPos.z, item.copy())
+                $Containers.dropItemStack(level, point.x, point.y, point.z, item.copy())
             })
         })
         tickCounter = tickCounter + 3
     })
 }
 
-/**
- * 
- * @param {Internal.Level} level 
- * @param {Vec3d} pos 
- * @param {Internal.ItemStack[]} lootList 
- */
-function SpawnLootAtVec3(level, pos, lootList) {
-    /**@type {Internal.ItemStack[][]} */
-    let itemChunks = SliceChunkArray(lootList, 10)
-    let tickCounter = 3
-    itemChunks.forEach(itemChunk => {
-        level.server.scheduleInTicks(tickCounter, callback => {
-            itemChunk.forEach(item => {
-                $Containers.dropItemStack(level, pos.x(), pos.y(), pos.z(), item.copy())
-            })
-        })
-        tickCounter = tickCounter + 3
-    })
-}
+var SpawnLootAtVec3 = SpawnLootAtLocation
 
 
 /**

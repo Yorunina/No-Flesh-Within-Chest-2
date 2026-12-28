@@ -25,12 +25,7 @@ function HoglinStomachKeyActive(customData, event, organItem, organIndex, slotTy
     let timer = 0
     let armorValue = player.getArmorValue()
     server.scheduleRepeatingInTicks(2, (ctx) => {
-        let entityInRadius = GetLivingWithinRadius(level, player.blockPosition(), 3, (curlevel, curEntity) => {
-            if (!curEntity.isPlayer()) {
-                return true
-            }
-        })
-        entityInRadius.forEach(entity => {
+        EntityQuery.nonPlayers(level, player.blockPosition(), 3).forEach(entity => {
             entity.attack(level.damageSources().playerAttack(player), armorValue)
             entity.invulnerableTime = 0
         })
