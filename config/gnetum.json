@@ -1,5 +1,11 @@
 {
   "mapVanillaElements": {
+    "skillwheeljs:skill_wheel": {
+      "enabled": {
+        "value": "OFF"
+      },
+      "pass": 3
+    },
     "maa:script_hud": {
       "enabled": {
         "value": "OFF"
