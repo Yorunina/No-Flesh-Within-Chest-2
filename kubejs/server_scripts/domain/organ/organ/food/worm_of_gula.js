@@ -16,7 +16,7 @@ function WormOfGulaEntityTick(customData, event, organItem, organIndex, slotType
     const player = event.entity
     if (player.age % 200 != 0) return
     const level = event.level
-    if (!player.isPlayer()) return
+    if (!player.isPlayer() || player.playerType == 'playershells:innate') return
     const foodData = player.getFoodData()
     if (foodData.getFoodLevel() < 18) return
     const chestCavity = event.chestCavity

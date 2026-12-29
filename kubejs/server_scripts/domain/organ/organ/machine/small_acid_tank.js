@@ -15,6 +15,7 @@ function SmallAcidTankEntityTick(customData, event, organItem, organIndex, slotT
     const chestCavity = event.chestCavity
     const entity = event.entity
 
+    if (entity.isPlayer() && entity.playerType == 'playershells:innate' && chestCavity.getInventoryType() == 'kubejs:player_17') return
     let damage = organItem.getDamageValue()
     let maxDamage = organItem.getMaxDamage()
 

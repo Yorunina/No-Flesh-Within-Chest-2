@@ -13,7 +13,7 @@ function CyborgizationDeviceEntityTick(customData, event, organItem, organIndex,
     const entity = event.entity
     const chestCavity = event.chestCavity
     const level = event.level
-    if (!entity.isPlayer()) return
+    if (!entity.isPlayer() || entity.playerType == 'playershells:innate') return
     let fireTicks = entity.getRemainingFireTicks()
     if (fireTicks < 3580) return
     let damageValue = organItem.getDamageValue() + 1

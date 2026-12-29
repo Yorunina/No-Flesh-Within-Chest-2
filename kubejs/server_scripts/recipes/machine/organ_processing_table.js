@@ -387,7 +387,7 @@ ServerEvents.recipes(event => {
             const data = machine.getData()
             const item = machine.getItemStored('input_2')
             const entity = machine.getOwner()
-            if (!entity || !entity.chestCavityInstance) return false
+            if (!entity || !entity.chestCavityInstance || entity.playerType == 'playershells:innate') return false
             const chestCavity = entity.chestCavityInstance
             if (chestCavity.getInventoryType() == 'kubejs:factory') return ctx.error('')
             if (item.getId() != 'kubejs:factory_heart') return ctx.error('')
@@ -397,11 +397,12 @@ ServerEvents.recipes(event => {
         })
     MBDWork.on('mbd2:organ_processing_table/r25', 'finish', ctx => {
             const machine = ctx.getMachine()
+            const entity = machine.getOwner()
+            if (!entity || !entity.chestCavityInstance || entity.playerType == 'playershells:innate') return ctx.error('')
             const data = machine.getData()
             let nutritionbar = data.getInt('nutrition_bar')
             data.putInt('nutrition_bar', nutritionbar - 980)
             incrORGANPROCESSINGTABLERuns(machine.getOwner())
-            const entity = machine.getOwner()
             const chestCavity = entity.chestCavityInstance
             chestCavity.setInventoryType('kubejs:factory')
             return ctx.success()
