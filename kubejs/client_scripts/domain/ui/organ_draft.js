@@ -36,7 +36,10 @@ function InitOrganDraft() {
         label(node, 6, 8, 28, 'T' + rank)
         label(node, 5, Math.floor(height * 0.65) - 5, width - 10, item.getHoverName().getString())
         node.getStyle().opacity(0)
-        node.addEventListener(UIEvents.MOUSE_ENTER, () => node.getLayout().top(2))
+        node.addEventListener(UIEvents.MOUSE_ENTER, () => {
+            node.getLayout().top(2)
+            Client.getSoundManager().play(Sound.forUI(Sounds.BOOK_PAGE_TURN, 1.8, 0.08))
+        })
         node.addEventListener(UIEvents.MOUSE_LEAVE, () => node.getLayout().top(8))
         node.addEventListener(UIEvents.HOVER_TOOLTIPS, e => {
             e.hoverTooltips = new Hover(Drawer.getItemToolTip(item), null, null, item)
