@@ -1,7 +1,16 @@
 // priority: 500
 ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:common_organ_bag')
-    .addDefault(Text.translatable('tooltips.kubejs.common_organ_bag.default.1').gray())
-    .addShift(Text.translatable('tooltips.kubejs.common_organ_bag.shift.1'))
+    .addDefault((text, item) => {
+        if (!item.hasNBT() || !item.getNbt().getBoolean('OrganDraft')) {
+            return [Text.translatable('tooltips.kubejs.common_organ_bag.default.1').gray()]
+        }
+        text.set(0, Text.translatable('organ_draft.name').gold())
+        return [Text.translatable('organ_draft.hint').gray()]
+    })
+    .addShift((text, item) => {
+        let draft = item.hasNBT() && item.getNbt().getBoolean('OrganDraft')
+        return [Text.translatable(draft ? 'organ_draft.choice' : 'tooltips.kubejs.common_organ_bag.shift.1')]
+    })
 )
 
 ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:fine_organ_bag')
