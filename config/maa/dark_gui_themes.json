@@ -1,0 +1,51 @@
+{
+  "themes": [
+    {
+      "id": "agricraft_seed_analyzer",
+      "enabled": true,
+      "screens": [
+        "com.agricraft.agricraft.client.gui.SeedAnalyzerScreen"
+      ],
+      "recolorAllText": true,
+      "defaultTextColor": "0xD6D6D6"
+    },
+    {
+      "id": "sophisticated_backpacks",
+      "enabled": true,
+      "screens": [
+        "net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackScreen",
+        "net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackSettingsScreen"
+      ],
+      "textures": {
+        "sophisticatedcore:textures/gui/storage_background_9.png": "maa:textures/gui/dark/backpack/storage_background_9.png",
+        "sophisticatedcore:textures/gui/storage_background_12.png": "maa:textures/gui/dark/backpack/storage_background_12.png",
+        "sophisticatedcore:textures/gui/storage_background_9_wider.png": "maa:textures/gui/dark/backpack/storage_background_9_wider.png",
+        "sophisticatedcore:textures/gui/storage_background_12_wider.png": "maa:textures/gui/dark/backpack/storage_background_12_wider.png",
+        "sophisticatedcore:textures/gui/slots_background.png": "maa:textures/gui/dark/backpack/slots_background.png",
+        "sophisticatedcore:textures/gui/gui_controls.png": "maa:textures/gui/dark/backpack/gui_controls.png"
+      },
+      "textColors": {
+        "0x404040": "0xD6D6D6"
+      }
+    },
+    {
+      "id": "jei_recipes",
+      "enabled": true,
+      "screens": [
+        "mezz.jei.gui.recipes.RecipesGui"
+      ],
+      "textColors": {
+        "0x000000": "0xD6D6D6",
+        "0x00000A": "0xD6D6D6",
+        "0x202020": "0xB9D4AA",
+        "0x404040": "0xD6D6D6",
+        "0x555555": "0xD6D6D6",
+        "0x808080": "0xD6D6D6",
+        "0x393939": "0xD6D6D6",
+        "0x764517": "0xE8BD8A",
+        "0x215765": "0x8DCDCA",
+        "0x794019": "0xE8BD8A"
+      }
+    }
+  ]
+}

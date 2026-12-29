@@ -1,0 +1,8 @@
+#Unified Dark GUI theme settings. Per-screen rules are loaded from config/maa/dark_gui_themes.json.
+[dark_gui]
+	#Enable config-driven dark GUI texture and text-color remapping.
+	enabled = true
+	#Enable optional JEI interaction polish (green slot hover, search focus border, green '+' transfer button, tab hover outline, dark nav/header chrome).
+	jei_polish = true
+	#Log opened Screen class names along with sampled textures and text colors once per screen to help author dark_gui_themes.json rules.
+	debug_log_screens = false
