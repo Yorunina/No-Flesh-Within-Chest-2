@@ -16,9 +16,9 @@ function IgnitedArmourEntityBeHurt(customData, event, organItem, organIndex, slo
     const source = event.source.actual
     if (!source) return
     const chestCavity = entity.chestCavityInstance
-    let fireResistantScore = chestCavity.getOrganScore('chestcavity:fire_resistant')
-    let fireTicks = source.getRemainingFireTicks()
-    source.setRemainingFireTicks(fireTicks, fireResistantScore * 10)
+    const extraTicks = Math.floor(chestCavity.getOrganScore('chestcavity:fire_resistant') * 10)
+    if (extraTicks <= 0) return
+    source.setRemainingFireTicks(Math.max(0, source.getRemainingFireTicks()) + extraTicks)
 }
 
 RegistryOrganStrategy(

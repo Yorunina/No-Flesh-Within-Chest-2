@@ -26,7 +26,7 @@ function LilyPadLungDoDamageDefer(customData, event, organItem, organIndex, slot
         let damage = GetPutridToxinsDamage(target)
         target.potionEffects.add('kubejs:putrid_toxins', effect.duration, Math.min(effect.amplifier + 1, 4), false, false)
         SetPutridToxinsDamage(target, damage)
-    } else if (event.amount < damage) {
+    } else if (slotType == FertileSlot && event.amount < damage) {
         target.potionEffects.getActive('kubejs:putrid_toxins').setDuration(effect.duration + 5 * 20)
     }
 }

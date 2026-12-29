@@ -13,7 +13,8 @@ function RelicsOrganScoreChestCavityUpdate(customData, event, organItem, organIn
     if (slotType != AwakeRelicsSlot) return
     if (!nbt.contains('relicsOrganScore')) return
     const relicsOrganScore = nbt.getCompound('relicsOrganScore')
-    Object.keys(relicsOrganScore).forEach(key => {
-        chestCavity.setOrganScore(new ResourceLocation(key), relicsOrganScore.getFloat(key) + chestCavity.getOrganScore(score))
+    relicsOrganScore.getAllKeys().forEach(key => {
+        const score = new $OriginRL(key)
+        chestCavity.setOrganScore(score, chestCavity.getOrganScore(score) + relicsOrganScore.getFloat(key))
     })
 }

@@ -12,8 +12,7 @@ RegistryOrgan('kubejs:ladybug_wing')
 * @param {string} slotType
 */
 function LadybugWingEntityKill(customData, event, organItem, organIndex, slotType) {
-    const entity = event.entity
-    entity.potionEffects.add('irons_spellbooks:true_invisibility', 20 * 10, 0, false, false)
+    customData.killer.potionEffects.add('irons_spellbooks:true_invisibility', 20 * 10, 0, false, false)
 }
 
 RegistryOrganStrategy(

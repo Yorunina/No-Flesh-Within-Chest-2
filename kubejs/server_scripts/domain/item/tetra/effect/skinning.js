@@ -42,27 +42,7 @@ function SkinningApply(killer, entity, ctx, effectSource) {
     }
     if (rolls <= 0) return
 
-    let level = entity.level
-    let lootTable = $DespoilLootModifier.getLootTable(level, entity)
-    let loot = ctx.loot
-    let lootParams = new $LootParamsBuilder(level)
-        .withParameter($LootContextParams.THIS_ENTITY, entity)
-        .withParameter($LootContextParams.DAMAGE_SOURCE, ctx.damageSource)
-        .withParameter($LootContextParams.ORIGIN, entity.position)
-        .withOptionalParameter($LootContextParams.KILLER_ENTITY, killer)
-        .withOptionalParameter($LootContextParams.DIRECT_KILLER_ENTITY, killer)
-        .create($LootContextParamSets.ENTITY)
-
-    let added = 0
-    let stackSplitter = $LootTable.createStackSplitter(level, (s) => {
-        added += s.getCount()
-        return loot.add(s)
-    })
-    for (let i = 0; i < rolls; i++) {
-        added = 0
-        $DespoilLootModifier.getRandomItems(lootTable, lootParams, stackSplitter)
-        if (added > 0) modularItem.applyDamage(SKINNING_DURABILITY_COST, stack, killer)
-    }
+    AddDespoilLoot(ctx, rolls, () => modularItem.applyDamage(SKINNING_DURABILITY_COST, stack, killer))
 }
 
 RegistryTetraEffectStrategy(

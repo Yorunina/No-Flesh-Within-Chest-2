@@ -10,25 +10,10 @@ RegistryOrgan('kubejs:rib_blade').setRank(2)
  * @param {string} slotType
  */
 function RibBladeEntityLoot(customData, event, organItem, organIndex, slotType) {
-    const entity = event.entity
     const killer = event.killerEntity
-    const level = event.level
-    if (!killer.isLiving() || !killer.isPlayer()) return
+    if (!killer || !killer.isPlayer()) return
     if (RandomWithPlayerLuck(killer) <= 0.5) return
-    let lootTable = $DespoilLootModifier.getLootTable(level, entity)
-    let loot = event.loot
-    let stackSplitter = $LootTable.createStackSplitter(level, (i) => {
-        return loot.add(i)
-    })
-    let lootParams = new $LootParamsBuilder(level)
-        .withParameter($LootContextParams.THIS_ENTITY, entity)
-        .withParameter($LootContextParams.DAMAGE_SOURCE, event.damageSource)
-        .withParameter($LootContextParams.ORIGIN, event.blockPos)
-        .withOptionalParameter($LootContextParams.KILLER_ENTITY, killer)
-        .withOptionalParameter($LootContextParams.DIRECT_KILLER_ENTITY, killer)
-        .create($LootContextParamSets.ENTITY)
-
-    $DespoilLootModifier.getRandomItems(lootTable, lootParams, stackSplitter)
+    AddDespoilLoot(event, 1)
 }
 
 RegistryOrganStrategy(
