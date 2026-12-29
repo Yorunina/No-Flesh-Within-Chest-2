@@ -1,0 +1,131 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "355D9D3213C9B000"
+	group: "0B365C36A50478AA"
+	icon: "playershells:shell_forge"
+	id: "355D9D3213C9B000"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{ftbquests.chapter.355D9D3213C9B000.quest58DBEB74190C7000.description1}"
+				""
+				"{ftbquests.chapter.355D9D3213C9B000.quest58DBEB74190C7000.description2}"
+			]
+			icon: "playershells:shell_forge"
+			id: "58DBEB74190C7000"
+			tasks: [{
+				id: "45C31B84528FE000"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.chapter.355D9D3213C9B000.quest58DBEB74190C7000.title}"
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["58DBEB74190C7000"]
+			description: [
+				"{ftbquests.chapter.355D9D3213C9B000.quest2E0380FBFBE36000.description1}"
+				""
+				"{ftbquests.chapter.355D9D3213C9B000.quest2E0380FBFBE36000.description2}"
+			]
+			icon: "kubejs:undead_hunt_incense"
+			id: "2E0380FBFBE36000"
+			tasks: [{
+				id: "5569E8E91054B000"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.chapter.355D9D3213C9B000.quest2E0380FBFBE36000.title}"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2E0380FBFBE36000"]
+			description: [
+				"{ftbquests.chapter.355D9D3213C9B000.quest1221AF89ACA49000.description1}"
+				""
+				"{ftbquests.chapter.355D9D3213C9B000.quest1221AF89ACA49000.description2}"
+			]
+			icon: "kubejs:basic_necklace"
+			id: "1221AF89ACA49000"
+			tasks: [{
+				id: "1C0F40D831561000"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.chapter.355D9D3213C9B000.quest1221AF89ACA49000.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1221AF89ACA49000"]
+			description: [
+				"{ftbquests.chapter.355D9D3213C9B000.quest33BC04B65AF7C000.description1}"
+				""
+				"{ftbquests.chapter.355D9D3213C9B000.quest33BC04B65AF7C000.description2}"
+			]
+			icon: "kubejs:swarm_specimen"
+			id: "33BC04B65AF7C000"
+			tasks: [{
+				id: "55EEE3700A2E4000"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.chapter.355D9D3213C9B000.quest33BC04B65AF7C000.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["33BC04B65AF7C000"]
+			description: [
+				"{ftbquests.chapter.355D9D3213C9B000.quest5900B81B6F6B8000.description1}"
+				""
+				"{ftbquests.chapter.355D9D3213C9B000.quest5900B81B6F6B8000.description2}"
+			]
+			icon: "kubejs:hunt_altar"
+			id: "5900B81B6F6B8000"
+			tasks: [{
+				id: "52E1CEBE92289000"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.chapter.355D9D3213C9B000.quest5900B81B6F6B8000.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["33BC04B65AF7C000"]
+			description: [
+				"{ftbquests.chapter.355D9D3213C9B000.quest566C103A225B2000.description1}"
+				""
+				"{ftbquests.chapter.355D9D3213C9B000.quest566C103A225B2000.description2}"
+			]
+			icon: "kubejs:dual_bait"
+			id: "566C103A225B2000"
+			tasks: [{
+				id: "10FEE38098B5E000"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.chapter.355D9D3213C9B000.quest566C103A225B2000.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["566C103A225B2000"]
+			description: [
+				"{ftbquests.chapter.355D9D3213C9B000.quest6674649E37A66000.description1}"
+				""
+				"{ftbquests.chapter.355D9D3213C9B000.quest6674649E37A66000.description2}"
+			]
+			icon: "minecraft:lantern"
+			id: "6674649E37A66000"
+			tasks: [{
+				id: "45E6F874B0DA7000"
+				type: "checkmark"
+			}]
+			title: "{ftbquests.chapter.355D9D3213C9B000.quest6674649E37A66000.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+	title: "{ftbquests.chapter.355D9D3213C9B000.title}"
+}
