@@ -29,6 +29,25 @@
       }
     },
     {
+      "id": "sophisticated_storage",
+      "enabled": true,
+      "screens": [
+        "net.p3pp3rf1y.sophisticatedstorage.client.gui.StorageScreen",
+        "net.p3pp3rf1y.sophisticatedstorage.client.gui.StorageSettingsScreen"
+      ],
+      "textures": {
+        "sophisticatedcore:textures/gui/storage_background_9.png": "maa:textures/gui/dark/backpack/storage_background_9.png",
+        "sophisticatedcore:textures/gui/storage_background_12.png": "maa:textures/gui/dark/backpack/storage_background_12.png",
+        "sophisticatedcore:textures/gui/storage_background_9_wider.png": "maa:textures/gui/dark/backpack/storage_background_9_wider.png",
+        "sophisticatedcore:textures/gui/storage_background_12_wider.png": "maa:textures/gui/dark/backpack/storage_background_12_wider.png",
+        "sophisticatedcore:textures/gui/slots_background.png": "maa:textures/gui/dark/backpack/slots_background.png",
+        "sophisticatedcore:textures/gui/gui_controls.png": "maa:textures/gui/dark/backpack/gui_controls.png"
+      },
+      "textColors": {
+        "0x404040": "0xD6D6D6"
+      }
+    },
+    {
       "id": "jei_recipes",
       "enabled": true,
       "screens": [
