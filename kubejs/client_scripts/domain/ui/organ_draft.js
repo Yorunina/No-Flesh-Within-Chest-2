@@ -4,6 +4,8 @@ function InitOrganDraft() {
     const Hover = Java.loadClass('com.lowdragmc.lowdraglib2.gui.ui.event.HoverTooltips')
     const Drawer = Java.loadClass('com.lowdragmc.lowdraglib2.gui.util.DrawerHelper')
     const TextType = Java.loadClass('com.lowdragmc.lowdraglib2.gui.texture.TextTexture$TextType')
+    const Sounds = Java.loadClass('net.minecraft.sounds.SoundEvents')
+    const Sound = Java.loadClass('net.minecraft.client.resources.sounds.SimpleSoundInstance')
     const frames = ['n', 'r', 'sr', 'ssr', 'ur']
     let active = null
 
@@ -41,6 +43,7 @@ function InitOrganDraft() {
         })
         node.addEventListener(UIEvents.CLICK, e => {
             if (e.button !== 0 || !active || active.screen !== Client.getCurrentScreen() || active.age < 8) return
+            Client.getSoundManager().play(Sound.forUI(Sounds.AMETHYST_BLOCK_HIT, 1.15, 0.45))
             let reply = new $CompoundTag()
             reply.putString('roll', data.getString('roll'))
             reply.putInt('index', i)
@@ -48,7 +51,9 @@ function InitOrganDraft() {
             Client.setCurrentScreen(null)
         })
         return age => {
-            let progress = Math.max(0, Math.min(1, (age - i * 2) / 4))
+            let elapsed = age - i * 2
+            if (elapsed === 1) Client.getSoundManager().play(Sound.forUI(Sounds.BOOK_PAGE_TURN, 1.1 + i * 0.2, 0.18))
+            let progress = Math.max(0, Math.min(1, elapsed / 4))
             node.getStyle().opacity(progress)
             node.getLayout().top(8 + (1 - progress) * 10)
             node.setAllowHitTest(age >= 8)
