@@ -1,6 +1,20 @@
 // priority: 1000
 
 /**
+ * 只读取首项，不取出物品；空袋或首项为空时返回 null。
+ * @param {Internal.ItemStack} stack
+ * @returns {Internal.ItemStack | null}
+ */
+function PeekBundleItem(stack) {
+    let nbt = stack.getNbt()
+    if (nbt == null) return null
+    let items = nbt.getList('Items', TAG_COMPOUND)
+    if (items.isEmpty()) return null
+    let item = $ItemStack.of(items.getCompound(0).copy())
+    return item.isEmpty() ? null : item
+}
+
+/**
  * 
  * @param {Internal.ItemStack} stack 
  * @returns {Optional<Internal.ItemStack>}
@@ -34,17 +48,23 @@ function RemoveBundleItem(stack, index, count) {
     let items = nbt.getList('Items', TAG_COMPOUND)
     if (index < 0 || index >= items.size()) return
 
-    let pStack = $ItemStack.of(items.getCompound(index))
-    pStack.shrink(count)
+    let item = $ItemStack.of(items.getCompound(index))
+    item.shrink(count)
+    WriteBundleItem(nbt, items, index, item)
+}
 
-    if (pStack.isEmpty() || pStack.getCount() == 0) {
+/**
+ * @param {Internal.CompoundTag} nbt
+ * @param {Internal.ListTag} items
+ * @param {number} index
+ * @param {Internal.ItemStack} item
+ */
+function WriteBundleItem(nbt, items, index, item) {
+    if (item.isEmpty()) {
         items.remove(index)
+        if (items.isEmpty()) nbt.remove('Items')
     } else {
-        items.set(index, pStack.save(new $CompoundTag()))
-    }
-
-    if (items.isEmpty()) {
-        nbt.remove('Items')
+        items.set(index, item.save(new $CompoundTag()))
     }
 }
 
@@ -91,13 +111,6 @@ function GetBundleContents(stack) {
         (pTag) => $ItemStack.of(pTag)
     ).toList()
 }
-/**
- * 预留的收纳袋写入接口，当前尚未实现。
- * @param {Internal.ItemStack[]} stacks
- * @returns {void}
- */
-function SetBundleContents(stacks) {
-}
 
 /**
  * 按每个物品的单件权重计算收纳袋总重量。
@@ -106,9 +119,16 @@ function SetBundleContents(stacks) {
  * @returns {number}
  */
 function GetBundleCountentWeight(stack, weightFunc) {
-    let stackList = GetBundleContents(stack)
+    return BundleContentsWeight(GetBundleContents(stack), weightFunc)
+}
+
+/**
+ * @param {Internal.ItemStack[] | Internal.List<Internal.ItemStack>} contents
+ * @param {(stack: Internal.ItemStack) => number} weightFunc
+ */
+function BundleContentsWeight(contents, weightFunc) {
     let weight = 0
-    stackList.forEach(stack => weight += weightFunc(stack) * stack.getCount())
+    contents.forEach(item => weight += weightFunc(item) * item.getCount())
     return weight
 }
 
@@ -122,24 +142,21 @@ function GetBundleStackWeight(stack) {
 }
 
 
+/** @typedef {{item: Internal.ItemStack, count: number, indices: number[]}} BundleIngredientGroup */
+
 /**
  * 按物品及 NBT 分组，记录总数和原始内容索引。
  * @param {Internal.ItemStack} stack
- * @returns {Array<{item: Internal.ItemStack, count: number, indices: number[]}>}
+ * @returns {BundleIngredientGroup[]}
  */
 function GetBundleIngredientGroups(stack) {
     let contents = GetBundleContents(stack)
+    /** @type {BundleIngredientGroup[]} */
     let groups = []
     for (let i = 0; i < contents.length; i++) {
         let item = contents[i]
         if (item.isEmpty()) continue
-        let group = null
-        for (let candidate of groups) {
-            if ($ItemStack.isSameItemSameTags(candidate.item, item)) {
-                group = candidate
-                break
-            }
-        }
+        let group = groups.find(candidate => $ItemStack.isSameItemSameTags(candidate.item, item))
         if (!group) {
             group = { item: item.copyWithCount(1), count: 0, indices: [] }
             groups.push(group)
@@ -150,32 +167,38 @@ function GetBundleIngredientGroups(stack) {
     return groups
 }
 
-
 /**
  * 先验证分组快照与数量，再按原始索引扣除材料；失败时不修改内容。
  * @param {Internal.ItemStack} stack
- * @param {Array<{item: Internal.ItemStack, count: number, indices: number[]}>} groups
+ * @param {BundleIngredientGroup[]} groups
  * @param {number[]} amounts
  * @returns {boolean}
  */
 function ConsumeBundleIngredients(stack, groups, amounts) {
-    let contents = GetBundleContents(stack)
-    let deductions = []
+    let nbt = stack.getNbt()
+    if (nbt == null) return groups.every((group, i) => amounts[i] === 0)
+    let items = nbt.getList('Items', TAG_COMPOUND)
+    // KubeJS 会把耗尽的物品视为空值，因此以索引是否存在判断待写入项。
+    let changes = []
     for (let i = 0; i < groups.length; i++) {
         let remaining = amounts[i]
-        if (remaining == null || remaining < 0 || remaining != Math.floor(remaining)) return false
+        if (!Number.isInteger(remaining) || remaining < 0) return false
         for (let index of groups[i].indices) {
             if (remaining == 0) break
-            let item = contents[index]
-            if (!item || !$ItemStack.isSameItemSameTags(item, groups[i].item)) return false
+            if (!Number.isInteger(index) || index < 0 || index >= items.size() || index in changes) return false
+            let item = $ItemStack.of(items.getCompound(index).copy())
+            if (!$ItemStack.isSameItemSameTags(item, groups[i].item)) return false
             let count = Math.min(remaining, item.getCount())
-            deductions.push({ index: index, count: count })
+            item.shrink(count)
+            changes[index] = item
             remaining -= count
         }
         if (remaining > 0) return false
     }
-    deductions.sort((a, b) => b.index - a.index)
-    for (let deduction of deductions) RemoveBundleItem(stack, deduction.index, deduction.count)
+    // 倒序写回，移除耗尽的条目时不会改变待处理的索引。
+    for (let index = changes.length - 1; index >= 0; index--) {
+        if (index in changes) WriteBundleItem(nbt, items, index, changes[index])
+    }
     return true
 }
 
@@ -190,21 +213,19 @@ function ConsumeBundleIngredients(stack, groups, amounts) {
 function AddItemIntoBundle(bundleStack, insertedStack, maxWeight, weightFunc) {
     if (insertedStack.isEmpty() || !insertedStack.getItem().canFitInsideContainerItems()) return 0
 
-    let nbt = bundleStack.getOrCreateTag()
-    if (!nbt.contains('Items')) {
-        nbt.put('Items', new $ListTag())
-    }
-    let currentWeight = GetBundleCountentWeight(bundleStack, weightFunc)
+    let contents = GetBundleContents(bundleStack)
+    let currentWeight = BundleContentsWeight(contents, weightFunc)
     let insertedWeight = weightFunc(insertedStack)
     if (insertedWeight <= 0 || currentWeight >= maxWeight) return 0
     let insertCount = Math.floor(Math.min(insertedStack.getCount(), (maxWeight - currentWeight) / insertedWeight))
-
     if (insertCount <= 0) return 0
 
+    let nbt = bundleStack.getOrCreateTag()
     let items = nbt.getList('Items', TAG_COMPOUND)
+    if (!nbt.contains('Items')) nbt.put('Items', /** @type {Internal.ListTag & Internal.Tag} */ (items))
     let remainder = insertedStack.copyWithCount(insertCount)
-    for (let i = 0; i < items.size() && !remainder.isEmpty(); i++) {
-        let matchItem = $ItemStack.of(items.getCompound(i))
+    for (let i = 0; i < contents.length && !remainder.isEmpty(); i++) {
+        let matchItem = contents[i]
         if (!$ItemStack.isSameItemSameTags(matchItem, remainder)) continue
         let mergeCount = Math.min(remainder.getCount(), matchItem.getMaxStackSize() - matchItem.getCount())
         if (mergeCount <= 0) continue

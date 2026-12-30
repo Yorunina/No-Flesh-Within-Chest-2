@@ -22,8 +22,7 @@ function LavaLifeCycleSystemEntityTick(customData, event, organItem, organIndex,
         if (entity.age % 1200 != 0) return
         let needHeal = entity.getMaxHealth() - entity.getHealth()
         if (needHeal <= 0) return
-        let curRelativePos = invTypeData.getSlotDefinition(organIndex).getRelativePosition()
-        let targetRelativePos = invTypeData.getRelativeSlotDefinition(curRelativePos.getX(), curRelativePos.getY() - TransdimensionalMechanizedRelativeYSlot)
+        let targetRelativePos = invTypeData.getOffsetSlot(organIndex, 0, -TransdimensionalMechanizedRelativeYSlot)
         if (!targetRelativePos) return
         let compressBlockItem = ccInv.getStackInSlot(targetRelativePos.getId())
 

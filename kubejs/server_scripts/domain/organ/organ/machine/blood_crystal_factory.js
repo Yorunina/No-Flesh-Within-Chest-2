@@ -41,8 +41,7 @@ function BloodCrystalFactoryEntityTick(customData, event, organItem, organIndex,
         return
     }
 
-    let curRelativePos = invTypeData.getSlotDefinition(organIndex).getRelativePosition()
-    let targetRelativePos = invTypeData.getRelativeSlotDefinition(curRelativePos.getX(), curRelativePos.getY() - TransdimensionalMechanizedRelativeYSlot)
+    let targetRelativePos = invTypeData.getOffsetSlot(organIndex, 0, -TransdimensionalMechanizedRelativeYSlot)
     if (!targetRelativePos) return
     let compressBlockItem = ccInv.getStackInSlot(targetRelativePos.getId())
     if (!compressBlockItem) return
@@ -53,46 +52,25 @@ function BloodCrystalFactoryEntityTick(customData, event, organItem, organIndex,
     entity.setHealth(entity.getHealth() - convertableHealth)
     CompactMachineUtil.fillFluid(server, room, 'up', Fluid.of('kubejs:blood_fluid', convertableHealth * 250), 'execute')
 
-    let itemHandlerLazyOpt = CompactMachineUtil.getItemHandler(server, room, 'down')
     let attack = 0, armor = 0, health = 0
-    if (!itemHandlerLazyOpt.isPresent()) return
-    let itemHandler = itemHandlerLazyOpt.resolve().get()
-    for (let i = 0; i < itemHandler.getSlots(); i++) {
-        let pItem = itemHandler.getStackInSlot(i)
-        if (pItem.is('kubejs:alpha_pheromone_serum')) {
-            attack += pItem.getCount()
-            itemHandler.extractItem(i, pItem.getCount(), false)
-            continue
-        }
-        if (pItem.is('kubejs:beta_pheromone_serum')) {
-            armor += pItem.getCount()
-            itemHandler.extractItem(i, pItem.getCount(), false)
-            continue
-        }
-        if (pItem.is('kubejs:gamma_pheromone_serum')) {
-            health += pItem.getCount()
-            itemHandler.extractItem(i, pItem.getCount(), false)
-            continue
-        }
+    /** @type {Record<string, (count: number) => void>} */
+    const serums = {
+        'kubejs:alpha_pheromone_serum': count => attack += count,
+        'kubejs:beta_pheromone_serum': count => armor += count,
+        'kubejs:gamma_pheromone_serum': count => health += count
     }
+    if (!CompactMachineUtil.extractMatchingItems(server, room, 'down',
+        stack => serums[stack.getId()] != null,
+        stack => serums[stack.getId()](stack.getCount()))) return
 
     let attackAttr = entity.getAttribute('minecraft:generic.attack_damage')
-    if (attackAttr) {
-        attackAttr.removePermanentModifier(BloodCrystalFactoryTempAttackUpUUID)
-        attackAttr.addPermanentModifier(new $AttributeModifier(BloodCrystalFactoryTempAttackUpUUID, BloodCrystalFactoryTempAttackUpIdentifier, attack, 'addition'))
-    }
+    if (attackAttr) MAAUtils.updateAttributeModifier(attackAttr, BloodCrystalFactoryTempAttackUpUUID, BloodCrystalFactoryTempAttackUpIdentifier, attack, 'addition')
 
     let armorAttr = entity.getAttribute('minecraft:generic.armor')
-    if (armorAttr) {
-        armorAttr.removePermanentModifier(BloodCrystalFactoryTempArmorUpUUID)
-        armorAttr.addPermanentModifier(new $AttributeModifier(BloodCrystalFactoryTempArmorUpUUID, BloodCrystalFactoryTempArmorUpIdentifier, armor, 'addition'))
-    }
+    if (armorAttr) MAAUtils.updateAttributeModifier(armorAttr, BloodCrystalFactoryTempArmorUpUUID, BloodCrystalFactoryTempArmorUpIdentifier, armor, 'addition')
 
     let healthAttr = entity.getAttribute('minecraft:generic.max_health')
-    if (healthAttr) {
-        healthAttr.removePermanentModifier(BloodCrystalFactoryTempHealthUpUUID)
-        healthAttr.addPermanentModifier(new $AttributeModifier(BloodCrystalFactoryTempHealthUpUUID, BloodCrystalFactoryTempHealthUpIdentifier, health, 'addition'))
-    }
+    if (healthAttr) MAAUtils.updateAttributeModifier(healthAttr, BloodCrystalFactoryTempHealthUpUUID, BloodCrystalFactoryTempHealthUpIdentifier, health, 'addition')
 }
 
 

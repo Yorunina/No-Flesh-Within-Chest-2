@@ -39,29 +39,16 @@ OrganKeyActiveEventModel.prototype = {
         let ccEntity = optional.get()
         let ccInstance = ccEntity.getChestCavityInstance()
         let ccInv = ccInstance.inventory
-        const onlyMap = new Map()
         let slotMap = ccInstance.getListenerMap(this.eventId)
         if (slotMap && slotMap.size() > 0) {
             let strategyFuncList = []
+            const collect = CreateOrganCollector(this.eventId, args, strategyFuncList)
             let onlyEffectMap = new Map()
             slotMap.forEach((slotIndex, slotType) => {
                 let curItem = ccInv.getStackInSlot(slotIndex)
                 if (!curItem || curItem.isEmpty() || curItem.id != itemId) return
                 let strategyModel = OrganStrategyMap[itemId]
-                let organEventStrategy = strategyModel ? strategyModel.strategyMap[this.eventId] : null
-                if (organEventStrategy) {
-                    if (organEventStrategy['only'] && !onlyMap.has(itemId)) {
-                        onlyMap.set(itemId, true)
-                        organEventStrategy['only'].forEach(e => {
-                            strategyFuncList.push(new PriorityArgsModel(e, args.concat(curItem, slotIndex, slotType)))
-                        })
-                    }
-                    if (organEventStrategy['default'] && organEventStrategy['default'].length > 0) {
-                        organEventStrategy['default'].forEach(e => {
-                            strategyFuncList.push(new PriorityArgsModel(e, args.concat(curItem, slotIndex, slotType)))
-                        })
-                    }
-                }
+                if (strategyModel) collect(strategyModel, curItem, slotIndex, slotType)
 
                 let modularItem = curItem.getItem()
                 if (TetraJSUtils.isModularItem(modularItem)) {

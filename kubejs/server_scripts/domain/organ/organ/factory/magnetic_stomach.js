@@ -23,15 +23,15 @@ function MagneticStomachEntityBeInteracted(customData, event, organItem, organIn
     const chestCavity = entity.chestCavityInstance
     const ccInv = chestCavity.inventory
     const invTypeData = chestCavity.getInventoryTypeData()
-    const filter = GetBundleContents(organItem)[0]
-    const drop = EntityQuery.firstItem(level, pos, 3, filter || null)
+    const filter = PeekBundleItem(organItem)
+    const drop = EntityQuery.firstItem(level, pos, 3, filter)
     if (!drop) return
-    const slots = GetItemDirectionSlots(invTypeData, organItem, organIndex)
-    if (!slots.length) return
-    const index = slots[0].getId()
+    const slot = GetItemDirectionSlot(invTypeData, organItem, organIndex)
+    if (!slot) return
+    const index = slot.getId()
     const target = ccInv.getStackInSlot(index)
     const stack = drop.getItem()
-    if (!CanMergeItemStacks(target, stack, ccInv.getMaxStackSize())) return
+    if (!ccInv.canMergeAt(index, stack)) return
     const merging = !target.isEmpty()
     const result = merging ? stack.copy() : stack
     if (merging) result.setCount(stack.getCount() + target.getCount())

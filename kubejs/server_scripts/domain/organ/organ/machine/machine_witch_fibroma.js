@@ -20,8 +20,7 @@ function MachineWitchStomachEntityTick(customData, event, organItem, organIndex,
 
     if (entity.age % 200 != 0) return
 
-    let curRelativePos = invTypeData.getSlotDefinition(organIndex).getRelativePosition()
-    let targetRelativePos = invTypeData.getRelativeSlotDefinition(curRelativePos.getX(), curRelativePos.getY() - TransdimensionalMechanizedRelativeYSlot)
+    let targetRelativePos = invTypeData.getOffsetSlot(organIndex, 0, -TransdimensionalMechanizedRelativeYSlot)
     if (!targetRelativePos) return
     let compressBlockItem = ccInv.getStackInSlot(targetRelativePos.getId())
 

@@ -222,10 +222,9 @@ function OrganItemCoolDownSlience(player, item) {
  * @returns {Internal.ChestCavitySlotDefinition[]}
  */
 function GetDirectionRelativeSlotByParam(invTypeData, organIndex, directionSet) {
-    let curRelativePosition = invTypeData.getSlotDefinition(organIndex).getRelativePosition()
     let relativeSlots = []
     for (let [offsetX, offsetY] of directionSet) {
-        let slotDefinition = invTypeData.getRelativeSlotDefinition(curRelativePosition.getX() + offsetX, curRelativePosition.getY() + offsetY)
+        let slotDefinition = invTypeData.getOffsetSlot(organIndex, offsetX, offsetY)
         if (!slotDefinition) continue
         relativeSlots.push(slotDefinition)
     }
@@ -243,15 +242,10 @@ function GetDirectionRelativeSlotByParam(invTypeData, organIndex, directionSet) 
  */
 function SetChestCavityOutput(customData, chestCavity, outputItem, targetIndex, updateEmpty) {
     let existingItem = chestCavity.inventory.getStackInSlot(targetIndex)
-    let output = outputItem.copy()
-    let update = updateEmpty
-    if (!existingItem.isEmpty()) {
-        output = existingItem.copy()
-        output.setCount(existingItem.getCount() + outputItem.getCount())
-        update = false
-    }
-    let slotType = chestCavity.inventoryTypeData.getSlotType(targetIndex)
-    SetChestCavityOrgan(customData, chestCavity, output, targetIndex, slotType, update)
+    const empty = existingItem.isEmpty()
+    const output = empty ? outputItem.copy() : existingItem.copyWithCount(existingItem.getCount() + outputItem.getCount())
+    const slotType = chestCavity.inventoryTypeData.getSlotType(targetIndex)
+    SetChestCavityOrgan(customData, chestCavity, output, targetIndex, slotType, empty && updateEmpty)
 }
 
 const ItemDirectionOffsets = [
@@ -266,14 +260,15 @@ const ItemDirectionOffsets = [
  * @param {Internal.InventoryTypeData} invTypeData
  * @param {Internal.ItemStack} organItem
  * @param {number} organIndex
- * @returns {Internal.ChestCavitySlotDefinition[]}
+ * @returns {Internal.ChestCavitySlotDefinition | null}
  */
-function GetItemDirectionSlots(invTypeData, organItem, organIndex) {
+function GetItemDirectionSlot(invTypeData, organItem, organIndex) {
     let nbt = organItem.getOrCreateTag()
     let state = nbt.getInt('direction_state')
     if (state < 0 || state >= ItemDirectionOffsets.length) {
         state = 0
         nbt.putInt('direction_state', state)
     }
-    return GetDirectionRelativeSlotByParam(invTypeData, organIndex, [ItemDirectionOffsets[state]])
+    const [dx, dy] = ItemDirectionOffsets[state]
+    return invTypeData.getOffsetSlot(organIndex, dx, dy)
 }

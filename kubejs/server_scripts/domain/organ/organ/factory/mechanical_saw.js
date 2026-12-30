@@ -23,9 +23,9 @@ function MechanicalSawEntityTick(customData, event, organItem, organIndex, slotT
     ChangeItemDamage(organItem, 1)
     let stressValue = chestCavity.getOrganScore('kubejs:stress')
     if (stressValue < 0) return
-    let belowSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[0, -1]])
-    if (belowSlot.length == 0) return
-    let curItem = ccInv.getStackInSlot(belowSlot[0].getId())
+    let belowSlot = invTypeData.getOffsetSlot(organIndex, 0, -1)
+    if (!belowSlot) return
+    let curItem = ccInv.getStackInSlot(belowSlot.getId())
     if (curItem.isEmpty()) return
     let outputItem = null
     let recipe = mechanicalSawOrganRecipe(curItem)
@@ -36,29 +36,12 @@ function MechanicalSawEntityTick(customData, event, organItem, organIndex, slotT
     } else {
         outputItem = recipe
     }
-    const beltEffect = GetFactoryBeltEffect(chestCavity)
-    if (beltEffect == 1) {
-        if (curItem.getCount() == 1 && organItem.getNbt().contains('otherbeltmode')) {
-            curItem.shrink(1)
-            ChangeItemDamage(organItem, -5)
-            let targetIndex = belowSlot[0].getId()
-            let targetSlotType = chestCavity.inventoryTypeData.getSlotType(targetIndex)
-            SetChestCavityOrgan(customData, chestCavity, outputItem.copy(), targetIndex, targetSlotType, true)
-        } else {
-            let outputSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[1, -1]])
-            if (outputSlot.length == 0) return
-            let existingItem = ccInv.getStackInSlot(outputSlot[0].getId())
-            if (!CanMergeItemStacks(existingItem, outputItem, ccInv.getMaxStackSize())) return
-
-            curItem.shrink(1)
-            ChangeItemDamage(organItem, -5)
-            SetChestCavityOutput(customData, chestCavity, outputItem, outputSlot[0].getId(), true)
-        }
-    } else {
-        curItem.shrink(1)
-        ChangeItemDamage(organItem, -5)
-        SpawnLootAtLocation(level, player.blockPosition(), [outputItem])
-    }
+    const belt = GetFactoryBeltEffect(chestCavity) == 1
+    const target = belt ? FactoryOutputSlot(chestCavity, belowSlot, curItem, organItem, outputItem) : null
+    if (belt && !target) return
+    curItem.shrink(1)
+    ChangeItemDamage(organItem, -5)
+    WriteFactoryOutput(customData, player, outputItem, target)
 }
 
 /**
@@ -79,9 +62,9 @@ function MechanicalSawKeyActive(customData, event, organItem, organIndex, slotTy
     let stressValue = chestCavity.getOrganScore('kubejs:stress')
     if (stressValue < 0) return
     if (slotType == FastWorkingSlot) {
-        let belowSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[0, -1]])
-        if (belowSlot.length == 0) return
-        let curItem = ccInv.getStackInSlot(belowSlot[0].getId())
+        let belowSlot = invTypeData.getOffsetSlot(organIndex, 0, -1)
+        if (!belowSlot) return
+        let curItem = ccInv.getStackInSlot(belowSlot.getId())
         if (curItem.isEmpty()) return
         let itemCount = curItem.getCount()
         let testItem = curItem.copy()
@@ -126,23 +109,8 @@ function MechanicalSawBlockRightClicked(customData, event, organItem, organIndex
 function MechanicalSawAttributeEntityTick(customData, event, organItem, organIndex, slotType) {
     const player = event.entity
     if (!player.isPlayer()) return
-    if (organItem.getDamageValue() == 100) {
-        let staleAttribute = player.getAttribute('attributeslib:armor_pierce')
-        if (staleAttribute) staleAttribute.removeModifier(mechanicalSawUUID)
-        return
-    }
-    const chestCavity = player.chestCavityInstance
-    const attributeInstance = player.getAttribute('attributeslib:armor_pierce')
-    if (!attributeInstance) return
-    let stressValue = chestCavity.getOrganScore('kubejs:stress')
-    if (stressValue < 0) {
-        attributeInstance.removeModifier(mechanicalSawUUID)
-        return
-    }
-    let remaining = organItem.getMaxDamage() - organItem.getDamageValue()
-    attributeInstance.removeModifier(mechanicalSawUUID)
-    let attributeModifier = new $AttributeModifier(mechanicalSawUUID, 'MechanicalSaw', (stressValue * remaining) / 200, $Operation.ADDITION)
-    attributeInstance.addPermanentModifier(attributeModifier)
+    UpdateFactoryAttribute(player, organItem, 'attributeslib:armor_pierce', mechanicalSawUUID, 'MechanicalSaw',
+        (stress, remaining) => stress * remaining / 200)
 }
 
 /**

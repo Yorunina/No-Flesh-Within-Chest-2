@@ -22,22 +22,18 @@ function TeleportIntestineItemRightClicked(customData, event, organItem, organIn
     const chestCavity = entity.chestCavityInstance
     const ccInv = chestCavity.inventory
     const invTypeData = chestCavity.getInventoryTypeData()
-    let contents = GetBundleContents(organItem)
-    let filterItem = contents[0]
+    let filterItem = PeekBundleItem(organItem)
     if (filterItem != null) {
         if (filterItem.getId() != item.getId()) return
     }
-    let targetSlot = GetItemDirectionSlots(invTypeData, organItem, organIndex)
-    if (targetSlot.length == 0) return
-    let targetSlotDef = targetSlot[0]
-    let targetSlotIndex = targetSlotDef.getId()
+    let targetSlot = GetItemDirectionSlot(invTypeData, organItem, organIndex)
+    if (!targetSlot) return
+    let targetSlotIndex = targetSlot.getId()
     let targetItem = ccInv.getStackInSlot(targetSlotIndex)
     if (targetItem.isEmpty()) {
         let newItem = item.copy()
         item.shrink(item.getCount())
-        let targetIndex = targetSlot[0].getId()
-        let targetSlotType = chestCavity.inventoryTypeData.getSlotType(targetIndex)
-        SetChestCavityOrgan(customData, chestCavity, newItem, targetIndex, targetSlotType, true)
+        SetChestCavityOrgan(customData, chestCavity, newItem, targetSlotIndex, targetSlot.getType(), true)
         entity.addItemCooldown(organItem, 20 * 5)
     }
 }

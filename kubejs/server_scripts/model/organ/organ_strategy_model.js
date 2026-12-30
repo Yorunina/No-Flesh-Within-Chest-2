@@ -111,3 +111,17 @@ function SendOrganSkillWheelItem(player, type, slot, item) {
     }
     EnqueueSendData(player, 'update_organ_skill_wheel_item', data)
 }
+
+function CreateOrganCollector(eventId, args, queue) {
+    const seen = new Set()
+    return (model, item, index, slotType) => {
+        const strategy = model.strategyMap[eventId]
+        if (!strategy) return
+        const enqueue = entry => queue.push(new PriorityArgsModel(entry, args.concat(item, index, slotType)))
+        if (strategy.only && !seen.has(model.itemId)) {
+            seen.add(model.itemId)
+            strategy.only.forEach(enqueue)
+        }
+        if (strategy.default) strategy.default.forEach(enqueue)
+    }
+}

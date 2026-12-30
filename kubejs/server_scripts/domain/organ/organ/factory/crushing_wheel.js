@@ -23,62 +23,27 @@ function CrushingWheelEntityTick(customData, event, organItem, organIndex, slotT
     let stressValue = chestCavity.getOrganScore('kubejs:stress')
     if (stressValue < 0) return
     let groups = GetBundleIngredientGroups(organItem)
-    if (groups.length != 1) {
-        return
-    }
+    if (groups.length != 1) return
+    const input = groups[0].item
+    const outputs = crushingWheelOrganRecipe(input) || GetProcessingRecipeResults(level, input,
+        [$CreateRecipesType.CRUSHING, $CreateRecipesType.MILLING], chestCavity, organIndex)
+    if (!outputs.length) return
 
-    let curItem = groups[0].item
-    if (curItem.isEmpty()) return
-    let outputItemList = null
-    let recipe = crushingWheelOrganRecipe(curItem)
-    if (recipe == null) {
-        outputItemList = GetProcessingRecipeResults(level, curItem, [$CreateRecipesType.CRUSHING, $CreateRecipesType.MILLING], chestCavity, organIndex)
-    } else {
-        outputItemList = recipe
+    let target = null
+    let below = false
+    if (GetFactoryBeltEffect(chestCavity) == 1) {
+        below = groups[0].count == 1 && organItem.getNbt().contains('otherbeltmode')
+        target = chestCavity.getInventoryTypeData().getOffsetSlot(organIndex, below ? 0 : 1, 1)
+        if (!target) return
+        const inventory = chestCavity.inventory
+        if (below && !inventory.getStackInSlot(target.getId()).isEmpty()) return
+        if (!inventory.canMergeAt(target.getId(), outputs[0])) return
     }
-    if (outputItemList.length <= 0) return
-    let firstOutput = outputItemList[0]
-    let otherOutputs = []
-    for (let i = 1; i < outputItemList.length; i++) {
-        otherOutputs.push(outputItemList[i])
-    }
-
-    const beltEffect = GetFactoryBeltEffect(chestCavity)
-    const ccInv = chestCavity.inventory
-    const invTypeData = chestCavity.getInventoryTypeData()
-    if (beltEffect == 1) {
-        if (groups[0].count == 1 && organItem.getNbt().contains('otherbeltmode')) {
-            let belowSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[0, 1]])
-            if (belowSlot.length == 0) return
-            let belowItem = ccInv.getStackInSlot(belowSlot[0].getId())
-            if (!belowItem.isEmpty()) return
-            if (!ConsumeBundleIngredients(organItem, groups, [1])) return
-            ChangeItemDamage(organItem, -5)
-            let targetIndex = belowSlot[0].getId()
-            let targetSlotType = chestCavity.inventoryTypeData.getSlotType(targetIndex)
-            SetChestCavityOrgan(customData, chestCavity, firstOutput.copy(), targetIndex, targetSlotType, true)
-            if (otherOutputs.length > 0) {
-                SpawnLootAtLocation(level, player.blockPosition(), otherOutputs)
-            }
-        } else {
-            let outputSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[1, 1]])
-            if (outputSlot.length == 0) return
-            let outputItem = ccInv.getStackInSlot(outputSlot[0].getId())
-            if (!CanMergeItemStacks(outputItem, firstOutput, ccInv.getMaxStackSize())) return
-
-            if (!ConsumeBundleIngredients(organItem, groups, [1])) return
-            ChangeItemDamage(organItem, -5)
-            SetChestCavityOutput(customData, chestCavity, firstOutput, outputSlot[0].getId(), false)
-
-            if (otherOutputs.length > 0) {
-                SpawnLootAtLocation(level, player.blockPosition(), otherOutputs)
-            }
-        }
-    } else {
-        if (!ConsumeBundleIngredients(organItem, groups, [1])) return
-        ChangeItemDamage(organItem, -5)
-        SpawnLootAtLocation(level, player.blockPosition(), outputItemList)
-    }
+    if (!ConsumeBundleIngredients(organItem, groups, [1])) return
+    ChangeItemDamage(organItem, -5)
+    if (target) SetChestCavityOutput(customData, chestCavity, outputs[0], target.getId(), below)
+    const drops = target ? outputs.slice(1) : outputs
+    if (drops.length) SpawnLootAtLocation(level, player.blockPosition(), drops)
 }
 /**
  * 处理器官事件：key_active。
@@ -131,39 +96,8 @@ function CrushingWheelKeyActive(customData, event, organItem, organIndex, slotTy
 function CrushingWheelAttributeEntityTick(customData, event, organItem, organIndex, slotType) {
     const player = event.entity
     if (!player.isPlayer()) return
-    if (organItem.getDamageValue() == 100) {
-        let staleAttribute = player.getAttribute('minecraft:generic.attack_damage')
-        if (staleAttribute) staleAttribute.removeModifier(crushingWheelUUID)
-        return
-    }
-    const chestCavity = player.chestCavityInstance
-    const attributeInstance = player.getAttribute('minecraft:generic.attack_damage')
-    if (!attributeInstance) return
-    let stressValue = chestCavity.getOrganScore('kubejs:stress')
-    if (stressValue < 0) {
-        attributeInstance.removeModifier(crushingWheelUUID)
-        return
-    }
-    let remaining = organItem.getMaxDamage() - organItem.getDamageValue()
-    let mainhand = player.mainHandItem
-    let isHoldingWrench = false
-    if (!mainhand.isEmpty()) {
-        if (mainhand.hasTag('forge:tools/wrench')) {
-            isHoldingWrench = true
-        }
-    }
-    if (isHoldingWrench) {
-        attributeInstance.removeModifier(crushingWheelUUID)
-        let attributeModifier = new $AttributeModifier(
-            crushingWheelUUID,
-            'CrushingWheel',
-            (stressValue * remaining) / 2,
-            $Operation.ADDITION
-        )
-        attributeInstance.addPermanentModifier(attributeModifier)
-    } else {
-        attributeInstance.removeModifier(crushingWheelUUID)
-    }
+    UpdateFactoryAttribute(player, organItem, 'minecraft:generic.attack_damage', crushingWheelUUID, 'CrushingWheel',
+        (stress, remaining) => player.mainHandItem.hasTag('forge:tools/wrench') ? stress * remaining / 2 : null)
 }
 
 /**

@@ -14,11 +14,10 @@ function BasinChestCavityUpdate(customData, event, organItem, organIndex, slotTy
     const chestCavity = player.chestCavityInstance
     const ccInv = chestCavity.inventory
     const invTypeData = chestCavity.getInventoryTypeData()
-    let aboveSlots = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[0, -1]])
-    if (aboveSlots.length == 0) return
+    let aboveSlot = invTypeData.getOffsetSlot(organIndex, 0, -1)
+    if (!aboveSlot) return
 
-    let aboveSlotDef = aboveSlots[0]
-    let aboveSlotIndex = aboveSlotDef.getId()
+    let aboveSlotIndex = aboveSlot.getId()
     let aboveItem = ccInv.getStackInSlot(aboveSlotIndex)
 
     if (aboveItem.isEmpty()) return

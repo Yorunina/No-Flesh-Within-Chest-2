@@ -48,11 +48,11 @@ OrganTakeOffStrategyModel.prototype = {
         })
         const invTypeData = ccInstance.getInventoryTypeData()
         const oldInvTypeData = ccInstance.getOldInventoryTypeData()
-        const onlyMap = new Map()
         let oldContainerSize = oldccInv.getContainerSize()
         let newContainerSize = ccInv.getContainerSize()
 
         let strategyFuncList = []
+        const collect = CreateOrganCollector(this.eventId, args, strategyFuncList)
         const onlyEffectMap = new Map()
         for (let i = 0; i < oldContainerSize; i++) {
             let oldSlotType = oldInvTypeData.getSlotType(i)
@@ -74,20 +74,7 @@ OrganTakeOffStrategyModel.prototype = {
                     ccInstance.removeListener(eventId, i)
                 })
 
-                let organEventStrategy = strategyModel.strategyMap[this.eventId]
-                if (organEventStrategy) {
-                    if (organEventStrategy['only'] && !onlyMap.has(itemId)) {
-                        onlyMap.set(itemId, true)
-                        organEventStrategy['only'].forEach(e => {
-                            strategyFuncList.push(new PriorityArgsModel(e, args.concat(oldItem, i, oldSlotType)))
-                        })
-                    }
-                    if (organEventStrategy['default']) {
-                        organEventStrategy['default'].forEach(e => {
-                            strategyFuncList.push(new PriorityArgsModel(e, args.concat(oldItem, i, oldSlotType)))
-                        })
-                    }
-                }
+                collect(strategyModel, oldItem, i, oldSlotType)
             }
 
             let modularItem = oldItem.getItem()

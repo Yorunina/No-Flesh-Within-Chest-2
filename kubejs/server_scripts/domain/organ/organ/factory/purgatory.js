@@ -35,9 +35,9 @@ function PurgatoryEntityDoDamage(customData, event, organItem, organIndex, slotT
     }
     if (organItem.getDamageValue() == 100) {
         const invTypeData = chestCavity.getInventoryTypeData()
-        let leftSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[-1, 0]])
-        if (leftSlot.length == 0) return
-        let leftSlotIndex = leftSlot[0].getId()
+        let leftSlot = invTypeData.getOffsetSlot(organIndex, -1, 0)
+        if (!leftSlot) return
+        let leftSlotIndex = leftSlot.getId()
         let replacementItem = ccInv.getStackInSlot(leftSlotIndex)
         if (!replacementItem.isEmpty()) return
         let newItem = organItem.copy()

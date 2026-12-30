@@ -18,25 +18,22 @@ function BrassFunnelChestCavityUpdate(customData, event, organItem, organIndex, 
 
     const inventory = chestCavity.inventory
     const invTypeData = chestCavity.getInventoryTypeData()
-    let belowSlots = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[0, 1]])
-    if (belowSlots.length == 0) return
+    let belowSlot = invTypeData.getOffsetSlot(organIndex, 0, 1)
+    if (!belowSlot) return
 
-    let belowSlotDef = belowSlots[0]
-    let belowSlotIndex = belowSlotDef.getId()
+    let belowSlotIndex = belowSlot.getId()
     let belowItem = inventory.getStackInSlot(belowSlotIndex)
 
     // 如果下方没有物品，不执行
     if (belowItem.isEmpty()) return
     if (belowItem.getItem() instanceof $BundleItem) return
-    let contents = GetBundleContents(organItem)
-    let filterItem = contents[0]
+    let filterItem = PeekBundleItem(organItem)
     if (filterItem != null) {
         if (filterItem.getId() != belowItem.getId()) return
     }
-    let rightSlots = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[1, 0]])
-    if (rightSlots.length == 0) return
-    let rightSlotDef = rightSlots[0]
-    let rightSlotIndex = rightSlotDef.getId()
+    let rightSlot = invTypeData.getOffsetSlot(organIndex, 1, 0)
+    if (!rightSlot) return
+    let rightSlotIndex = rightSlot.getId()
     let rightItem = inventory.getStackInSlot(rightSlotIndex)
     if (rightItem.isEmpty() || rightItem.getCount() != 1) return
     // 仅通用储物器官可接收物流；过滤器、催化物槽和普通物品不能成为伪容器。

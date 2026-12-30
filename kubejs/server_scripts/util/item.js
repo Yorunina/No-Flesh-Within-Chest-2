@@ -201,22 +201,6 @@ function ChangeItemDamage(organItem, amount) {
 }
 
 /**
- * 检查产物能否完整放入目标堆叠，同时遵守物品与槽位上限。
- * @param {Internal.ItemStack} existingItem
- * @param {Internal.ItemStack | null} outputItem
- * @param {number} [slotLimit]
- * @returns {boolean}
- */
-function CanMergeItemStacks(existingItem, outputItem, slotLimit) {
-    if (!outputItem || outputItem.isEmpty()) return false
-    let limit = outputItem.getMaxStackSize()
-    if (slotLimit != null) limit = Math.min(limit, slotLimit)
-    if (existingItem.isEmpty()) return outputItem.getCount() <= limit
-    return $ItemStack.isSameItemSameTags(existingItem, outputItem)
-        && existingItem.getCount() + outputItem.getCount() <= Math.min(limit, existingItem.getMaxStackSize())
-}
-
-/**
  * 按顺序查找 Create 加工配方，每次调用重新抽取随机产物。
  * @param {Internal.Level} level
  * @param {Internal.ItemStack} inputItem
@@ -258,23 +242,6 @@ function ScaleItemOutputs(outputs, count) {
         result.push(stack)
     }
     return result
-}
-
-/**
- * 读取匹配 Tetra 增益键的等级，未找到时返回 0。
- * @param {Internal.ItemStack | null} stack
- * @param {string} improvementKey
- * @returns {number}
- */
-function GetImprovementLevel(stack, improvementKey) {
-    if (!stack || !stack.hasNBT()) return 0
-    let level = 0
-    stack.getNbt()
-        .getAllKeys()
-        .forEach(key => {
-            if (key.endsWith(':' + improvementKey)) level = stack.getNbt().getInt(key)
-        })
-    return level
 }
 
 /**

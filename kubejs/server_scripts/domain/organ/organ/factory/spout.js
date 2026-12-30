@@ -17,24 +17,19 @@ const spoutUUID = UUID.fromString('712EA98A-C8AD-6AAF-5B11-656D0EED2DE9')
  */
 function SpoutEntityTick(customData, event, organItem, organIndex, slotType) {
     const player = event.entity
-    const level = player.level
     const chestCavity = player.chestCavityInstance
     const ccInv = chestCavity.inventory
     const invTypeData = chestCavity.getInventoryTypeData()
     ChangeItemDamage(organItem, 1)
     let stressValue = chestCavity.getOrganScore('kubejs:stress')
     if (stressValue < 0) return
-    let aboveSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[0, 1]])
-    if (aboveSlot.length == 0) return
-    let aboveSlotDef = aboveSlot[0]
-    let aboveSlotIndex = aboveSlotDef.getId()
+    let aboveSlot = invTypeData.getOffsetSlot(organIndex, 0, 1)
+    if (!aboveSlot) return
+    let aboveSlotIndex = aboveSlot.getId()
     let inputItem = ccInv.getStackInSlot(aboveSlotIndex)
     if (inputItem.isEmpty()) return
-    let contents = GetBundleContents(organItem)
-    if (contents.length == 0) return
-    // Drain a detached canister; failed simulation/execution cannot alter the source.
-    let bundleItem = contents[0].copy()
-    if (bundleItem.getId() != 'createdieselgenerators:canister') return
+    let bundleItem = PeekBundleItem(organItem)
+    if (!bundleItem || bundleItem.getId() != 'createdieselgenerators:canister') return
     let tankHandler = GetItemFluidHandler(bundleItem)
     if (!tankHandler) return
     let tankFluid = tankHandler.getFluid()
@@ -42,21 +37,9 @@ function SpoutEntityTick(customData, event, organItem, organIndex, slotType) {
     if (spoutRecipe == null) return
     let outputItem = spoutRecipe.output
     let fluidToRemove = spoutRecipe.fluidToRemove
-    const beltEffect = GetFactoryBeltEffect(chestCavity)
-    let targetIndex = -1
-    let replaceInput = false
-    if (beltEffect == 1) {
-        if (inputItem.getCount() == 1 && organItem.hasNBT() && organItem.getNbt().contains('otherbeltmode')) {
-            targetIndex = aboveSlotIndex
-            replaceInput = true
-        } else {
-            let outputSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[1, 1]])
-            if (outputSlot.length == 0) return
-            targetIndex = outputSlot[0].getId()
-            let existingItem = ccInv.getStackInSlot(targetIndex)
-            if (!CanMergeItemStacks(existingItem, outputItem, ccInv.getMaxStackSize())) return
-        }
-    }
+    const belt = GetFactoryBeltEffect(chestCavity) == 1
+    const target = belt ? FactoryOutputSlot(chestCavity, aboveSlot, inputItem, organItem, outputItem) : null
+    if (belt && !target) return
     // Quantity is an execution condition, not part of recipe identity.
     if (!tankFluid.containsFluid(fluidToRemove)) return
     let simulated = tankHandler.drain(fluidToRemove, 'simulate')
@@ -67,22 +50,7 @@ function SpoutEntityTick(customData, event, organItem, organIndex, slotType) {
     organItem.getNbt().getList('Items', TAG_COMPOUND).set(0, tankHandler.getContainer().save(new $CompoundTag()))
     inputItem.shrink(1)
     ChangeItemDamage(organItem, -5)
-    if (beltEffect == 1) {
-        if (replaceInput) {
-            let targetSlotType = chestCavity.inventoryTypeData.getSlotType(targetIndex)
-            SetChestCavityOrgan(customData, chestCavity, outputItem.copy(), targetIndex, targetSlotType, true)
-        } else {
-            SetChestCavityOutput(
-                customData,
-                chestCavity,
-                outputItem,
-                targetIndex,
-                !chestCavity.getOrganQueryIndex().hasItem('kubejs:factory_heart', true, FactoryCoreSlot)
-            )
-        }
-    } else {
-        SpawnLootAtLocation(level, player.blockPosition(), [outputItem])
-    }
+    WriteFactoryOutput(customData, player, outputItem, target, aboveSlot)
 }
 
 /**
@@ -96,25 +64,8 @@ function SpoutEntityTick(customData, event, organItem, organIndex, slotType) {
  */
 function SpoutAttributeEntityTick(customData, event, organItem, organIndex, slotType) {
     const player = event.entity
-    if (organItem.getDamageValue() == 100) {
-        let staleAttribute = player.getAttribute('minecraft:generic.max_health')
-        if (staleAttribute) staleAttribute.removeModifier(spoutUUID)
-        return
-    }
-    const chestCavity = player.chestCavityInstance
-    let stressValue = chestCavity.getOrganScore('kubejs:stress')
-    if (stressValue < 0) {
-        let staleAttribute = player.getAttribute('minecraft:generic.max_health')
-        if (staleAttribute) staleAttribute.removeModifier(spoutUUID)
-        return
-    }
-    let remaining = organItem.getMaxDamage() - organItem.getDamageValue()
-    let value = remaining / 10
-    const attributeInstance = player.getAttribute('minecraft:generic.max_health')
-    if (!attributeInstance) return
-    attributeInstance.removeModifier(spoutUUID)
-    let attributeModifier = new $AttributeModifier(spoutUUID, 'Spout', stressValue * value, $Operation.ADDITION)
-    attributeInstance.addPermanentModifier(attributeModifier)
+    UpdateFactoryAttribute(player, organItem, 'minecraft:generic.max_health', spoutUUID, 'Spout',
+        (stress, remaining) => stress * (remaining / 10))
 }
 
 /**

@@ -26,9 +26,9 @@ function EncasedFanEntityTick(customData, event, organItem, organIndex, slotType
     ChangeItemDamage(organItem, 1)
     let stressValue = chestCavity.getOrganScore('kubejs:stress')
     if (stressValue < 0) return
-    let belowSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[0, 1]])
-    if (belowSlot.length == 0) return
-    let curItem = ccInv.getStackInSlot(belowSlot[0].getId())
+    let belowSlot = invTypeData.getOffsetSlot(organIndex, 0, 1)
+    if (!belowSlot) return
+    let curItem = ccInv.getStackInSlot(belowSlot.getId())
     if (curItem.isEmpty()) return
     let recipe = encasedFanOrganRecipe(curItem)
     let outputItem = null
@@ -46,37 +46,13 @@ function EncasedFanEntityTick(customData, event, organItem, organIndex, slotType
     } else {
         outputItem = recipe
     }
-    const beltEffect = GetFactoryBeltEffect(chestCavity)
-    if (beltEffect == 1) {
-        if (curItem.getCount() == 1 && organItem.getNbt().contains('otherbeltmode')) {
-            curItem.shrink(1)
-            ChangeItemDamage(organItem, -5)
-            let targetIndex = belowSlot[0].getId()
-            let targetSlotType = chestCavity.inventoryTypeData.getSlotType(targetIndex)
-            SetChestCavityOrgan(customData, chestCavity, outputItem.copy(), targetIndex, targetSlotType, true)
-        } else {
-            let outputSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[1, 1]])
-            if (outputSlot.length == 0) return
-            let existingItem = ccInv.getStackInSlot(outputSlot[0].getId())
-            if (!CanMergeItemStacks(existingItem, outputItem, ccInv.getMaxStackSize())) return
-
-            curItem.shrink(1)
-            ChangeItemDamage(organItem, -5)
-            SetChestCavityOutput(
-                customData,
-                chestCavity,
-                outputItem,
-                outputSlot[0].getId(),
-                !chestCavity.getOrganQueryIndex().hasItem('kubejs:factory_heart', true, FactoryCoreSlot)
-            )
-            if (slotType == DigestSlot) encasedFanResetGreedyThroatCooldown(player, chestCavity)
-        }
-    } else {
-        curItem.shrink(1)
-        ChangeItemDamage(organItem, -5)
-        SpawnLootAtLocation(level, player.blockPosition(), [outputItem])
-        if (slotType == DigestSlot) encasedFanResetGreedyThroatCooldown(player, chestCavity)
-    }
+    const belt = GetFactoryBeltEffect(chestCavity) == 1
+    const target = belt ? FactoryOutputSlot(chestCavity, belowSlot, curItem, organItem, outputItem) : null
+    if (belt && !target) return
+    curItem.shrink(1)
+    ChangeItemDamage(organItem, -5)
+    WriteFactoryOutput(customData, player, outputItem, target, belowSlot)
+    if (slotType == DigestSlot && (!target || target.getId() != belowSlot.getId())) encasedFanResetGreedyThroatCooldown(player, chestCavity)
 }
 
 /**
@@ -114,9 +90,9 @@ function EncasedFanKeyActive(customData, event, organItem, organIndex, slotType)
     let stressValue = chestCavity.getOrganScore('kubejs:stress')
     if (stressValue < 0) return
     if (slotType == FastWorkingSlot) {
-        let belowSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[0, 1]])
-        if (belowSlot.length == 0) return
-        let curItem = ccInv.getStackInSlot(belowSlot[0].getId())
+        let belowSlot = invTypeData.getOffsetSlot(organIndex, 0, 1)
+        if (!belowSlot) return
+        let curItem = ccInv.getStackInSlot(belowSlot.getId())
         if (curItem.isEmpty()) return
         let itemCount = curItem.getCount()
         let recipe = encasedFanOrganRecipe(curItem)
@@ -151,24 +127,14 @@ function EncasedFanModeEntityTick(customData, event, organItem, organIndex, slot
     if (slotType == DigestSlot) {
         ChangeItemDamage(organItem, -5)
     }
-    if (organItem.getDamageValue() == 100) {
-        let staleAttribute = player.getAttribute('ars_nouveau:ars_nouveau.perk.mana_regen')
-        if (staleAttribute) staleAttribute.removeModifier(encasedFanUUID)
-        return
-    }
     const level = player.level
-    const chestCavity = event.chestCavity
-    let stressValue = chestCavity.getOrganScore('kubejs:stress')
-    if (stressValue < 0) {
-        let staleAttribute = player.getAttribute('ars_nouveau:ars_nouveau.perk.mana_regen')
-        if (staleAttribute) staleAttribute.removeModifier(encasedFanUUID)
-        return
-    }
-    let remaining = organItem.getMaxDamage() - organItem.getDamageValue()
-    const fanEffect = encasedFanMode(organItem)
-    if (fanEffect != 3) {
-        let staleAttribute = player.getAttribute('ars_nouveau:ars_nouveau.perk.mana_regen')
-        if (staleAttribute) staleAttribute.removeModifier(encasedFanUUID)
+    const stressValue = event.chestCavity.getOrganScore('kubejs:stress')
+    const remaining = organItem.getMaxDamage() - organItem.getDamageValue()
+    const fanEffect = stressValue < 0 || organItem.getDamageValue() == 100 ? 0 : encasedFanMode(organItem)
+    const mana = player.getAttribute('ars_nouveau:ars_nouveau.perk.mana_regen')
+    if (mana) {
+        if (fanEffect == 3) MAAUtils.updateAttributeModifier(mana, encasedFanUUID, 'Encasedfan', stressValue * remaining / 100, $Operation.ADDITION)
+        else mana.removeModifier(encasedFanUUID)
     }
     if (fanEffect == 1) {
         let fireTick = player.getRemainingFireTicks()
@@ -183,14 +149,6 @@ function EncasedFanModeEntityTick(customData, event, organItem, organIndex, slot
         if (remaining < 90) return
         if (player.age % 200 != 0) return
         RecoverPlayerHungerAndSaturation(player, 20)
-    } else if (fanEffect == 3) {
-        const attributeInstance = event.entity.getAttribute('ars_nouveau:ars_nouveau.perk.mana_regen')
-        if (!attributeInstance) return
-        let stressValue = chestCavity.getOrganScore('kubejs:stress')
-        let remaining = organItem.getMaxDamage() - organItem.getDamageValue()
-        attributeInstance.removeModifier(encasedFanUUID)
-        let attributeModifier = new $AttributeModifier(encasedFanUUID, 'Encasedfan', (stressValue * remaining) / 100, $Operation.ADDITION)
-        attributeInstance.addPermanentModifier(attributeModifier)
     } else if (fanEffect == 4) {
         if (stressValue < 2) return
         if (!player.isCrouching()) return
@@ -224,7 +182,7 @@ function EncasedFanOrganTakeOff(customData, event, organItem, organIndex, slotTy
  * @returns {number}
  */
 function encasedFanMode(organItem) {
-    let catalyst = GetBundleContents(organItem)[0]
+    let catalyst = PeekBundleItem(organItem)
     if (!catalyst || catalyst.isEmpty()) return 0
     switch (String(catalyst.getId())) {
         case 'create_connected:fan_blasting_catalyst': return 1

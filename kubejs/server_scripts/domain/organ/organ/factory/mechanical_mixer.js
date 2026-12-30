@@ -23,9 +23,9 @@ function MechanicalMixerEntityTick(customData, event, organItem, organIndex, slo
     ChangeItemDamage(organItem, 1)
     let stressValue = chestCavity.getOrganScore('kubejs:stress')
     if (stressValue < 0) return
-    let basinSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[0, 2]])
-    if (basinSlot.length == 0) return
-    let basinItem = ccInv.getStackInSlot(basinSlot[0].getId())
+    let basinSlot = invTypeData.getOffsetSlot(organIndex, 0, 2)
+    if (!basinSlot) return
+    let basinItem = ccInv.getStackInSlot(basinSlot.getId())
     if (basinItem.getId() != 'kubejs:basin') return
     let groups = GetBundleIngredientGroups(basinItem)
     if (groups.length == 0 || groups.length > 2) return
@@ -43,17 +43,15 @@ function MechanicalMixerEntityTick(customData, event, organItem, organIndex, slo
             AddItemIntoBundle(basinItem, outputItem, 1, pStack => pStack.getMaxStackSize() / 64)
             if (outputItem1 && !outputItem1.isEmpty()) SpawnLootAtLocation(level, player.blockPosition(), [outputItem1])
         } else {
-            let outputSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[1, 1]])
-            if (outputSlot.length == 0) return
-            let existingItem = ccInv.getStackInSlot(outputSlot[0].getId())
-            if (!CanMergeItemStacks(existingItem, outputItem, ccInv.getMaxStackSize())) return
+            const outputSlot = invTypeData.getOffsetSlot(organIndex, 1, 1)
+            if (!outputSlot || !ccInv.canMergeAt(outputSlot.getId(), outputItem)) return
             if (!ConsumeBundleIngredients(basinItem, groups, groups.map(group => 1))) return
             ChangeItemDamage(organItem, -5)
             SetChestCavityOutput(
                 customData,
                 chestCavity,
                 outputItem,
-                outputSlot[0].getId(),
+                outputSlot.getId(),
                 !chestCavity.getOrganQueryIndex().hasItem('kubejs:factory_heart', true, FactoryCoreSlot)
             )
             if (outputItem1 != null) {
@@ -101,25 +99,8 @@ function MechanicalMixerEntityTick(customData, event, organItem, organIndex, slo
 function MechanicalMixerAttributeEntityTick(customData, event, organItem, organIndex, slotType) {
     const player = event.entity
     if (!player.isPlayer()) return
-    if (organItem.getDamageValue() == 100) {
-        let staleAttribute = player.getAttribute('minecraft:generic.armor')
-        if (staleAttribute) staleAttribute.removeModifier(mechanicalMixerUUID)
-        return
-    }
-    const chestCavity = player.chestCavityInstance
-    const attributeInstance = player.getAttribute('minecraft:generic.armor')
-    if (!attributeInstance) return
-    let stressValue = chestCavity.getOrganScore('kubejs:stress')
-    if (stressValue < 0) {
-        attributeInstance.removeModifier(mechanicalMixerUUID)
-        return
-    }
-    let remaining = organItem.getMaxDamage() - organItem.getDamageValue()
-    let value = stressValue * Math.ceil(remaining / 10) * 0.5
-
-    attributeInstance.removeModifier(mechanicalMixerUUID)
-    let attributeModifier = new $AttributeModifier(mechanicalMixerUUID, 'MechanicalMixer', value, $Operation.ADDITION)
-    attributeInstance.addPermanentModifier(attributeModifier)
+    UpdateFactoryAttribute(player, organItem, 'minecraft:generic.armor', mechanicalMixerUUID, 'MechanicalMixer',
+        (stress, remaining) => stress * Math.ceil(remaining / 10) * 0.5)
 }
 
 /**

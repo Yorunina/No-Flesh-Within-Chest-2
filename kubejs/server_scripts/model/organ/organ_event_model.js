@@ -40,11 +40,11 @@ OrganEventModel.prototype = {
             init.apply(null, args)
         })
         let ccInv = ccInstance.inventory
-        const onlyMap = new Map()
         // 按事件登记的槽位分发，避免在高频事件中扫描整个胸腔。
         let slotMap = ccInstance.getListenerMap(this.eventId)
         if (slotMap && slotMap.size() > 0) {
             let strategyFuncList = []
+            const collect = CreateOrganCollector(this.eventId, args, strategyFuncList)
             let onlyEffectMap = new Map()
             slotMap.forEach((slotIndex, slotType) => {
                 let curItem = ccInv.getStackInSlot(slotIndex)
@@ -52,20 +52,7 @@ OrganEventModel.prototype = {
                 let itemId = String(curItem.id)
                 let strategyModel = OrganStrategyMap[itemId]
                 if (strategyModel) {
-                    let organEventStrategy = strategyModel.strategyMap[this.eventId]
-                    if (organEventStrategy) {
-                        if (organEventStrategy['only'] && !onlyMap.has(itemId)) {
-                            onlyMap.set(itemId, true)
-                            organEventStrategy['only'].forEach(e => {
-                                strategyFuncList.push(new PriorityArgsModel(e, args.concat(curItem, slotIndex, slotType)))
-                            })
-                        }
-                        if (organEventStrategy['default'] && organEventStrategy['default'].length > 0) {
-                            organEventStrategy['default'].forEach(e => {
-                                strategyFuncList.push(new PriorityArgsModel(e, args.concat(curItem, slotIndex, slotType)))
-                            })
-                        }
-                    }
+                    collect(strategyModel, curItem, slotIndex, slotType)
                 }
 
                 let modularItem = curItem.getItem()

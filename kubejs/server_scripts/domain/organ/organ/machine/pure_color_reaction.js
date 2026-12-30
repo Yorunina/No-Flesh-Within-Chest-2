@@ -27,8 +27,7 @@ function PureColorReactionEntityTick(customData, event, organItem, organIndex, s
     const ccInv = chestCavity.inventory
     const invTypeData = chestCavity.getInventoryTypeData()
 
-    let curRelativePos = invTypeData.getSlotDefinition(organIndex).getRelativePosition()
-    let targetRelativePos = invTypeData.getRelativeSlotDefinition(curRelativePos.getX(), curRelativePos.getY() - TransdimensionalMechanizedRelativeYSlot)
+    let targetRelativePos = invTypeData.getOffsetSlot(organIndex, 0, -TransdimensionalMechanizedRelativeYSlot)
     if (!targetRelativePos) return
     let compressBlockItem = ccInv.getStackInSlot(targetRelativePos.getId())
     if (!compressBlockItem) return
@@ -38,38 +37,25 @@ function PureColorReactionEntityTick(customData, event, organItem, organIndex, s
     const room = roomOpt.get()
     CompactMachineUtil.insertItem(server, room, 'up', Item.of('kubejs:rainbow_compound', 64), false)
 
-    let itemHandlerLazyOpt = CompactMachineUtil.getItemHandler(server, room, 'down')
     let r = 0, g = 0, b = 0
-    if (!itemHandlerLazyOpt.isPresent()) return
-    let itemHandler = itemHandlerLazyOpt.resolve().get()
-    for (let i = 0; i < itemHandler.getSlots(); i++) {
-        let pItem = itemHandler.getStackInSlot(i)
-        if (pItem.hasTag('forge:dyes')) {
-            let dyeRatio = DyeRGBRatioConfig[pItem.getId()]
-            r += dyeRatio.r * pItem.getCount()
-            g += dyeRatio.g * pItem.getCount()
-            b += dyeRatio.b * pItem.getCount()
-            itemHandler.extractItem(i, pItem.getCount(), false)
-        }
-    }
+    if (!CompactMachineUtil.extractMatchingItems(server, room, 'down',
+        stack => stack.hasTag('forge:dyes') && DyeRGBRatioConfig[stack.getId()] != null,
+        stack => {
+            let ratio = DyeRGBRatioConfig[stack.getId()]
+            let count = stack.getCount()
+            r += ratio.r * count
+            g += ratio.g * count
+            b += ratio.b * count
+        })) return
 
     let attackAttr = entity.getAttribute('minecraft:generic.attack_damage')
-    if (attackAttr) {
-        attackAttr.removePermanentModifier(PureColorReactionTempAttackUpUUID)
-        attackAttr.addPermanentModifier(new $AttributeModifier(PureColorReactionTempAttackUpUUID, PureColorReactionTempAttackUpIdentifier, r * 0.01, 'multiply_base'))
-    }
+    if (attackAttr) MAAUtils.updateAttributeModifier(attackAttr, PureColorReactionTempAttackUpUUID, PureColorReactionTempAttackUpIdentifier, r * 0.01, 'multiply_base')
 
     let armorAttr = entity.getAttribute('minecraft:generic.armor')
-    if (armorAttr) {
-        armorAttr.removePermanentModifier(PureColorReactionTempArmorUpUUID)
-        armorAttr.addPermanentModifier(new $AttributeModifier(PureColorReactionTempArmorUpUUID, PureColorReactionTempArmorUpIdentifier, b * 0.01, 'multiply_base'))
-    }
+    if (armorAttr) MAAUtils.updateAttributeModifier(armorAttr, PureColorReactionTempArmorUpUUID, PureColorReactionTempArmorUpIdentifier, b * 0.01, 'multiply_base')
 
     let healthAttr = entity.getAttribute('minecraft:generic.max_health')
-    if (healthAttr) {
-        healthAttr.removePermanentModifier(PureColorReactionTempHealthUpUUID)
-        healthAttr.addPermanentModifier(new $AttributeModifier(PureColorReactionTempHealthUpUUID, PureColorReactionTempHealthUpIdentifier, g * 0.01, 'multiply_base'))
-    }
+    if (healthAttr) MAAUtils.updateAttributeModifier(healthAttr, PureColorReactionTempHealthUpUUID, PureColorReactionTempHealthUpIdentifier, g * 0.01, 'multiply_base')
 }
 
 /**

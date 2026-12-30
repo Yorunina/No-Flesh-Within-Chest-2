@@ -26,8 +26,7 @@ function OreVeinGeneratorKeyActive(customData, event, organItem, organIndex, slo
     const ccInv = chestCavity.inventory
     const invTypeData = chestCavity.inventoryTypeData
 
-    let curRelativePos = invTypeData.getSlotDefinition(organIndex).getRelativePosition()
-    let targetRelativePos = invTypeData.getRelativeSlotDefinition(curRelativePos.getX(), curRelativePos.getY() - TransdimensionalMechanizedRelativeYSlot)
+    let targetRelativePos = invTypeData.getOffsetSlot(organIndex, 0, -TransdimensionalMechanizedRelativeYSlot)
     if (!targetRelativePos) return
     let compressBlockItem = ccInv.getStackInSlot(targetRelativePos.getId())
     if (!compressBlockItem) return

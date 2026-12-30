@@ -83,3 +83,29 @@ function GetFactoryBeltEffect(chestCavity) {
     }
     return 0
 }
+
+function FactoryOutputSlot(chestCavity, inputSlot, input, organ, output) {
+    if (input.getCount() == 1 && organ.hasNBT() && organ.getNbt().contains('otherbeltmode')) return inputSlot
+    const target = chestCavity.getInventoryTypeData().getOffsetSlot(inputSlot.getId(), 1, 0)
+    return target && chestCavity.inventory.canMergeAt(target.getId(), output) ? target : null
+}
+
+function WriteFactoryOutput(customData, player, output, target, inputSlot = null) {
+    if (!target) {
+        SpawnLootAtLocation(player.level, player.blockPosition(), [output])
+        return
+    }
+    const chestCavity = player.chestCavityInstance
+    const update = !inputSlot || target.getId() == inputSlot.getId()
+        || !chestCavity.getOrganQueryIndex().hasItem('kubejs:factory_heart', true, FactoryCoreSlot)
+    SetChestCavityOutput(customData, chestCavity, output, target.getId(), update)
+}
+
+function UpdateFactoryAttribute(player, organ, attribute, uuid, name, amount) {
+    const instance = player.getAttribute(attribute)
+    if (!instance) return
+    const stress = player.chestCavityInstance.getOrganScore('kubejs:stress')
+    const value = stress < 0 || organ.getDamageValue() == 100 ? null : amount(stress, organ.getMaxDamage() - organ.getDamageValue())
+    if (value == null) instance.removeModifier(uuid)
+    else MAAUtils.updateAttributeModifier(instance, uuid, name, value, $Operation.ADDITION)
+}

@@ -15,7 +15,6 @@ RegistryOrgan('kubejs:deployer')
  */
 function DeployerEntityTick(customData, event, organItem, organIndex, slotType) {
     const player = event.entity
-    const level = player.level
     const chestCavity = player.chestCavityInstance
     if (slotType == FastWorkingSlot) return
     const ccInv = chestCavity.inventory
@@ -23,47 +22,22 @@ function DeployerEntityTick(customData, event, organItem, organIndex, slotType) 
     ChangeItemDamage(organItem, 1)
     let stressValue = chestCavity.getOrganScore('kubejs:stress')
     if (stressValue < 0) return
-    let belowSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[0, 1]])
-    if (belowSlot.length == 0) return
-    let curItem = ccInv.getStackInSlot(belowSlot[0].getId())
+    let belowSlot = invTypeData.getOffsetSlot(organIndex, 0, 1)
+    if (!belowSlot) return
+    let curItem = ccInv.getStackInSlot(belowSlot.getId())
     if (curItem.isEmpty()) return
     let bundleGroups = GetBundleIngredientGroups(organItem)
     if (bundleGroups.length == 0) return
     let bundleItem = bundleGroups[0].item
     let outputItem = deployerOrganRecipe(curItem, bundleItem)
     if (outputItem == null) return
-    const beltEffect = GetFactoryBeltEffect(chestCavity)
-    if (beltEffect == 1) {
-        if (curItem.getCount() == 1 && organItem.getNbt().contains('otherbeltmode')) {
-            if (!bundleItem.hasTag('create:sandpaper') && !ConsumeBundleIngredients(organItem, [bundleGroups[0]], [1])) return
-            curItem.shrink(1)
-            ChangeItemDamage(organItem, -5)
-            let targetIndex = belowSlot[0].getId()
-            let targetSlotType = chestCavity.inventoryTypeData.getSlotType(targetIndex)
-            SetChestCavityOrgan(customData, chestCavity, outputItem.copy(), targetIndex, targetSlotType, true)
-        } else {
-            let outputSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[1, 1]])
-            if (outputSlot.length == 0) return
-            let existingItem = ccInv.getStackInSlot(outputSlot[0].getId())
-            if (!CanMergeItemStacks(existingItem, outputItem, ccInv.getMaxStackSize())) return
-
-            if (!bundleItem.hasTag('create:sandpaper') && !ConsumeBundleIngredients(organItem, [bundleGroups[0]], [1])) return
-            curItem.shrink(1)
-            ChangeItemDamage(organItem, -5)
-            SetChestCavityOutput(
-                customData,
-                chestCavity,
-                outputItem,
-                outputSlot[0].getId(),
-                !chestCavity.getOrganQueryIndex().hasItem('kubejs:factory_heart', true, FactoryCoreSlot)
-            )
-        }
-    } else {
-        if (!bundleItem.hasTag('create:sandpaper') && !ConsumeBundleIngredients(organItem, [bundleGroups[0]], [1])) return
-        curItem.shrink(1)
-        ChangeItemDamage(organItem, -5)
-        SpawnLootAtLocation(level, player.blockPosition(), [outputItem])
-    }
+    const belt = GetFactoryBeltEffect(chestCavity) == 1
+    const target = belt ? FactoryOutputSlot(chestCavity, belowSlot, curItem, organItem, outputItem) : null
+    if (belt && !target) return
+    if (!bundleItem.hasTag('create:sandpaper') && !ConsumeBundleIngredients(organItem, [bundleGroups[0]], [1])) return
+    curItem.shrink(1)
+    ChangeItemDamage(organItem, -5)
+    WriteFactoryOutput(customData, player, outputItem, target, belowSlot)
 }
 
 /**
@@ -84,9 +58,9 @@ function DeployerKeyActive(customData, event, organItem, organIndex, slotType) {
     let stressValue = chestCavity.getOrganScore('kubejs:stress')
     if (stressValue < 0) return
     if (slotType == FastWorkingSlot) {
-        let belowSlot = GetDirectionRelativeSlotByParam(invTypeData, organIndex, [[0, 1]])
-        if (belowSlot.length == 0) return
-        let curItem = ccInv.getStackInSlot(belowSlot[0].getId())
+        let belowSlot = invTypeData.getOffsetSlot(organIndex, 0, 1)
+        if (!belowSlot) return
+        let curItem = ccInv.getStackInSlot(belowSlot.getId())
         if (curItem.isEmpty()) return
         let itemCount = curItem.getCount()
         let bundleGroups = GetBundleIngredientGroups(organItem)

@@ -54,10 +54,10 @@ function ExcretionSlotEvent(customData, ccInstance) {
         customData['excretionOrganList'].clear()
         return
     }
-    const onlyMap = new Map()
     const invTypeData = ccInstance.getInventoryTypeData()
     let strategyFuncList = []
     const args = [{}, new $EvaluateChestCavityJS(ccInstance, ccInstance.owner, ccInstance.owner.level)]
+    const collect = CreateOrganCollector('organ_take_off', args, strategyFuncList)
     customData['excretionOrganList'].forEach((item, index) => {
         ccInstance.inventory.setItemNoUpdate(index, Item.of('air'))
         ccInstance.owner.block.popItem(item)
@@ -66,19 +66,7 @@ function ExcretionSlotEvent(customData, ccInstance) {
         let itemId = String(item.id)
         let strategyModel = OrganStrategyMap[itemId]
         if (!strategyModel) return
-        let organEventStrategy = strategyModel.strategyMap['organ_take_off']
-        if (!organEventStrategy) return
-        if (organEventStrategy['only'] && !onlyMap.has(itemId)) {
-            onlyMap.set(itemId, true)
-            organEventStrategy['only'].forEach(e => {
-                strategyFuncList.push(new PriorityArgsModel(e, args.concat(item, index, slotType)))
-            })
-        }
-        if (organEventStrategy['default'] && organEventStrategy['default'].length > 0) {
-            organEventStrategy['default'].forEach(e => {
-                strategyFuncList.push(new PriorityArgsModel(e, args.concat(item, index, slotType)))
-            })
-        }
+        collect(strategyModel, item, index, slotType)
     })
     if (strategyFuncList.length > 0) {
         strategyFuncList.sort((a, b) => {
