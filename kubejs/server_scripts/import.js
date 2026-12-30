@@ -230,8 +230,6 @@ const $HuntField = Java.loadClass('com.ultramega.playershells.HuntField')
 const $HuntTrial = Java.loadClass('com.ultramega.playershells.HuntTrial')
 
 const $OriginAPI = Java.loadClass('io.github.edwinmindcraft.origins.api.OriginsAPI')
-const $OriginContainer = Java.loadClass('io.github.edwinmindcraft.origins.api.capabilities.IOriginContainer')
 const $CavityInit = Java.loadClass('net.tigereye.chestcavity.compat.origins.InitChestCavityPower')
 const $OriginRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
-const $GraveHeight = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const $OriginPowers = Java.loadClass('io.github.edwinmindcraft.apoli.api.component.IPowerContainer')

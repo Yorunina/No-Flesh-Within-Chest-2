@@ -1,5 +1,4 @@
 // priority: 500
-const $HuntWreckModules = Java.loadClass('se.mickelus.tetra.module.ModuleRegistry')
 const HuntWreckPools = [
     {
         min: 30, max: 60, gear: [
@@ -51,20 +50,10 @@ function CreateHuntWreckGear(random) {
     const tier = HuntWreckTier(random.nextInt(10))
     const rule = tier.gear[random.nextInt(tier.gear.length)]
     const improvement = rule.mods[random.nextInt(rule.mods.length)]
-    const part = $HuntWreckModules.instance.getModule(new ResourceLocation('tetra', rule.part))
-    if (!part) return null
-    const template = TetraJSUtils.tool(Item.of(/** @type {Special.Item} */ ('minecraft:' + rule.base))).build()
-    if (!template) return null
-    const slot = part.getSlot()
-    const item = /** @type {Internal.Item & Internal.IModularItem} */ (template.getItem())
-    const current = item.getModuleFromSlot(template, slot)
-    if (!current) return null
-    current.removeModule(template)
-    part.addModule(template, rule.variant, /** @type {any} */ (null))
-    const stack = TetraJSUtils.tool(template).improveAt(slot, improvement, rule.level).build()
-    if (!stack || $IModularItem.getIntegrityCost(stack) > $IModularItem.getIntegrityGain(stack)) return null
-    const variant = (/** @type {any} */ (part))['getVariantData(net.minecraft.world.item.ItemStack)'](stack)
-    if (!variant || variant.key != rule.variant) return null
+    const base = Item.of(/** @type {Special.Item} */ ('minecraft:' + rule.base))
+    const stack = TetraJSUtils.createToolWithModule(base, new ResourceLocation('tetra', rule.part),
+        rule.variant, improvement, rule.level)
+    if (!stack) return null
     const max = stack.getMaxDamage()
     const remaining = HuntWreckRemaining(max, tier, random)
     if (!remaining) return null
