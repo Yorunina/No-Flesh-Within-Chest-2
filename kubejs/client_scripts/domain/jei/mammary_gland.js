@@ -1,4 +1,7 @@
 // priority: 500
+const mammaryPreviews = new Map()
+ClientEvents.loggedOut(() => mammaryPreviews.clear())
+
 JEIAddedEvents.registerCategories((event) => {
     event.custom('kubejs:mammary_gland', (category) => {
         const guiHelper = category.jeiHelpers.guiHelper
@@ -19,7 +22,16 @@ JEIAddedEvents.registerCategories((event) => {
             $AllGuiTextures.JEI_ARROW.render(guiGraphics, 67, 33)
             guiGraphics.blit(new ResourceLocation('kubejs:textures/particle/heart.png'), 92, 26, 0, 0, 0, 8, 8, 8, 8)
             guiGraphics.drawWordWrap(Client.font, Text.of(`${(data.damage / 2).toFixed(1)} x`), 75, 26, 30, 0)
-            RenderHelper.renderEntity(guiGraphics, 35, 42, 20, 35 - mouseX, 42 - mouseY, Client.instance.level.createEntity(data.entityType))
+            const level = Client.instance.level
+            if (!level) return
+            let preview = mammaryPreviews.get(data.entityType)
+            if (!preview || preview.level !== level) {
+                if (preview) mammaryPreviews.clear()
+                preview = level.createEntity(data.entityType)
+                if (!preview) return
+                mammaryPreviews.set(data.entityType, preview)
+            }
+            RenderJSEffects.renderEntity(guiGraphics, 35, 42, 19, 35 - mouseX, 42 - mouseY, preview)
         })
     })
 })

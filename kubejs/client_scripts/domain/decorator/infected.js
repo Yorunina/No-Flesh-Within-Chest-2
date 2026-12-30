@@ -1,7 +1,5 @@
 // priority: 1000
-const InfectedDecorator = RenderJSItemDecoratorHandler.registerForAllItem('infected', ctx => { })
-
-InfectedDecorator.setRender(ctx => {
+RenderJSItemDecoratorHandler.registerForAllItem('infected', ctx => {
     let item = ctx.itemStack
     if (item.isEmpty() || !item.hasNBT()) return
     let nbt = item.getNbt()

@@ -106,5 +106,3 @@ StartupEvents.registry('entity_type', event => {
         })
         .textureResource(() => 'kubejs:textures/entity/placeholder.png')
 })
-
-MAAUtils.registerShaderEntity('kubejs:wormhole', 'Wormhole')

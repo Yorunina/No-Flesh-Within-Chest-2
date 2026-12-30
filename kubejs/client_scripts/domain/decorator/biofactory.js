@@ -1,7 +1,5 @@
 // priority: 1000
-const EncasedFanDecorator = RenderJSItemDecoratorHandler.registerForAllItem('fanbundle', ctx => {})
-
-EncasedFanDecorator.setRender(ctx => {
+RenderJSItemDecoratorHandler.register('kubejs:encased_fan', 'fanbundle', ctx => {
     const item = ctx.itemStack
     const guiGraphics = ctx.guiGraphics
     if (!item.isEmpty() && item.getId() == 'kubejs:encased_fan') {
@@ -86,9 +84,7 @@ function getBundleContents(stack) {
     return contents
 }
 
-const otherBeltModeDecorator = RenderJSItemDecoratorHandler.registerForAllItem('otherbeltmode', ctx => {})
-
-otherBeltModeDecorator.setRender(ctx => {
+RenderJSItemDecoratorHandler.registerForAllItem('otherbeltmode', ctx => {
     const item = ctx.itemStack
     const guiGraphics = ctx.guiGraphics
     if (!item.isEmpty() && item.hasNBT()) {

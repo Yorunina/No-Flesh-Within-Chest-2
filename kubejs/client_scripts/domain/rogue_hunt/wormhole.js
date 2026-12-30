@@ -1,0 +1,1 @@
+RenderJSPostEffects.registerShaderEntity('kubejs:wormhole', 'maa:shaders/post/wormhole.json')
