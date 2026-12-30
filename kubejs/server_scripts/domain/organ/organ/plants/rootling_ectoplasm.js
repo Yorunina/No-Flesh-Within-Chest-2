@@ -1,4 +1,6 @@
 // priority: 500
+const RootlingHarvestTargets = BlockFilter.or(BlockFilter.supportsBonemeal(), BlockFilter.hasBlockEntity(),
+    BlockFilter.property('age', '2'), BlockFilter.property('age', '7'))
 RegistryOrgan('kubejs:rootling_ectoplasm').setRank(4)
     .addScore('kubejs:extreme_fitness', 2)
     .addScore('kubejs:photosynthesis', 1)
@@ -18,62 +20,38 @@ function RootlingEctoplasmEntityTick(customData, event, organItem, organIndex, s
     const query = chestCavity.getOrganQueryIndex()
     const hasHarvester = query.hasItem('kubejs:tentacles_harvester', true, null)
     const keepGrowth = hasHarvester && query.hasItem('kubejs:whirlisprig_star_gem', true, null)
-    const radius = 4
-    const pos = MAAPos.xyz(entity)
-    const center = new BlockPos(Math.floor(pos.x), Math.ceil(pos.y), Math.floor(pos.z))
+    const point = MAAPos.xyz(entity)
+    const center = new BlockPos(Math.floor(point.x), Math.ceil(point.y), Math.floor(point.z))
+    const targets = hasHarvester ? RootlingHarvestTargets : BlockFilter.bonemealable()
+    BlockQuery.forEachRing(level, center, 4, targets, (pos, state) => {
+        TryBonemeal(level, pos, entity, 'minecraft:glow', false, hasHarvester ? undefined : state)
+        if (!hasHarvester) return
 
-    for (let l = 0; l <= radius; ++l) {
-        for (let i = 0; i <= l; i = i > 0 ? -i : 1 - i) {
-            for (let j = i < l && i > -l ? l : 0; j <= l; j = j > 0 ? -j : 1 - j) {
-                let targetBlockPos = center.offset(i, 0, j)
-                if (!level.hasChunkAt(targetBlockPos)) continue
-                let targetBlockState = level.getBlockState(targetBlockPos)
-                let targetBlock = targetBlockState.block
-                TryBonemeal(level, targetBlockPos, entity, 'minecraft:glow', false)
-
-                if (!hasHarvester) continue
-
-                let age = null
-                if (targetBlockState.hasProperty(BlockProperties.AGE_2) && targetBlockState.getValue(BlockProperties.AGE_2).intValue() == 2) {
-                    age = BlockProperties.AGE_2
-                } else if (targetBlockState.hasProperty(BlockProperties.AGE_7) && targetBlockState.getValue(BlockProperties.AGE_7).intValue() == 7 && !(targetBlock instanceof $StemGrownBlock)) {
-                    age = BlockProperties.AGE_7
-                }
-                if (age) {
-                    let lootContext = new $LootParamsBuilder(level)
-                        .withParameter($LootContextParams.ORIGIN, MAAPos.vec(targetBlockPos))
-                        .withParameter($LootContextParams.BLOCK_STATE, targetBlockState)
-                        .withParameter($LootContextParams.THIS_ENTITY, entity)
-                        .withParameter($LootContextParams.TOOL, entity.getMainHandItem())
-                    targetBlockState.getDrops(lootContext).forEach(pItem => {
-                        $Containers.dropItemStack(level, targetBlockPos.x, targetBlockPos.y, targetBlockPos.z, pItem)
-                    })
-                    level.spawnParticles('minecraft:glow', true, targetBlockPos.x + 0.2, targetBlockPos.y + 0.3, targetBlockPos.z - 0.4, 0, 0.1, 0, 2, 0)
-                    level.spawnParticles('minecraft:glow', true, targetBlockPos.x + 0.1, targetBlockPos.y + 0.2, targetBlockPos.z + 0.3, 0, 0.1, 0, 2, 0)
-                    if (!keepGrowth) {
-                        targetBlockState = targetBlockState.setValue(age, Int2Integer(0))
-                        level.setBlockAndUpdate(targetBlockPos, targetBlockState)
-                    }
-                    continue
-                }
-
-                let pBlockEntity = level.getBlockEntity(targetBlockPos)
-                if (pBlockEntity instanceof $CropBlockEntity) {
-                    if (!pBlockEntity.canBeHarvested()) continue
-
-                    pBlockEntity.getHarvestProducts(pItem => {
-                        $Containers.dropItemStack(level, targetBlockPos.x, targetBlockPos.y, targetBlockPos.z, pItem)
-                    })
-                    level.spawnParticles('minecraft:glow', true, targetBlockPos.x + 0.2, targetBlockPos.y + 0.3, targetBlockPos.z - 0.4, 0, 0.1, 0, 2, 0)
-                    level.spawnParticles('minecraft:glow', true, targetBlockPos.x + 0.1, targetBlockPos.y + 0.2, targetBlockPos.z + 0.3, 0, 0.1, 0, 2, 0)
-                    if (!keepGrowth) {
-                        pBlockEntity.setGrowthStage(pBlockEntity.getPlant().getGrowthStageAfterHarvest())
-                    }
-                    pBlockEntity.getPlant().onHarvest(pBlockEntity, entity)
-                }
-            }
+        let age = null
+        if (state.hasProperty(BlockProperties.AGE_2) && state.getValue(BlockProperties.AGE_2).intValue() == 2) {
+            age = BlockProperties.AGE_2
+        } else if (state.hasProperty(BlockProperties.AGE_7) && state.getValue(BlockProperties.AGE_7).intValue() == 7 && !(state.block instanceof $StemGrownBlock)) {
+            age = BlockProperties.AGE_7
         }
-    }
+        let drop = /** @param {Internal.ItemStack} item */ item => $Containers.dropItemStack(level, pos.x, pos.y, pos.z, item)
+        if (age) {
+            let context = new $LootParamsBuilder(level)
+                .withParameter($LootContextParams.ORIGIN, MAAPos.vec(pos))
+                .withParameter($LootContextParams.BLOCK_STATE, state)
+                .withParameter($LootContextParams.THIS_ENTITY, entity)
+                .withParameter($LootContextParams.TOOL, entity.getMainHandItem())
+            state.getDrops(context).forEach(drop)
+            SpawnBonemealParticles(level, pos, 'minecraft:glow')
+            if (!keepGrowth) level.setBlockAndUpdate(pos, state.setValue(age, Int2Integer(0)))
+            return
+        }
+        let crop = level.getBlockEntity(pos)
+        if (!(crop instanceof $CropBlockEntity) || !crop.canBeHarvested()) return
+        crop.getHarvestProducts(drop)
+        SpawnBonemealParticles(level, pos, 'minecraft:glow')
+        if (!keepGrowth) crop.setGrowthStage(crop.getPlant().getGrowthStageAfterHarvest())
+        crop.getPlant().onHarvest(crop, entity)
+    })
 }
 
 RegistryOrganStrategy(

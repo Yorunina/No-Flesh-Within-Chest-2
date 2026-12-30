@@ -137,26 +137,6 @@ function AddIfNotExist(arr, item) {
     }
 }
 
-/** @param {Vec3i | Vec3d | BlockPos} pos */
-function ConvertVec3i2BlockPos(pos) {
-    return MAAPos.block(pos)
-}
-
-/**
- * 兼容旧版：负小数向零截断。需要所在方块时请使用 MAAPos.block(pos)。
- * @param {Vec3d | BlockPos} pos
- */
-function ConvertVec3d2BlockPos(pos) {
-    let point = MAAPos.xyz(pos)
-    return new BlockPos(point.x, point.y, point.z)
-}
-
-/** @param {Vec3d | BlockPos} pos */
-function ConvertBlockPos2Vec3d(pos) {
-    return MAAPos.vec(pos)
-}
-
-
 /**
  * 
  * @param {number} num 

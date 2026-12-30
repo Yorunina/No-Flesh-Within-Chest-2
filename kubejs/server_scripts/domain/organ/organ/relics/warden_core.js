@@ -32,7 +32,7 @@ function WardenCoreKeyActive(customData, event, organItem, organIndex, slotType)
         let vec3 = vec3Nor.scale(i).add(player.getEyePosition())
         level.spawnParticles($ParticleTypes.SONIC_BOOM, false, vec3.x(), vec3.y(), vec3.z(), 0, 0, 0, 1, 0)
         if (i % 2 == 0) {
-            EntityQuery.nonPlayers(level, ConvertVec3d2BlockPos(vec3), 2).forEach(entity => {
+            EntityQuery.nonPlayers(level, MAAPos.block(vec3), 2).forEach(entity => {
                 counter++
                 entity.attack(damageSource, 10 + Math.min(xpLevel * 0.5, 50))
                 entity.invulnerableTime = 0

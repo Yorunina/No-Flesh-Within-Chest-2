@@ -6,7 +6,7 @@
       },
       "pass": 3
     },
-    "maa:script_hud": {
+    "ldlib2:script_hud": {
       "enabled": {
         "value": "OFF"
       },

@@ -32,8 +32,8 @@
 
 ## 实施与验收速查
 
-- **常驻界面**：LDLib2 管控件、布局和交互；ModpackActuallyAdditions（MAA）仅为此提供客户端挂载及生命周期管理：`MAAHud.mount(id, modularUI)`、`has(id)`、`setVisible(id, visible)`、`unmount(id)`。独立页无需经 MAA 挂载。检查缩放、背包关闭首帧、F1、重载和重连；[Gnetum 默认配置](config/gnetum.json)只关闭 `maa:script_hud` 图层缓存。
+- **常驻界面**：客户端用 `LDHud.create(id)`，通过 `build` 创建节点、`onResize` 布局、`onUpdate` 接收普通数据；脚本重载由 LDLib2 恢复快照，登出清空。见[接口声明](kubejs/client_scripts/domain/ui/ldhud.d.ts)与[猎潮条](kubejs/client_scripts/domain/ui/hunt_tide.js)。检查缩放、背包关闭首帧、F1、重载和重连；[Gnetum 默认配置](config/gnetum.json)只关闭 `ldlib2:script_hud` 图层缓存。
 - **机器和配方**：`MBDRegistryEvents.machine` 注册机器，沿用 `mbd2:` 标识；注册和面板改动需双端完整重启。`ServerEvents.recipes` 中通过 `event.custom` 定义配方，按需用 `MBDWork.on` 绑定 `check`（条件）、`start`（开工）、`tick`（运行）、`finish`（结算）。改配方用 `/reload`，核对实际配方表和出货，不只看脚本零报错。JEI 另核可见性、工具、动态产物和附加条件。
 - **中断与联机**：缺结构、动力或魔源通常暂停续作；量子维度解算器超差、脑处理器耗尽资源则结束本轮并允许重开。区分 `abortBatch()`（中止本批）与 `miss()`（本次不出货）。测试双人、漏斗并发、拆机、区块卸载和重启，核对材料、费用、进度和产物。
-- **版本边界**：R27 开发交付为主包 `28953df3`、MBD2 `eb940fe`、MAA `8ba1ae3`，仅新存档、整包替换，不等于公开发布。双端使用 `ldlib2-forge-1.20.1-2.3.5-ribcage.1.jar`，仅将 `ReloadableResourceManagerMixin` 移到客户端组，保留服务端数据重载。这是随包交付的配置修订，不是独立源码 Fork，也不是新接口来源；不能用未修订的同版 JAR 直接覆盖。
+- **版本边界**：双端使用 `Yorunina/LDLib2-1.20.1` 的 `ai-dev` 版 `ldlib2-forge-1.20.1-2.3.6.jar`，保留资源管理器的客户端隔离。旧版 2.3.5 没有 `LDHud`，不要只更新脚本。已有 Gnetum 配置需将旧的 `maa:script_hud` 项迁到新图层，保留其他设置。
 - **验证范围**：R26 同一候选六机 48/48 条实际成功；R27 全新安装验证注册、联机、抽样加工、效果栏和重启，并非逐条再跑。JEI 只展示其中 28 条。本机验收证据见 `ribcage-dev/context/LDLIB_MBD2_MIGRATION.md`，不随 Git 同步。后续改动以当前分支源码、实装依赖和实机结果为准。

@@ -194,15 +194,10 @@ function EncasedFanModeEntityTick(customData, event, organItem, organIndex, slot
     } else if (fanEffect == 4) {
         if (stressValue < 2) return
         if (!player.isCrouching()) return
-        const blockPos = event.entity.blockPosition()
-        const radius = Math.min(16, Math.floor(stressValue / 2))
-        for (let dx = -radius; dx <= radius; dx++) {
-            for (let dy = -1; dy <= 1; dy++) {
-                for (let dz = -radius; dz <= radius; dz++) {
-                    TryBonemeal(level, blockPos.offset(dx, dy, dz), player, 'minecraft:happy_villager', true)
-                }
-            }
-        }
+        let radius = Math.min(16, Math.floor(stressValue / 2))
+        BlockQuery.forEachBox(level, player.blockPosition(), [radius, 1, radius], BlockFilter.bonemealable(), (pos, state) => {
+            TryBonemeal(level, pos, player, 'minecraft:happy_villager', true, state)
+        })
     }
 }
 

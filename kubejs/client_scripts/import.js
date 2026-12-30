@@ -11,8 +11,6 @@ const $MapDimension = Java.loadClass('dev.ftb.mods.ftbchunks.client.map.MapDimen
 const $WaypointImpl = Java.loadClass('dev.ftb.mods.ftbchunks.client.map.WaypointImpl')
 const $WaypointType = Java.loadClass('dev.ftb.mods.ftbchunks.client.map.WaypointType')
 
-const $RenderLevelStageEvent = Java.loadClass('net.minecraftforge.client.event.RenderLevelStageEvent')
-const $RenderLevelStageEventStage = Java.loadClass('net.minecraftforge.client.event.RenderLevelStageEvent$Stage')
 const $GameRenderer = Java.loadClass('net.minecraft.client.renderer.GameRenderer')
 const $Tesselator = Java.loadClass('com.mojang.blaze3d.vertex.Tesselator')
 const $VertexFormat = Java.loadClass('com.mojang.blaze3d.vertex.VertexFormat')
@@ -26,9 +24,6 @@ const $Float = Java.loadClass('java.lang.Float')
 const $Integer = Java.loadClass('java.lang.Integer')
 
 const $CreateRecipeCategory = Java.loadClass('com.simibubi.create.compat.jei.category.CreateRecipeCategory')
-const $ParticleUtil = Java.loadClass('com.hollingsworth.arsnouveau.client.particle.ParticleUtil')
-const $GlowParticleData = Java.loadClass('com.hollingsworth.arsnouveau.client.particle.GlowParticleData')
-const $ParticleColor = Java.loadClass('com.hollingsworth.arsnouveau.client.particle.ParticleColor')
 const $AllGuiTextures = Java.loadClass('com.simibubi.create.foundation.gui.AllGuiTextures')
 
 const $GuiStatIndicator = Java.loadClass('se.mickelus.tetra.gui.stats.bar.GuiStatIndicator')

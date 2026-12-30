@@ -13,19 +13,16 @@ function SpreadCloudPlatform(level, center) {
     const border = level.getWorldBorder()
     const expires = level.time + 300
     let placed = false
-    for (let dx = -1; dx <= 1; dx++) {
-        for (let dz = -1; dz <= 1; dz++) {
-            let pos = center.offset(dx, 0, dz)
-            if (level.isOutsideBuildHeight(pos) || pos.x < border.getMinX() || pos.x + 1 > border.getMaxX()
-                || pos.z < border.getMinZ() || pos.z + 1 > border.getMaxZ()
-                || !level.hasChunkAt(pos) || !level.isEmptyBlock(pos)) continue
-            if (!level.getEntitiesOfClass($LivingEntity, AABB.ofBlock(pos)).isEmpty() || !level.setBlockAndUpdate(pos, cloud)) continue
-            let be = level.getBlockEntity(pos)
-            be.data.putLong('expires', expires)
-            be.setChanged()
-            placed = true
-        }
-    }
+    BlockQuery.forEachBox(level, center, [1, 0, 1], BlockFilter.isAir(), pos => {
+        if (pos.x < border.getMinX() || pos.x + 1 > border.getMaxX()
+            || pos.z < border.getMinZ() || pos.z + 1 > border.getMaxZ()) return
+        if (!level.getEntitiesOfClass($LivingEntity, AABB.ofBlock(pos)).isEmpty()) return
+        if (!level.setBlockAndUpdate(pos, cloud)) return
+        let be = /** @type {Internal.BlockEntity & {data: Internal.CompoundTag}} */ (level.getBlockEntity(pos))
+        be.data.putLong('expires', expires)
+        be.setChanged()
+        placed = true
+    })
     if (placed) level.sendParticles($ParticleTypes.CLOUD, center.x + 0.5, center.y + 1, center.z + 0.5, 16, 0.9, 0.1, 0.9, 0.04)
     return placed
 }

@@ -1,57 +1,34 @@
 // priority: 999
-function NewLayLootGoal(entity) {
-    return new $CustomGoal(
-        'lay_loot',
-        entity,
-        /** @param {Internal.PathfinderMob} mob **/ mob => {
-            // 何时能够使用
-            const level = mob.level
-            if (mob.persistentData.getInt('layLootTimer') > level.time) return false
-            let selectBlock = FindNearestBlock(mob, 6, 2, 0, (curBlock) => {
-                return LayLootGoalIsLayableBlock(curBlock)
-            })
-            return selectBlock != null
-        },
-        /** @param {Internal.PathfinderMob} mob **/ mob => {
-            // 能否继续使用 
-            const level = mob.level
-            return mob.persistentData.getInt('layLootTimer') <= level.time
-        },
-        true, // 是否允许中断
-        /** @param {Internal.PathfinderMob} mob **/ mob => {
-            // 开启时执行
-        },
-        /** @param {Internal.PathfinderMob} mob **/ mob => {
-            // 停止时执行
-        },
-        false, // 是否每个tick都需要更新
-        /** @param {Internal.PathfinderMob} mob **/ mob => {
-            // tick
-            const level = mob.level
-            let selectBlock = FindNearestBlock(mob, 6, 2, 0, (curBlock) => {
-                return LayLootGoalIsLayableBlock(curBlock)
-            })
-            if (!selectBlock) return
-            let targetPos = selectBlock.getPos().above()
-            let dist = mob.position().distanceTo(targetPos)
-            if (dist <= 2) {
-                SpawnLootAtLocation(mob.level, targetPos, Utils.rollChestLoot(mob.getLootTable()).toArray())
-                mob.persistentData.putInt('layLootTimer', level.time + 20 * 240)
-            } else {
-                NavigateWithDegrade(mob, targetPos, 1.0)
-            }
-        },
-    )
-}
+const LayLootBlocks = BlockFilter.ids(['minecraft:hopper', 'create:brass_funnel', 'create:andesite_funnel', 'create:belt'])
 
-/**
- * @param {Internal.BlockContainerJS} block 
- * @returns {boolean}
- */
-function LayLootGoalIsLayableBlock(block) {
-    const blockState = block.blockState
-    if (blockState.is('minecraft:hopper') || blockState.is('create:brass_funnel') || blockState.is('create:andesite_funnel') || blockState.is('create:belt')) {
-        return true
-    }
-    return false
+/** @param {Internal.PathfinderMob} entity */
+function NewLayLootGoal(entity) {
+    /** @type {[number, number, number]} */
+    const range = [6, 2, 6]
+    /** @type {BlockPos | null} */
+    let target = null
+    return new $CustomGoal(
+        'lay_loot', entity,
+        /** @param {Internal.PathfinderMob} mob */ mob => {
+            if (mob.persistentData.getInt('layLootTimer') > mob.level.time) return false
+            target = BlockQuery.nearestForMob(mob, range, LayLootBlocks)
+            return target != null
+        },
+        mob => target != null && mob.persistentData.getInt('layLootTimer') <= mob.level.time,
+        true,
+        () => {},
+        () => { target = null },
+        false,
+        /** @param {Internal.PathfinderMob} mob */ mob => {
+            target = BlockQuery.nearestForMob(mob, range, LayLootBlocks)
+            if (!target) return
+            const dropPos = target.offset(0, 1, 0)
+            if (MAAPos.vec(mob).distanceTo(MAAPos.center(dropPos)) > 2) {
+                NavigateWithDegrade(mob, dropPos, 1.0)
+                return
+            }
+            SpawnLootAtLocation(mob.level, dropPos, Utils.rollChestLoot(mob.getLootTable()).toArray())
+            mob.persistentData.putInt('layLootTimer', mob.level.time + 20 * 240)
+        }
+    )
 }

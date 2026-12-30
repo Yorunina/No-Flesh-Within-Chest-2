@@ -17,30 +17,18 @@ function BlockScryBlockBroken(customData, event, effectSource) {
     if (!TetraWearHelper.canUseEnergy(player)) return
     if (TetraWearHelper.getCurrent(player) < 1) return
 
-    let radius = Math.max(2, 2 + 2 * Math.max(0, effectLevel))
-    let maxBlockCount = Math.max(8, Math.floor(8 + 4 * Math.max(0, effectEfficiency)))
-    let targetBlockId = block.id
+    const radius = Math.floor(2 + 2 * Math.max(0, effectLevel))
+    const limit = Math.floor(8 + 4 * Math.max(0, effectEfficiency))
+    const targets = BlockFilter.and(BlockFilter.id(block.id), BlockFilter.excluding(block.pos), BlockFilter.not(BlockFilter.isAir()))
+    /** @type {Parameters<typeof HighlightBlockPos>[1]} */
     let renderList = []
-    let processedCount = 0
-    let origin = block.pos
-
-    for (let pBlockPos of BlockPos.withinManhattan(origin, radius, radius, radius)) {
-        if (pBlockPos.equals(origin)) continue
-        if (level.isOutsideBuildHeight(pBlockPos)) continue
-        let blockState = level.getBlockState(pBlockPos)
-        if (blockState.isAir()) continue
-        if (blockState.getBlock().id != targetBlockId) continue
-        renderList.push(new OutlineRenderModel(pBlockPos, '0x9f00bb').setTime(level.time + 1200))
-        processedCount++
-        if (processedCount >= maxBlockCount) break
-    }
-    if (processedCount <= 0) return
-
+    BlockQuery.forEachIncludingUnloaded(level, block.pos, radius, targets, limit, pos => {
+        renderList.push(new OutlineRenderModel(pos, 0x9f00bb).setTime(level.time + 1200))
+    })
+    if (!renderList.length) return
     TetraWearHelper.drain(player, 1)
     ClearHighlightPos(player)
-    if (renderList.length > 0) {
-        HighlightBlockPos(player, renderList)
-    }
+    HighlightBlockPos(player, renderList)
 }
 
 RegistryTetraEffectStrategy(
