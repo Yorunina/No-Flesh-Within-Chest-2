@@ -38,12 +38,15 @@ function MechanicalMixerEntityTick(customData, event, organItem, organIndex, slo
     const beltEffect = GetFactoryBeltEffect(chestCavity)
     if (beltEffect == 1) {
         if (groups.length == 1 && groups[0].count == 1 && organItem.hasNBT() && organItem.getNbt().contains('otherbeltmode')) {
-            if (!ConsumeBundleIngredients(basinItem, groups, [1])) return
+            let result = basinItem.copy()
+            if (!ConsumeBundleIngredients(result, groups, [1])) return
+            let inserted = AddItemIntoBundle(result, outputItem, 1, stack => stack.getMaxStackSize() / 64)
+            if (inserted != outputItem.getCount()) return
+            basinItem.setNbt(result.getNbt())
             ChangeItemDamage(organItem, -5)
-            AddItemIntoBundle(basinItem, outputItem, 1, pStack => pStack.getMaxStackSize() / 64)
             if (outputItem1 && !outputItem1.isEmpty()) SpawnLootAtLocation(level, player.blockPosition(), [outputItem1])
         } else {
-            const outputSlot = invTypeData.getOffsetSlot(organIndex, 1, 1)
+            let outputSlot = invTypeData.getOffsetSlot(organIndex, 1, 1)
             if (!outputSlot || !ccInv.canMergeAt(outputSlot.getId(), outputItem)) return
             if (!ConsumeBundleIngredients(basinItem, groups, groups.map(group => 1))) return
             ChangeItemDamage(organItem, -5)

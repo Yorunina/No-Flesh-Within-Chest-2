@@ -1,7 +1,6 @@
 // priority: 2000
 /**
- * @typedef {
- *     'entity_be_hurt'
+ * @typedef {'entity_be_hurt'
  *     | 'entity_tick'
  *     | 'entity_death'
  *     | 'entity_kill'
@@ -12,7 +11,7 @@
 function ChampionStrategyModel(id) {
     /** @type {String} */
     this.id = id
-    /** @type {Object<string, Object<string, function(...any)[]>: void>} */
+    /** @type {Record<string, Array<typeof PriorityFuncModel.prototype>>} */
     this.strategyMap = {}
     return this
 }

@@ -19,26 +19,15 @@ const PureColorReactionTempArmorUpIdentifier = 'PureColorReactionArmorUp'
 * @param {string} slotType
 */
 function PureColorReactionEntityTick(customData, event, organItem, organIndex, slotType) {
-    if (slotType != TransdimensionalMechanized) return
     const entity = event.entity
     const server = event.server
     if (entity.age % 1200 != 0) return
-    const chestCavity = event.chestCavity
-    const ccInv = chestCavity.inventory
-    const invTypeData = chestCavity.getInventoryTypeData()
-
-    let targetRelativePos = invTypeData.getOffsetSlot(organIndex, 0, -TransdimensionalMechanizedRelativeYSlot)
-    if (!targetRelativePos) return
-    let compressBlockItem = ccInv.getStackInSlot(targetRelativePos.getId())
-    if (!compressBlockItem) return
-
-    let roomOpt = CompactMachineUtil.getRoomFromItem(compressBlockItem)
-    if (!roomOpt || roomOpt.isEmpty()) return
-    const room = roomOpt.get()
+    const room = slotType == TransdimensionalMechanized ? GetTransdimensionalRoom(event.chestCavity, organIndex) : null
+    if (!room) return SetPureColorReactionBonuses(entity, 0, 0, 0)
     CompactMachineUtil.insertItem(server, room, 'up', Item.of('kubejs:rainbow_compound', 64), false)
 
     let r = 0, g = 0, b = 0
-    if (!CompactMachineUtil.extractMatchingItems(server, room, 'down',
+    CompactMachineUtil.extractMatchingItems(server, room, 'down',
         stack => stack.hasTag('forge:dyes') && DyeRGBRatioConfig[stack.getId()] != null,
         stack => {
             let ratio = DyeRGBRatioConfig[stack.getId()]
@@ -46,33 +35,20 @@ function PureColorReactionEntityTick(customData, event, organItem, organIndex, s
             r += ratio.r * count
             g += ratio.g * count
             b += ratio.b * count
-        })) return
-
-    let attackAttr = entity.getAttribute('minecraft:generic.attack_damage')
-    if (attackAttr) MAAUtils.updateAttributeModifier(attackAttr, PureColorReactionTempAttackUpUUID, PureColorReactionTempAttackUpIdentifier, r * 0.01, 'multiply_base')
-
-    let armorAttr = entity.getAttribute('minecraft:generic.armor')
-    if (armorAttr) MAAUtils.updateAttributeModifier(armorAttr, PureColorReactionTempArmorUpUUID, PureColorReactionTempArmorUpIdentifier, b * 0.01, 'multiply_base')
-
-    let healthAttr = entity.getAttribute('minecraft:generic.max_health')
-    if (healthAttr) MAAUtils.updateAttributeModifier(healthAttr, PureColorReactionTempHealthUpUUID, PureColorReactionTempHealthUpIdentifier, g * 0.01, 'multiply_base')
+        })
+    SetPureColorReactionBonuses(entity, r * 0.01, b * 0.01, g * 0.01)
 }
 
-/**
-* @param {OrganChestCavityUpdateStrategyCustomData} customData
-* @param {Internal.EvaluateChestCavityJS} event 
-* @param {Internal.ItemStack} organItem
-* @param {number} organIndex
-* @param {string} slotType
-*/
-function PureColorReactionTakeOff(customData, event, organItem, organIndex, slotType) {
-    const entity = event.entity
-    let attackAttr = entity.getAttribute('minecraft:generic.attack_damage')
-    if (attackAttr) attackAttr.removePermanentModifier(PureColorReactionTempAttackUpUUID)
-    let armorAttr = entity.getAttribute('minecraft:generic.armor')
-    if (armorAttr) armorAttr.removePermanentModifier(PureColorReactionTempArmorUpUUID)
-    let healthAttr = entity.getAttribute('minecraft:generic.max_health')
-    if (healthAttr) healthAttr.removePermanentModifier(PureColorReactionTempHealthUpUUID)
+/** @param {Internal.LivingEntity} entity @param {number} attack @param {number} armor @param {number} health */
+function SetPureColorReactionBonuses(entity, attack, armor, health) {
+    SetMachineBonus(entity, 'minecraft:generic.attack_damage', PureColorReactionTempAttackUpUUID, PureColorReactionTempAttackUpIdentifier, attack, 'multiply_base')
+    SetMachineBonus(entity, 'minecraft:generic.armor', PureColorReactionTempArmorUpUUID, PureColorReactionTempArmorUpIdentifier, armor, 'multiply_base')
+    SetMachineBonus(entity, 'minecraft:generic.max_health', PureColorReactionTempHealthUpUUID, PureColorReactionTempHealthUpIdentifier, health, 'multiply_base')
+}
+
+/** @param {OrganChestCavityUpdateStrategyCustomData} customData @param {Internal.EvaluateChestCavityJS} event */
+function PureColorReactionTakeOff(customData, event) {
+    SetPureColorReactionBonuses(event.entity, 0, 0, 0)
 }
 
 RegistryOrganStrategy(

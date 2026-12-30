@@ -1,7 +1,6 @@
 // priority: 2000
 /**
- * @typedef {
- *     'entity_spawned'
+ * @typedef {'entity_spawned'
  *     | 'entity_death'
  *     | 'entity_kill'
  *     | 'entity_loot'
@@ -17,7 +16,7 @@
 function CuriosStrategyModel(id) {
     /** @type {String} */
     this.itemId = id
-    /** @type {Object<string, Object<string, function(...any)[]>: void>} */
+    /** @type {Record<string, Array<typeof PriorityFuncModel.prototype>>} */
     this.strategyMap = {}
     return this
 }

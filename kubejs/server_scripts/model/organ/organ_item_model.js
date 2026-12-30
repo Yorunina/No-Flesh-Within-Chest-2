@@ -1,7 +1,6 @@
 // priority: 2000
 /**
- * @typedef {
- *     'chestcavity:filtration'
+ * @typedef {'chestcavity:filtration'
  *     | 'chestcavity:breath_recovery'
  *     | 'chestcavity:nutrition'
  *     | 'chestcavity:nerves'

@@ -1,7 +1,6 @@
 // priority: 2000
 /**
- * @typedef {
- *     'item_right_clicked'
+ * @typedef {'item_right_clicked'
  *     | 'item_left_clicked'
  *     | 'key_active'
  *     | 'entity_do_damage'
@@ -33,7 +32,7 @@
  *     | 'villager_update_special_prices'
  *     | 'player_spawn_phantoms'
  *     | 'player_dodge'
-     *     | 'damage_dodge'
+ *     | 'damage_dodge'
  *     | 'trade_with_villager'
  *     | 'player_respawned'
  * } $OrganEventIdType
@@ -41,7 +40,7 @@
 
 function OrganStrategyModel(itemId) {
     this.itemId = itemId
-    /** @type {Object<string, Object<string, function(...any)[]>: void>} */
+    /** @type {Record<string, { default: Array<typeof PriorityFuncModel.prototype>, only: Array<typeof PriorityFuncModel.prototype> }>} */
     this.strategyMap = {}
     return this
 }
