@@ -1,4 +1,10 @@
 {
   "entity.kubejs.no_return": "猎骸鲸「不归号」",
-  "block.kubejs.whaling_bell": "捕鲸钟"
+  "block.kubejs.whaling_bell": "捕鲸钟",
+  "item.kubejs.homeward_key": "归航钥匙",
+  "hunt.kubejs.tip.homeward_key": "主手持钥匙右键起始灯塔的网关，带着猎体和随身物品返回主世界。",
+  "subtitles.hunt_whale.call": "猎骸鲸：远鸣",
+  "subtitles.hunt_whale.inhale": "猎骸鲸：蓄力",
+  "subtitles.hunt_whale.slam": "猎骸鲸：沉港",
+  "subtitles.hunt_whale.farewell": "猎骸鲸：沉没"
 }

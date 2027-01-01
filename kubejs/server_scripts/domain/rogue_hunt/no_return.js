@@ -10,7 +10,8 @@ function whaleBed(level, x, z, fallback) {
 
 function callHuntWhale(level, x, z, player) {
     let data = level.persistentData
-    if (String(level.dimension) != 'kubejs:rogue_hunt' || data.contains('huntWhale')) return false
+    let dock = 'huntWhale:' + x + ',' + z
+    if (String(level.dimension) != 'kubejs:rogue_hunt' || data.contains(dock)) return false
     let cx = x + 0.5, cz = z + 0.5
     let dx = cx - player.x, dz = cz - player.z
     let dist = whaleDistance(dx, dz)
@@ -28,11 +29,12 @@ function callHuntWhale(level, x, z, player) {
     m.persistentData.putDouble('inX', cx + fx * 6)
     m.persistentData.putDouble('inZ', cz + fz * 6)
     m.persistentData.putBoolean('incoming', true)
+    m.persistentData.putString('whaleDock', dock)
     m.setYaw(yaw)
     m.setPersistenceRequired()
     m.spawn()
     if (!level.getEntity(m.uuid)) return false
-    data.putString('huntWhale', String(m.uuid))
+    data.putString(dock, String(m.uuid))
     return true
 }
 
@@ -55,9 +57,12 @@ BlockEvents.rightClicked('kubejs:whaling_bell', event => {
 })
 
 EntityEvents.death('kubejs:no_return', event => {
-    let m = event.entity, data = m.level.persistentData
-    if (String(data.getString('huntWhale')) !== String(m.uuid)) return
-    data.remove('huntWhale')
+    let m = event.entity
+    let data = /** @type {Internal.ServerLevel} */ (/** @type {unknown} */ (m.level)).persistentData
+    let dock = String(m.persistentData.getString('whaleDock'))
+    if (!dock || String(data.getString(dock)) != String(m.uuid)) return
+    data.remove(dock)
+    m.block.popItem(Item.of(/** @type {Special.Item} */ ('kubejs:homeward_key')))
 })
 
 EntityEvents.hurt('kubejs:no_return', event => {
@@ -74,6 +79,7 @@ function whaleSwim(m, n, fleeing) {
     let x = cx + 24 * Math.cos(phase), z = cz + 17 * Math.sin(phase)
     let incoming = n.getBoolean('incoming')
     if (incoming) {
+        if (m.age == 22) m.playSound(/** @type {Special.SoundEvent} */ ('hunt_whale:whale.call'), 5, 1)
         let tx = n.getDouble('inX'), tz = n.getDouble('inZ')
         if (whaleDistance(tx - m.x, tz - m.z) > 5) {
             x = tx
@@ -217,11 +223,14 @@ EntityJSEvents.actions(event => {
     event.create('harbor:dive').duration(200).cooldown(38)
         .canUse(ctx => ready(ctx, 12))
         .onStart(ctx => lock(ctx, 'dive'))
+
         .strikeAt(80, ctx => ctx.attack().forward(ctx.payload.getDouble('distance')).height(10).radius(10).damage(18)
             .filter(player => Math.abs(player.y - deck(ctx.mob)) <= 2.5 && ctx.mob.y - deck(ctx.mob) < 2))
         .onTick(ctx => {
             const mob = ctx.mob
             const p = ctx.payload
+            if (ctx.tick == 46) mob.playSound(/** @type {Special.SoundEvent} */ ('hunt_whale:whale.inhale'), 2, 1)
+            if (ctx.tick == 80) mob.playSound(/** @type {Special.SoundEvent} */ ('hunt_whale:whale.slam'), 2.375, 1)
             const path = harborDive(ctx.tick, p.getDouble('distance'))
             const dx = p.getDouble('x') + ctx.shape.dx * path.advance - mob.x
             const dz = p.getDouble('z') + ctx.shape.dz * path.advance - mob.z

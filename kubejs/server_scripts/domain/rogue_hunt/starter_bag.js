@@ -4,7 +4,7 @@ function OpenHuntStarterBag(event) {
         Item.of('kubejs:undead_hunt_incense'),
         Item.of('kubejs:rank_savings_jar'),
         Item.of('chestcavity:chest_opener'),
-        Item.of('kubejs:basic_necklace')
+        Item.of('kubejs:basic_necklace', { HuntTide: { total: 240 } })
     ]
     const inventory = player.getInventory()
     let free = 0

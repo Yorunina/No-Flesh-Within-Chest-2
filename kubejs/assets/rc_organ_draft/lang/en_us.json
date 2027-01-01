@@ -1,0 +1,12 @@
+{
+    "rc_organ_draft.spec": "%s options · Pick %s",
+    "kubejs.item_draft.confirm": "Confirm (%s/%s)",
+    "rc_organ_draft.only": "Right-click to claim the only option",
+    "rc_organ_draft.filter": "    §6★§r Candidates: %s",
+    "rc_organ_draft.pool": "Equally likely options",
+    "rc_organ_draft.space": "Free one inventory slot to split the stack of organ bags.",
+    "rc_organ_draft.pick": "    §6★§r §7Pick §e%2$s §7of §e%1$s§r   §8·§7 Right-click to open",
+    "rc_organ_draft.keep": "        -  §7Reopening keeps the same choices.",
+    "rc_organ_draft.shift": "§6·§r Hold §e§l[ shift ]§r for the candidate pool",
+    "rc_organ_draft.details": "§7▼ §8§l[ shift ]§r§7 Opening this bag"
+}

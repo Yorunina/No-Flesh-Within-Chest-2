@@ -3,7 +3,7 @@ function InitHuntTide() {
     const hud = LDHud.create('hunt_tide')
     const base = 'kubejs:textures/gui/hud/hunt_tide/'
     const total = 3600
-    /** @typedef {{route: string, mode: string, focus: string, rewards: string[], units: number, node: number, bag: number}} TideModel */
+    /** @typedef {{route: string, focus: string, rewards: string[], units: number, node: number, bag: number}} TideModel */
     /** @type {TideModel | null} */
     let current = null
     /** @type {TideModel | null} */
@@ -20,11 +20,11 @@ function InitHuntTide() {
         panel.image('rail').pos(7, 10)
         panel.progress('fill').anchor('bottom_left').pos(9, 22)
         panel.image('pendant').size(22, 22)
-        panel.image('mode').size(12, 12)
-        panel.image('focus').pos(21, 4).size(12, 12)
         for (let i = 0; i < 3; i++) {
             panel.image('mark_' + (2 * i)).size(11, 12)
             panel.image('mark_' + (2 * i + 1)).size(15, 15)
+        }
+        for (let i = 0; i < 6; i++) {
             panel.image('preview_' + i).size(12, 12)
             panel.image('double_' + i).size(6, 6).texture(base + 'double.png')
         }
@@ -37,13 +37,15 @@ function InitHuntTide() {
         view.node('rail').size(8, step * 6)
         view.node('fill').size(4, step * 6)
         view.node('pendant').pos(0, bottom)
-        view.node('mode').pos(23, bottom + 5)
         for (let i = 0; i < 3; i++) {
             let y = bottom - step * (2 * i + 1)
-            view.node('preview_' + i).pos(21, y - 6)
-            view.node('double_' + i).pos(30, y + 1)
             view.node('mark_' + (2 * i)).pos(6, y - 6)
             view.node('mark_' + (2 * i + 1)).pos(4, y - step - 7)
+        }
+        for (let i = 0; i < 6; i++) {
+            let y = bottom - step * (i + 1)
+            view.node('preview_' + i).pos(21, y - 6)
+            view.node('double_' + i).pos(30, y + 1)
         }
         paint()
     })
@@ -55,24 +57,19 @@ function InitHuntTide() {
 
     function paint() {
         if (!current) return
-        let prefix = current.route == 'headhunter' ? '' : current.route + '_'
+        let prefix = current.focus ? 'challenger_' : 'basic_'
         let progress = queued ? total : current.units
         let next = Math.floor(progress / 600)
         image('rail', prefix + 'rail')
-        image('pendant', prefix + 'pendant')
+        hud.node('pendant').texture('kubejs:textures/item/curios/' + current.route + '_necklace.png')
         image('fill', prefix + 'fill').fill(progress / total, true)
-        image('mode', 'mode_' + current.mode)
-        hud.node('focus').visible(current.route != 'basic')
-        if (current.route != 'basic') image('focus', 'preview_' + current.focus)
         for (let i = 0; i < 6; i++) {
-            let index = Math.floor(i / 2)
-            let key = prefix + index
-            if (i % 2 == 0) {
-                let reward = current.rewards[index]
-                key = reward.startsWith('bag_') ? 'bag' : 'parcel'
-                image('preview_' + index, 'preview_' + reward).opacity(i < next ? 0.68 : 1)
-                hud.node('double_' + index).visible(current.mode == 'bags' && index == 2)
-            }
+            let parts = current.rewards[i].split(':')
+            let gate = parts[0] == 'gate'
+            let key = gate ? 'challenger_' + Math.floor(i / 2) : 'bag'
+            let preview = gate ? base + 'preview_' + current.focus + '.png' : 'kubejs:textures/item/tools/' + parts[0] + '_organ_bag.png'
+            hud.node('preview_' + i).texture(preview).opacity(i < next ? 0.68 : 1)
+            hud.node('double_' + i).visible(parts[1][1] == '2')
             let state = i < next ? 'lit' : i == next ? 'next' : 'cold'
             if (flash && (brightEvent == i || brightBag == i)) state = 'flash'
             image('mark_' + i, key + '_' + state)
@@ -86,12 +83,12 @@ function InitHuntTide() {
             view.visible(false)
             return
         }
-        brightEvent = model.node * 2 - 1
         brightBag = model.bag * 2 - 2
+        brightEvent = model.node == 3 && brightBag == 0 ? -1 : model.node * 2 - 1
         let same = current && current.route == model.route
         flash = !restored && view.shown() && same && (brightEvent >= 0 || brightBag >= 0) ? 10 : 0
         // 满条闪光结束才切换预告；已越过下一轮首袋时直接显示新轮。
-        if (flash && brightEvent == 5 && brightBag != 0) queued = model
+        if (flash && brightEvent == 5) queued = model
         else current = model
         idle = 0
         view.node('main').opacity(1)
@@ -115,9 +112,8 @@ function InitHuntTide() {
         let data = event.data
         hud.update({
             route: String(data.getString('route')),
-            mode: String(data.getString('mode')),
             focus: String(data.getString('focus')),
-            rewards: [0, 1, 2].map(i => String(data.getString('slot' + i))),
+            rewards: [0, 1, 2, 3, 4, 5].map(i => String(data.getString('slot' + i))),
             units: data.getInt('units'),
             node: data.getInt('node'),
             bag: data.getInt('bag')

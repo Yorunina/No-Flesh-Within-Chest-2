@@ -1,0 +1,12 @@
+{
+    "rc_organ_draft.spec": "%s选%s",
+    "kubejs.item_draft.confirm": "确认领取（%s/%s）",
+    "rc_organ_draft.only": "右键领取唯一候选",
+    "rc_organ_draft.filter": "    §6★§r 候选范围：%s",
+    "rc_organ_draft.pool": "候选器官 · 等概率抽取",
+    "rc_organ_draft.space": "请腾出一个背包空格以拆分器官袋。",
+    "rc_organ_draft.pick": "    §6★§r §e%1$s §7选 §e%2$s§r   §8·§7 右键打开",
+    "rc_organ_draft.keep": "        -  §7关闭后再打开，候选不变。",
+    "rc_organ_draft.shift": "§6·§r 按住 §e§l[ shift ]§r 查看候选范围",
+    "rc_organ_draft.details": "§7▼ §8§l[ shift ]§r§7 开袋说明"
+}

@@ -71,6 +71,11 @@
         },
         {
           "type": "minecraft:item",
+          "name": "kubejs:hunt_supply_pack",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:string",
           "weight": 2,
           "functions": [

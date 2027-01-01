@@ -1,17 +1,6 @@
 // priority: 500
-JEIEvents.subtypes(event => {
-    global.OrganBagCategories.forEach(category => {
-        event.registerInterpreter(Item.of('kubejs:' + category + '_organ_bag').item, stack => {
-            return stack.hasNBT() && stack.getNbt().getBoolean('HuntTideBag') ? 'tide' : 'ordinary'
-        })
-    })
-})
-
-JEIEvents.addItems(event => {
-    global.OrganBagCategories.forEach(category => {
-        event.add(Item.of('kubejs:' + category + '_organ_bag', { HuntTideBag: true }))
-    })
-})
+/** @type {Record<string, number>} */
+const OrganBagSizes = {}
 
 JEIAddedEvents.registerCategories(event => {
     event.custom('kubejs:organ_bag', category => {
@@ -38,37 +27,19 @@ JEIAddedEvents.registerCategories(event => {
 
 JEIAddedEvents.registerRecipes(event => {
     const recipes = event.custom('kubejs:organ_bag')
-    const ranks = ['common', 'fine', 'rare', 'epic', 'legendary']
-    const cores = global.HuntPressRecipes.filter(recipe => recipe.guide).map(recipe => 'kubejs:' + recipe.result)
-    const organs = []
-
-    function addBag(kind, items, tide) {
-        const id = 'kubejs:' + kind + '_organ_bag'
-        const bag = tide ? Item.of(id, { HuntTideBag: true }) : Item.of(id)
-        const label = tide ? 'jei.category.kubejs.organ_bag.tide' : 'jei.category.kubejs.organ_bag.random'
-        for (let i = 0; i < items.length; i += 45) {
-            recipes.add({ bag: bag, label: label, outputs: items.slice(i, i + 45) })
-        }
-    }
-
+    const entries = []
     for (let rank = 0; rank < 6; rank++) {
-        let items = []
-        Ingredient.of('#kubejs:rank_' + rank).getStacks().forEach(stack => {
-            if (!stack.hasTag('kubejs:organ') || stack.hasTag('kubejs:pseudo_organ')) return
-            items.push(stack)
-            organs.push({ stack: stack, rank: rank })
+        Ingredient.of('#kubejs:rank_' + rank).getStacks().forEach(item => {
+            if (item.hasTag('kubejs:organ') && !item.hasTag('kubejs:pseudo_organ')) entries.push({ item: item, rank: rank })
         })
-        if (rank < ranks.length) addBag(ranks[rank], items, false)
     }
-    global.OrganBagCategories.forEach(category => {
-        let ordinary = []
-        let tide = []
-        organs.forEach(organ => {
-            if (!organ.stack.hasTag('kubejs:' + category)) return
-            ordinary.push(organ.stack)
-            if (organ.rank <= 3 && cores.indexOf(String(organ.stack.id)) < 0) tide.push(organ.stack)
-        })
-        addBag(category, ordinary, false)
-        addBag(category, tide, true)
+    const pools = global.OrganBags.index(entries)
+    Object.keys(pools).forEach(kind => {
+        let bag = global.OrganBags.create(kind)
+        let items = pools[kind].map(id => Item.of(id))
+        OrganBagSizes[bag.id] = items.length
+        for (let i = 0; i < items.length; i += 45) {
+            recipes.add({ bag: bag, label: 'rc_organ_draft.pool', outputs: items.slice(i, i + 45) })
+        }
     })
 })

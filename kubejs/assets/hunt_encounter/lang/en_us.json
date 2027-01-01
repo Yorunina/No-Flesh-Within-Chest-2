@@ -1,0 +1,12 @@
+{
+  "hunt.kubejs.trial.altar_reward": "Opening the gate costs one seal.\n%1$s\nRewards: %2$s (pick 1 of 3), %3$s ×2",
+  "hunt.kubejs.trial.grave_start": "Graveyard Ghouls",
+  "hunt.kubejs.trial.grave": "Revenant Patrol",
+  "hunt.kubejs.trial.grave_end": "Graveyard Nightmare",
+  "hunt.kubejs.trial.ignited_start": "Ignited Vanguard",
+  "hunt.kubejs.trial.ignited": "Ignited Berserkers",
+  "hunt.kubejs.trial.ignited_end": "Ignited Legion",
+  "hunt.kubejs.trial.cult_start": "Cult Alchemists",
+  "hunt.kubejs.trial.cult": "Forbidden Studies",
+  "hunt.kubejs.trial.cult_end": "Cult of Forbidden Arts"
+}

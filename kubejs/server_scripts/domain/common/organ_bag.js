@@ -1,82 +1,64 @@
 // priority: 500
-const OrganBagRankMap = {
-    'kubejs:common_organ_bag': 0,
-    'kubejs:fine_organ_bag': 1,
-    'kubejs:rare_organ_bag': 2,
-    'kubejs:epic_organ_bag': 3,
-    'kubejs:legendary_organ_bag': 4,
-}
+/** @type {Record<string, string>} */
+const OrganBagKinds = {}
+global.OrganBags.ranks.concat(global.OrganBagCategories).forEach(kind => {
+    OrganBagKinds['kubejs:' + kind + '_organ_bag'] = kind
+})
 
 ItemEvents.rightClicked(event => {
-    if (IsOrganDraftBag(event.item)) {
-        if (event.hand == 'main_hand') OpenOrganDraft(event.player, event.item)
-        event.cancel()
-        return
+    const bag = event.item
+    const kind = OrganBagKinds[bag.id]
+    if (!kind) return
+    const test = kind == 'common' && bag.hasNBT() && bag.getNbt().getBoolean('OrganDraft')
+    if (test && bag.count != 1) event.player.tell(Text.translatable('organ_draft.split'))
+    else if (!test || event.hand == 'main_hand') {
+        let pool = test ? global.OrganBags.ranks.reduce((all, rank) => all.concat(OrganBagPool(rank)), []) : OrganBagPool(kind)
+        if (pool.length) OpenOrganDraft(event.player, event.hand, bag, pool, test)
     }
-    let rank = OrganBagRankMap[event.item.id]
-    let category = global.OrganBagCategories.find(category => event.item.id == 'kubejs:' + category + '_organ_bag')
-    if (rank == undefined && category == undefined) return
-
-    let tideBag = category != undefined && event.item.hasNBT() && event.item.getNbt().getBoolean('HuntTideBag')
-    let pool = tideBag ? HuntOrganPool(category) : []
-    if (!tideBag) {
-        OrganList.forEach(organ => {
-            if (category != undefined) {
-                if (organ.rank >= 0 && organ.rank < 6 && Item.of(organ.itemId).hasTag('kubejs:' + category)) pool.push(organ.itemId)
-            } else if (organ.rank == rank) {
-                pool.push(organ.itemId)
-            }
-        })
-    }
-    let organId = RandomGet(pool)
-    if (!organId) return
-
-    GivePlayerItemList(event.player, [Item.of(organId)])
-    event.item.shrink(1)
-    event.player.playSound('item.bundle.drop_contents')
     event.cancel()
 })
 
-function IsOrganDraftBag(stack) {
-    return stack.id == 'kubejs:common_organ_bag' && stack.hasNBT() && stack.getNbt().getBoolean('OrganDraft')
-}
-
-function IsOrganDraftCandidate(organ) {
-    return !organ.pseudoOrgan && organ.rank >= 0 && organ.rank <= 4
-}
-
-function OpenOrganDraft(player, bag) {
-    if (bag.count != 1) {
-        player.tell(Text.translatable('organ_draft.split'))
+/**
+ * @param {Internal.ServerPlayer} player
+ * @param {Internal.InteractionHand} hand
+ * @param {Internal.ItemStack} bag
+ * @param {Special.Item[]} pool
+ * @param {boolean} test
+ */
+function OpenOrganDraft(player, hand, bag, pool, test) {
+    if (test && pool.length < 3) return
+    // 先拆出未开的余袋，避免分堆时复制同一份候选。
+    if (bag.count > 1) {
+        let inventory = player.getInventory()
+        let slot = inventory.getFreeSlot()
+        if (slot < 0) return player.tell(Text.translatable('rc_organ_draft.space'))
+        inventory.setItem(slot, bag.split(bag.count - 1))
+    }
+    if (pool.length == 1) {
+        player.setItemInHand(hand, Item.of(pool[0]))
+        player.playSound('item.bundle.drop_contents')
         return
     }
-    let draft = bag.getOrCreateTagElement('OrganDraftRoll')
-    if (!String(draft.getString('roll'))) {
-        let pool = OrganList.filter(IsOrganDraftCandidate)
-        if (pool.length < 3) return
-        for (let i = 0; i < 3; i++) {
-            let organ = RandomGet(pool)
-            draft.putString('id' + i, String(organ.itemId))
-            draft.putInt('rank' + i, organ.rank)
-            pool = pool.filter(other => other.itemId != organ.itemId)
-        }
-        draft.putString('roll', String($UUID.randomUUID()))
+    const draft = bag.getOrCreateTagElement('OrganDraftRoll')
+    const tag = bag.getNbt()
+    const spec = test ? { n: 3, m: 1 } : global.OrganBags.read(tag, pool.length)
+    const n = spec.n
+    const m = spec.m
+    /** @type {Special.Item[]} */
+    let ids = []
+    for (let i = 0; i < n; i++) {
+        let id = /** @type {Special.Item} */ (String(draft.getString('id' + i)))
+        if (pool.indexOf(id) >= 0 && ids.indexOf(id) < 0) ids.push(id)
     }
-    player.sendData('organ_draft_open', draft.copy())
+    if (ids.length < n || draft.getInt('n') != n) {
+        let choices = Shuffle(pool.filter(id => ids.indexOf(id) < 0))
+        ids = ids.concat(choices.slice(0, n - ids.length))
+        ids.forEach((id, i) => {
+            draft.putString('id' + i, id)
+            draft.putInt('rank' + i, OrganList.find(organ => organ.itemId == id).rank)
+        })
+    }
+    draft.putInt('n', n)
+    draft.putInt('m', m)
+    OfferItemDraft(player, hand, bag, ids.map(id => [Item.of(id)]), m, 'organ_draft_open', draft.copy())
 }
-
-NetworkEvents.dataReceived('organ_draft_pick', event => {
-    const player = event.player
-    if (!player || !player.isAlive() || player.isSpectator()) return
-    const bag = player.getMainHandItem()
-    if (!IsOrganDraftBag(bag) || bag.count != 1) return
-    const draft = bag.getNbt().getCompound('OrganDraftRoll')
-    const roll = String(draft.getString('roll'))
-    if (!roll || roll != event.data.getString('roll') || !event.data.contains('index', 3)) return
-    const index = event.data.getInt('index')
-    if (index < 0 || index >= 3) return
-    const id = String(draft.getString('id' + index))
-    if (!OrganList.some(organ => organ.itemId == id && IsOrganDraftCandidate(organ))) return
-    player.setItemSlot('mainhand', Item.of(id))
-    player.playSound('item.bundle.drop_contents')
-})

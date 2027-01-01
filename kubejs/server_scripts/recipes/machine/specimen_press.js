@@ -1,16 +1,20 @@
 // priority: 500
 ServerEvents.recipes(event => {
+    const type = 'mbd2:specimen_press'
     global.HuntPressRecipes.forEach(recipe => {
-        let id = 'mbd2:specimen_press/' + recipe.id
-        let inputs = [
-            { slot: 1, item: 'kubejs:' + recipe.specimen, count: 1, consume: true },
-            { slot: 2, item: 'kubejs:' + recipe.medium, count: 1, consume: true }
-        ]
-        if (recipe.guide) inputs.unshift({ slot: 0, item: 'kubejs:' + recipe.guide, count: 1, consume: false, anyNbt: true })
-        else MBDWork.on(id, 'check', ctx => ctx.getMachine().getItemStored('guide').isEmpty())
-        event.custom({
-            type: 'mbd2:specimen_press', duration: 100, jei: true, scripted: !recipe.guide,
-            inputs: inputs, outputs: [{ slot: 0, item: 'kubejs:' + recipe.result, count: 1 }]
-        }).id(id)
+        // MBD2 按槽位匹配；交换上下两槽的配方只参与加工，不重复展示。
+        for (let swapped of [false, true]) {
+            let upper = swapped ? recipe.lower : recipe.upper
+            let lower = swapped ? recipe.upper : recipe.lower
+            event.custom({
+                type: type, duration: 100, jei: !swapped,
+                inputs: [
+                    { slot: 0, item: 'kubejs:rift_crystal', count: 8, consume: true },
+                    { slot: 1, item: 'kubejs:' + upper, count: 1, consume: true },
+                    { slot: 2, item: 'kubejs:' + lower, count: 1, consume: true }
+                ],
+                outputs: [{ slot: 0, item: 'kubejs:' + recipe.result, count: 1 }]
+            }).id(type + '/' + recipe.result + (swapped ? '_swapped' : ''))
+        }
     })
 })

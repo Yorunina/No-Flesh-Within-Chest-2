@@ -1,0 +1,15 @@
+{
+  "item.kubejs.hunt_salvage_pack": "Lost Hunters’ Satchel",
+  "item.kubejs.hunt_supply_pack": "Field Supply Crate",
+  "hunt_supply.salvage.tip": "Right-click to choose a worn weapon, worn armor or an organ bag.",
+  "hunt_supply.supply.tip": "Right-click to choose rations, a mixed meal or hunting supplies.",
+  "hunt_supply.weapon": "Weapons",
+  "hunt_supply.armor": "Armor",
+  "hunt_supply.medic": "Medical Supplies",
+  "hunt_supply.ration": "Trail Rations",
+  "hunt_supply.meal": "Mixed Meal",
+  "hunt_supply.hunt": "Hunting Supplies",
+  "hunt_supply.durability": "Durability: %1$s / %2$s",
+  "hunt_supply.reforge": "Refit at a Tetra workbench",
+  "hunt_supply.unavailable": "Supplies unavailable. You kept the pack."
+}

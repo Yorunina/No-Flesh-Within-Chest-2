@@ -1,4 +1,10 @@
 {
   "entity.kubejs.no_return": "The Unreturning, Carrion Hunter",
-  "block.kubejs.whaling_bell": "Whaler’s Bell"
+  "block.kubejs.whaling_bell": "Whaler’s Bell",
+  "item.kubejs.homeward_key": "Homeward Key",
+  "hunt.kubejs.tip.homeward_key": "Use on the starting lighthouse gateway in your main hand to return to the Overworld with your hunting body and gear.",
+  "subtitles.hunt_whale.call": "Carrion Hunter calls",
+  "subtitles.hunt_whale.inhale": "Carrion Hunter draws breath",
+  "subtitles.hunt_whale.slam": "Carrion Hunter slams down",
+  "subtitles.hunt_whale.farewell": "Carrion Hunter sinks"
 }

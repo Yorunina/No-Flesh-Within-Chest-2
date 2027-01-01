@@ -1,0 +1,12 @@
+{
+  "hunt.kubejs.trial.altar_reward": "开门消耗 1 枚火漆。\n%1$s\n奖励：%2$s（3 选 1）、%3$s ×2",
+  "hunt.kubejs.trial.grave_start": "墓园食尸鬼",
+  "hunt.kubejs.trial.grave": "亡魂夜巡",
+  "hunt.kubejs.trial.grave_end": "墓园梦魇",
+  "hunt.kubejs.trial.ignited_start": "炽燃先锋",
+  "hunt.kubejs.trial.ignited": "炽燃狂魂",
+  "hunt.kubejs.trial.ignited_end": "炽燃军团",
+  "hunt.kubejs.trial.cult_start": "教团炼金术士",
+  "hunt.kubejs.trial.cult": "禁术研习会",
+  "hunt.kubejs.trial.cult_end": "禁术教团"
+}

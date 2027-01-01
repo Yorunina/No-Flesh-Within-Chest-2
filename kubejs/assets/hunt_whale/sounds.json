@@ -1,0 +1,42 @@
+{
+  "whale.call": {
+    "subtitle": "subtitles.hunt_whale.call",
+    "sounds": [
+      {
+        "name": "hunt_whale:call",
+        "attenuation_distance": 80,
+        "volume": 0.2
+      }
+    ]
+  },
+  "whale.inhale": {
+    "subtitle": "subtitles.hunt_whale.inhale",
+    "sounds": [
+      {
+        "name": "hunt_whale:inhale",
+        "attenuation_distance": 32,
+        "volume": 0.475
+      }
+    ]
+  },
+  "whale.slam": {
+    "subtitle": "subtitles.hunt_whale.slam",
+    "sounds": [
+      {
+        "name": "hunt_whale:slam",
+        "attenuation_distance": 38,
+        "volume": 0.48
+      }
+    ]
+  },
+  "whale.farewell": {
+    "subtitle": "subtitles.hunt_whale.farewell",
+    "sounds": [
+      {
+        "name": "hunt_whale:farewell",
+        "attenuation_distance": 46,
+        "volume": 0.38
+      }
+    ]
+  }
+}

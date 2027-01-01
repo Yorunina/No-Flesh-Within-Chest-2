@@ -45,10 +45,14 @@ function HuntWreckRemaining(maxDamage, tier, random) {
     return high < low ? 0 : low + random.nextInt(high - low + 1)
 }
 
-/** @param {Internal.RandomSource} random */
-function CreateHuntWreckGear(random) {
-    const tier = HuntWreckTier(random.nextInt(10))
-    const rule = tier.gear[random.nextInt(tier.gear.length)]
+/**
+ * @param {Internal.RandomSource} random
+ * @param {typeof HuntWreckPools[number]} tier
+ * @param {((typeof HuntWreckPools)[number]['gear'][number] & {forge?: string})[]} [pool]
+ */
+function CreateHuntWreckGear(random, tier, pool) {
+    if (!pool) pool = tier.gear
+    const rule = pool[random.nextInt(pool.length)]
     const improvement = rule.mods[random.nextInt(rule.mods.length)]
     const base = Item.of(/** @type {Special.Item} */ ('minecraft:' + rule.base))
     const stack = TetraJSUtils.createToolWithModule(base, new ResourceLocation('tetra', rule.part),
@@ -57,6 +61,7 @@ function CreateHuntWreckGear(random) {
     const max = stack.getMaxDamage()
     const remaining = HuntWreckRemaining(max, tier, random)
     if (!remaining) return null
+    if (rule.forge) SetPreForgeType(stack, rule.forge)
     stack.setDamageValue(max - remaining)
     return stack
 }
@@ -70,7 +75,8 @@ LootJS.modifiers(event => {
         .randomChance(0.35)
         .apply(ctx => {
             if (String(ctx.level.dimension) != 'kubejs:rogue_hunt') return
-            const gear = CreateHuntWreckGear(ctx.random)
+            const gear = ctx.random.nextInt(3) == 0 ? Item.of(/** @type {Special.Item} */ ('kubejs:hunt_salvage_pack'))
+                : CreateHuntWreckGear(ctx.random, HuntWreckTier(ctx.random.nextInt(10)))
             if (gear) ctx.addLoot(LootEntry.of(gear))
         })
 })

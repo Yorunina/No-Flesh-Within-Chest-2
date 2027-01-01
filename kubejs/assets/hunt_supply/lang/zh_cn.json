@@ -1,0 +1,15 @@
+{
+  "item.kubejs.hunt_salvage_pack": "遇难猎团的行囊",
+  "item.kubejs.hunt_supply_pack": "荒野求生箱",
+  "hunt_supply.salvage.tip": "右键从残损武器、残损防具和器官袋中选一件。",
+  "hunt_supply.supply.tip": "右键从行军口粮、什锦餐盒和狩猎物资中选一组。",
+  "hunt_supply.weapon": "武器补给",
+  "hunt_supply.armor": "防具补给",
+  "hunt_supply.medic": "医疗补给",
+  "hunt_supply.ration": "行军口粮",
+  "hunt_supply.meal": "什锦餐盒",
+  "hunt_supply.hunt": "狩猎物资",
+  "hunt_supply.durability": "耐久：%1$s / %2$s",
+  "hunt_supply.reforge": "可在 Tetra 工作台换材",
+  "hunt_supply.unavailable": "暂时无法取出物资，选择包已保留。"
+}
