@@ -2,7 +2,7 @@
   "priority": 706,
   "provider": {
     "type": "obscure_tooltips:literal",
-    "text": "§e奇迹通行证"
+    "text": "§f\uec9d"
   },
   "filter": {
     "type": "obscure_tooltips:item",

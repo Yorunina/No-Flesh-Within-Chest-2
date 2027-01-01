@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "kubejs:font/ribcage_categories.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\uec91\uec92\uec93\uec94\uec95\uec96\uec97\uec98\uec99\uec9a\uec9b\uec9c\uec9d\uec9e"
+      ]
+    }
+  ]
+}

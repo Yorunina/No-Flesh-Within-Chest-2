@@ -2,7 +2,7 @@
   "priority": 712,
   "provider": {
     "type": "obscure_tooltips:literal",
-    "text": "§6下界器官"
+    "text": "§f\uec99"
   },
   "filter": {
     "type": "obscure_tooltips:all_of",

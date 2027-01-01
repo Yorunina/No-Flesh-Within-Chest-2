@@ -2,7 +2,7 @@
   "priority": 716,
   "provider": {
     "type": "obscure_tooltips:literal",
-    "text": "§6遗物器官"
+    "text": "§f\uec96"
   },
   "filter": {
     "type": "obscure_tooltips:all_of",

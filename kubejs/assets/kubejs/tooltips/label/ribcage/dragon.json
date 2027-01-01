@@ -2,7 +2,7 @@
   "priority": 702,
   "provider": {
     "type": "obscure_tooltips:literal",
-    "text": "§6龙血器官"
+    "text": "§f\uec97"
   },
   "filter": {
     "type": "obscure_tooltips:item",

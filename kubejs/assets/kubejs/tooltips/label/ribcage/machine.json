@@ -2,7 +2,7 @@
   "priority": 701,
   "provider": {
     "type": "obscure_tooltips:literal",
-    "text": "§b机械器官"
+    "text": "§f\uec94"
   },
   "filter": {
     "type": "obscure_tooltips:item",

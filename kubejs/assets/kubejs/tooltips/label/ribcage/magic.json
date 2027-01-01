@@ -2,7 +2,7 @@
   "priority": 714,
   "provider": {
     "type": "obscure_tooltips:literal",
-    "text": "§d魔法器官"
+    "text": "§f\uec95"
   },
   "filter": {
     "type": "obscure_tooltips:all_of",

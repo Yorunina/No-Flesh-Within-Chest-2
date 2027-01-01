@@ -2,7 +2,7 @@
   "priority": 703,
   "provider": {
     "type": "obscure_tooltips:literal",
-    "text": "§c感染器官"
+    "text": "§f\uec93"
   },
   "filter": {
     "type": "obscure_tooltips:item",

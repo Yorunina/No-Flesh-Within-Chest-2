@@ -2,7 +2,7 @@
   "priority": 717,
   "provider": {
     "type": "obscure_tooltips:literal",
-    "text": "§f注射器"
+    "text": "§f\uec9e"
   },
   "filter": {
     "type": "obscure_tooltips:item",

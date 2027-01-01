@@ -2,7 +2,7 @@
   "priority": 710,
   "provider": {
     "type": "obscure_tooltips:literal",
-    "text": "§e食物器官"
+    "text": "§f\uec9b"
   },
   "filter": {
     "type": "obscure_tooltips:all_of",
