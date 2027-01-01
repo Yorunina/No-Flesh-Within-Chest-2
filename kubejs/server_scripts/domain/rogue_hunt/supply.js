@@ -7,9 +7,9 @@ const HuntSalvageWeapons = [
 ]
 
 const HuntRations = [
-    () => Item.of('bakery:croissant', 8),
-    () => Item.of('bakery:bread_with_jam', 7),
-    () => Item.of('bakery:vegetable_sandwich', 5)
+    () => Item.of('bakery:croissant', 12),
+    () => Item.of('bakery:bread_with_jam', 10),
+    () => Item.of('bakery:vegetable_sandwich', 8)
 ]
 
 /** @type {Record<string, (random: Internal.RandomSource) => Record<string, (Internal.ItemStack | null)[]>>} */
@@ -25,11 +25,11 @@ const HuntSupplyPacks = {
     'kubejs:hunt_supply_pack': random => ({
         ration: [HuntRations[random.nextInt(HuntRations.length)]()],
         meal: [
-            Item.of(random.nextInt(2) ? 'farm_and_charm:goulash' : 'farm_and_charm:farmer_salad'),
-            Item.of(random.nextInt(2) ? 'farm_and_charm:barley_soup' : 'farm_and_charm:potato_soup'),
-            Item.of(random.nextInt(2) ? 'farm_and_charm:bacon_with_eggs' : 'farm_and_charm:chicken_wrapped_in_bacon')
+            Item.of(random.nextInt(2) ? 'farm_and_charm:goulash' : 'farm_and_charm:farmer_salad', 2),
+            Item.of(random.nextInt(2) ? 'farm_and_charm:barley_soup' : 'farm_and_charm:potato_soup', 2),
+            Item.of(random.nextInt(2) ? 'farm_and_charm:bacon_with_eggs' : 'farm_and_charm:chicken_wrapped_in_bacon', 2)
         ],
-        hunt: [Item.of('minecraft:arrow', 12), Item.of(/** @type {Special.Item} */ ('kubejs:undead_hunt_incense')), Item.of('minecraft:iron_ingot', 2)]
+        hunt: [Item.of('minecraft:arrow', 64), Item.of(/** @type {Special.Item} */ ('kubejs:undead_hunt_incense'))]
     })
 }
 

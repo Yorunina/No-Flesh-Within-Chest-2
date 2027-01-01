@@ -72,10 +72,10 @@ LootJS.modifiers(event => {
         .randomChance(0.05)
         .apply(ctx => ctx.addLoot(LootEntry.of(CreateMutatedSavingsJar())))
     event.addLootTableModifier(table)
-        .randomChance(0.35)
+        .randomChance(0.5)
         .apply(ctx => {
             if (String(ctx.level.dimension) != 'kubejs:rogue_hunt') return
-            const gear = ctx.random.nextInt(3) == 0 ? Item.of(/** @type {Special.Item} */ ('kubejs:hunt_salvage_pack'))
+            const gear = ctx.random.nextInt(2) == 0 ? Item.of(/** @type {Special.Item} */ ('kubejs:hunt_salvage_pack'))
                 : CreateHuntWreckGear(ctx.random, HuntWreckTier(ctx.random.nextInt(10)))
             if (gear) ctx.addLoot(LootEntry.of(gear))
         })

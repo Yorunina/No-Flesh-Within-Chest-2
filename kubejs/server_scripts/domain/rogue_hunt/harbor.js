@@ -17,6 +17,10 @@ function HuntHarborAdd(address, price, name, goods, hint) {
     }
 }
 
+HuntHarborAdd('shelter_b:-1,8', 12, 'hunt_caravan.swift', () => [Item.of('minecraft:potion', { Potion: 'minecraft:long_swiftness' })])
+HuntHarborAdd('shelter_b:2,8', 18, 'hunt_caravan.fire', () => [Item.of('minecraft:potion', { Potion: 'minecraft:long_fire_resistance' })])
+HuntHarborAdd('shelter_b:5,8', 14, 'hunt_caravan.arrows', () => [Item.of('minecraft:spectral_arrow', 32)])
+
 HuntHarborAdd('landing:22,6', 2, 'hunt.kubejs.stall.bread', () => [Item.of('minecraft:bread', 3)])
 HuntHarborAdd('arsenal:-7,-2', 12, 'hunt.kubejs.stall.iron_helmet', 'minecraft:iron_helmet')
 HuntHarborAdd('arsenal:-5,-2', 20, 'hunt.kubejs.stall.iron_chestplate', 'minecraft:iron_chestplate')

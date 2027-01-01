@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:hunt_salvage_pack"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shield",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{Damage:272,BlockEntityTag:{Base:14,Patterns:[{Pattern:\"cr\",Color:0},{Pattern:\"bo\",Color:15}]}}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
