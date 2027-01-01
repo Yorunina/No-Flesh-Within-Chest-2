@@ -40,7 +40,7 @@ TagEventModel.prototype = {
         })
         if (this.eventId != 'chest_cavity_update') {
             let tagState = GetTagEffectState(ccInstance)
-            if (!tagState || !tagState.byEvent || !tagState.byEvent[this.eventId]) {
+            if (!tagState || !tagState.byEvent || !tagState.comboByEvent) {
                 RebuildTagEffectState(ccInstance)
             }
         }

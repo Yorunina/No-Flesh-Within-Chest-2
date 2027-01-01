@@ -42,14 +42,17 @@ ContentPacks.putShared('CreateMutatedSavingsJar', CreateMutatedSavingsJar)
 
 // ================ Tag 羁绊域 ================
 ContentPacks.putShared('TagStrategyModel', TagStrategyModel)
+ContentPacks.putShared('ComboTagStrategyModel', ComboTagStrategyModel)
 ContentPacks.putShared('TagEventModel', TagEventModel)
 ContentPacks.putShared('RegistryTagStrategy', RegistryTagStrategy)
+ContentPacks.putShared('RegistryComboTagStrategy', RegistryComboTagStrategy)
 
 // ================ 策略表(只读查询) ================
 ContentPacks.putShared('OrganStrategyMap', OrganStrategyMap)
 ContentPacks.putShared('ChampionStrategyMap', ChampionStrategyMap)
 ContentPacks.putShared('CuriosStrategyMap', CuriosStrategyMap)
 ContentPacks.putShared('TagStrategyMap', TagStrategyMap)
+ContentPacks.putShared('ComboTagStrategyMap', ComboTagStrategyMap)
 
 // ================ 注册函数 ================
 ContentPacks.putShared('RegistryAttributeIdentifier', RegistryAttributeIdentifier)
@@ -143,6 +146,9 @@ ContentPacks.putShared('RebuildTagEffectState', RebuildTagEffectState)
 ContentPacks.putShared('GetTagEffectState', GetTagEffectState)
 ContentPacks.putShared('GetTagCount', GetTagCount)
 ContentPacks.putShared('GetPreviousTagCount', GetPreviousTagCount)
+ContentPacks.putShared('HasTagCounts', HasTagCounts)
+ContentPacks.putShared('GetComboTagCounts', GetComboTagCounts)
+ContentPacks.putShared('GetPreviousComboTagCounts', GetPreviousComboTagCounts)
 // 腐败毒素/生命毒素
 ContentPacks.putShared('SetPutridToxinsDamage', SetPutridToxinsDamage)
 ContentPacks.putShared('GetPutridToxinsDamage', GetPutridToxinsDamage)

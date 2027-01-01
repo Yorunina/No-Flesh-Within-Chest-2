@@ -10,9 +10,6 @@ function InfectedChestCavityUpdate(customData, event, tagId, count) {
     if (count >= 2 && count < 5) {
         customData.maxHealth.addAttributeModifier(-0.5, 'multiple', 'base')
     }
-    if (count >= 9) {
-        customData.addMaxHealthToAttack = true
-    }
 }
 
 RegistryTagStrategy(

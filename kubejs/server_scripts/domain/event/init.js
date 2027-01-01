@@ -39,6 +39,12 @@ const CuriosStrategyMap = {}
 const TagStrategyMap = {}
 
 /**
+ * Chest cavity combo tag id -> combo tag strategy model
+ * @type {Object<string, ComboTagStrategyModel>}
+ */
+const ComboTagStrategyMap = {}
+
+/**
  * Void arena summon id -> summon model
  * @type {Object<string, VoidArenaSummonModel>}
  */
@@ -93,6 +99,13 @@ function RegistryCuriosStrategy(strategyModel) {
  */
 function RegistryTagStrategy(strategyModel) {
     TagStrategyMap[strategyModel.tagId] = strategyModel
+}
+
+/**
+ * @param {ComboTagStrategyModel} strategyModel
+ */
+function RegistryComboTagStrategy(strategyModel) {
+    ComboTagStrategyMap[strategyModel.comboId] = strategyModel
 }
 
 /**

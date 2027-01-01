@@ -12,10 +12,6 @@ function RevolutionChestCavityUpdate(customData, event, tagId, count) {
         let strength = chestCavity.getOrganScore('chestcavity:strength')
         chestCavity.setOrganScore('kubejs:crit_damage', chestCavity.getOrganScore('kubejs:crit_damage') + strength)
     }
-    if (count >= 6) {
-        let defense = chestCavity.getOrganScore('chestcavity:defense')
-        chestCavity.setOrganScore('kubejs:crit_chance', chestCavity.getOrganScore('kubejs:crit_chance') + defense)
-    }
 }
 
 RegistryTagStrategy(
