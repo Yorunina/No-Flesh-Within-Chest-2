@@ -1,0 +1,33 @@
+{
+  "priority": 713,
+  "style": "kubejs:ribcage/ender",
+  "filter": {
+    "type": "obscure_tooltips:all_of",
+    "terms": [
+      {
+        "type": "obscure_tooltips:mod",
+        "mods": [
+          "kubejs"
+        ]
+      },
+      {
+        "type": "obscure_tooltips:item",
+        "values": [
+          "#kubejs:ender"
+        ]
+      },
+      {
+        "type": "obscure_tooltips:none_of",
+        "terms": [
+          {
+            "type": "obscure_tooltips:item",
+            "values": [
+              "#kubejs:dragon",
+              "#kubejs:relics"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

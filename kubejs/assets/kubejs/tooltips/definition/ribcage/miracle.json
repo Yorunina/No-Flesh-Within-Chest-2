@@ -1,0 +1,10 @@
+{
+  "priority": 706,
+  "style": "kubejs:ribcage/miracle",
+  "filter": {
+    "type": "obscure_tooltips:item",
+    "values": [
+      "#kubejs:gateways_awake_ticket"
+    ]
+  }
+}

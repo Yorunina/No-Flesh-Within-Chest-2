@@ -1,0 +1,15 @@
+{
+  "type": "obscure_tooltips:color_rect",
+  "background_palette": {
+    "top_left": "@DEFAULT_PANEL_BACKGROUND_TOP",
+    "top_right": "@DEFAULT_PANEL_BACKGROUND_TOP",
+    "bottom_left": "@DEFAULT_PANEL_BACKGROUND_BOTTOM",
+    "bottom_right": "@DEFAULT_PANEL_BACKGROUND_BOTTOM"
+  },
+  "border_palette": {
+    "top_left": "#E09b6340",
+    "top_right": "#E09b6340",
+    "bottom_left": "#E0604132",
+    "bottom_right": "#E0604132"
+  }
+}

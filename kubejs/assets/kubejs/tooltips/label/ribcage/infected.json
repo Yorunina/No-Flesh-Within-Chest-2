@@ -1,0 +1,13 @@
+{
+  "priority": 703,
+  "provider": {
+    "type": "obscure_tooltips:literal",
+    "text": "§c感染器官"
+  },
+  "filter": {
+    "type": "obscure_tooltips:item",
+    "values": [
+      "#kubejs:infected"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "priority": 703,
+  "style": "kubejs:ribcage/infected",
+  "filter": {
+    "type": "obscure_tooltips:item",
+    "values": [
+      "#kubejs:infected"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "priority": 706,
+  "provider": {
+    "type": "obscure_tooltips:literal",
+    "text": "§e奇迹通行证"
+  },
+  "filter": {
+    "type": "obscure_tooltips:item",
+    "values": [
+      "#kubejs:gateways_awake_ticket"
+    ]
+  }
+}

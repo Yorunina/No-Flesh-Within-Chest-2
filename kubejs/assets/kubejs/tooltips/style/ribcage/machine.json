@@ -1,0 +1,7 @@
+{
+  "panel": "kubejs:ribcage/machine",
+  "slot": "kubejs:ribcage/machine",
+  "frame": "kubejs:ribcage/machine",
+  "icon": "obscure_tooltips:default",
+  "effects": []
+}

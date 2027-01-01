@@ -1,0 +1,7 @@
+{
+  "panel": "kubejs:ribcage/harbor",
+  "slot": "kubejs:ribcage/harbor",
+  "frame": "kubejs:ribcage/harbor",
+  "icon": "obscure_tooltips:default",
+  "effects": []
+}

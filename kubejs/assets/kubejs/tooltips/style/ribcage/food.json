@@ -1,0 +1,7 @@
+{
+  "panel": "kubejs:ribcage/food",
+  "slot": "kubejs:ribcage/food",
+  "frame": "kubejs:ribcage/food",
+  "icon": "obscure_tooltips:default",
+  "effects": []
+}

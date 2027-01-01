@@ -1,0 +1,10 @@
+{
+  "priority": 702,
+  "style": "kubejs:ribcage/dragon",
+  "filter": {
+    "type": "obscure_tooltips:item",
+    "values": [
+      "#kubejs:dragon"
+    ]
+  }
+}

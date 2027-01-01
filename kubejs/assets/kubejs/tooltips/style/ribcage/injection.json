@@ -1,0 +1,7 @@
+{
+  "panel": "kubejs:ribcage/injection",
+  "slot": "kubejs:ribcage/injection",
+  "frame": "kubejs:ribcage/injection",
+  "icon": "obscure_tooltips:default",
+  "effects": []
+}

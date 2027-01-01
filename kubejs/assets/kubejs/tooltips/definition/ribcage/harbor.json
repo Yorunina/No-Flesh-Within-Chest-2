@@ -1,0 +1,10 @@
+{
+  "priority": 705,
+  "style": "kubejs:ribcage/harbor",
+  "filter": {
+    "type": "obscure_tooltips:item",
+    "values": [
+      "kubejs:homeward_key"
+    ]
+  }
+}

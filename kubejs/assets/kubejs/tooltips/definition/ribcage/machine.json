@@ -1,0 +1,10 @@
+{
+  "priority": 701,
+  "style": "kubejs:ribcage/machine",
+  "filter": {
+    "type": "obscure_tooltips:item",
+    "values": [
+      "#kubejs:machine"
+    ]
+  }
+}

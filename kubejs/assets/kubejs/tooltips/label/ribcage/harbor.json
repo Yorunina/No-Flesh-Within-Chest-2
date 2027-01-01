@@ -1,0 +1,13 @@
+{
+  "priority": 705,
+  "provider": {
+    "type": "obscure_tooltips:literal",
+    "text": "§3枯海猎港"
+  },
+  "filter": {
+    "type": "obscure_tooltips:item",
+    "values": [
+      "kubejs:homeward_key"
+    ]
+  }
+}

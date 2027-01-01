@@ -1,0 +1,26 @@
+{
+  "priority": 717,
+  "style": "kubejs:ribcage/injection",
+  "filter": {
+    "type": "obscure_tooltips:item",
+    "values": [
+      "kubejs:empty_injection",
+      "kubejs:experience_injection",
+      "kubejs:factory_injection",
+      "kubejs:functional_entity_injection",
+      "kubejs:gula_injection",
+      "kubejs:plant_injection",
+      "kubejs:player_17_injection",
+      "kubejs:player_21_injection",
+      "kubejs:player_25_injection",
+      "kubejs:player_27_injection",
+      "kubejs:relics_awakening_injection",
+      "kubejs:revolution_machine_injection",
+      "kubejs:rose_injection",
+      "kubejs:transdimensional_mechanized_injection",
+      "kubejs:transdimensional_plant_injection",
+      "kubejs:transdimensional_relics_injection",
+      "kubejs:transdimensional_rose_injection"
+    ]
+  }
+}

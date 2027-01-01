@@ -1,0 +1,24 @@
+{
+  "priority": 716,
+  "provider": {
+    "type": "obscure_tooltips:literal",
+    "text": "§6遗物器官"
+  },
+  "filter": {
+    "type": "obscure_tooltips:all_of",
+    "terms": [
+      {
+        "type": "obscure_tooltips:mod",
+        "mods": [
+          "kubejs"
+        ]
+      },
+      {
+        "type": "obscure_tooltips:item",
+        "values": [
+          "#kubejs:relics"
+        ]
+      }
+    ]
+  }
+}

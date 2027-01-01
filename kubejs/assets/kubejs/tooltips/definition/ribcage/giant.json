@@ -1,0 +1,21 @@
+{
+  "priority": 715,
+  "style": "kubejs:ribcage/giant",
+  "filter": {
+    "type": "obscure_tooltips:all_of",
+    "terms": [
+      {
+        "type": "obscure_tooltips:mod",
+        "mods": [
+          "kubejs"
+        ]
+      },
+      {
+        "type": "obscure_tooltips:item",
+        "values": [
+          "#kubejs:giant"
+        ]
+      }
+    ]
+  }
+}

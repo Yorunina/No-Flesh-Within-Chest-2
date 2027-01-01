@@ -1,0 +1,13 @@
+{
+  "priority": 702,
+  "provider": {
+    "type": "obscure_tooltips:literal",
+    "text": "§6龙血器官"
+  },
+  "filter": {
+    "type": "obscure_tooltips:item",
+    "values": [
+      "#kubejs:dragon"
+    ]
+  }
+}

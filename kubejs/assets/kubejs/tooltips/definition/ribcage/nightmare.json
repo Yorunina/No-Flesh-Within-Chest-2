@@ -1,0 +1,10 @@
+{
+  "priority": 704,
+  "style": "kubejs:ribcage/nightmare",
+  "filter": {
+    "type": "obscure_tooltips:item",
+    "values": [
+      "kubejs:nightmare_core"
+    ]
+  }
+}

@@ -6,7 +6,7 @@ labelsEnabled = true
 shadowsEnabled = true
 #The opacity of the drop shadows.
 #Range: 0.0 ~ 1.0
-shadowOpacity = 0.3
+shadowOpacity = 0.2
 #The margin (in pixels) between the tooltip frame and its content.
 #Range: 0 ~ 16
 contentMargin = 2
@@ -59,49 +59,49 @@ ignoredItems = ["quality_equipment:reforge_gui_button"]
 
 	[Styles.1-Default]
 		#Color in #AARRGGBB format.
-		defaultPanelBackgroundTop = "#F0100010"
+		defaultPanelBackgroundTop = "#E0302D2C"
 		#Color in #AARRGGBB format.
-		defaultPanelBackgroundBottom = "#F0100010"
+		defaultPanelBackgroundBottom = "#E8262423"
 		#Color in #AARRGGBB format.
-		defaultPanelBorderTop = "#505000FF"
+		defaultPanelBorderTop = "#EA827D79"
 		#Color in #AARRGGBB format.
-		defaultPanelBorderBottom = "#5028007F"
+		defaultPanelBorderBottom = "#EA504D4C"
 
 	[Styles.2-Uncommon-Items]
 		#Whether Obscure Tooltips should display a unique style for uncommon items.
 		uncommonStyleEnabled = true
 		#Color in #AARRGGBB format.
-		uncommonPanelBackgroundTop = "#F0100010"
+		uncommonPanelBackgroundTop = "#E0302D2C"
 		#Color in #AARRGGBB format.
-		uncommonPanelBackgroundBottom = "#F0100010"
+		uncommonPanelBackgroundBottom = "#E8262423"
 		#Color in #AARRGGBB format.
-		uncommonPanelBorderTop = "#80FF9019"
+		uncommonPanelBorderTop = "#EA827D79"
 		#Color in #AARRGGBB format.
-		uncommonPanelBorderBottom = "#6075350B"
+		uncommonPanelBorderBottom = "#EA504D4C"
 
 	[Styles.3-Rare-Items]
 		#Whether Obscure Tooltips should display a unique style for rare items.
 		rareStyleEnabled = true
 		#Color in #AARRGGBB format.
-		rarePanelBackgroundTop = "#F0100010"
+		rarePanelBackgroundTop = "#E0302D2C"
 		#Color in #AARRGGBB format.
-		rarePanelBackgroundBottom = "#F0100010"
+		rarePanelBackgroundBottom = "#E8262423"
 		#Color in #AARRGGBB format.
-		rarePanelBorderTop = "#80BBBBCC"
+		rarePanelBorderTop = "#EA827D79"
 		#Color in #AARRGGBB format.
-		rarePanelBorderBottom = "#60606070"
+		rarePanelBorderBottom = "#EA504D4C"
 
 	[Styles.4-Epic-Items]
 		#Whether Obscure Tooltips should display a unique style for epic items.
 		epicStyleEnabled = true
 		#Color in #AARRGGBB format.
-		epicPanelBackgroundTop = "#F0100010"
+		epicPanelBackgroundTop = "#E0302D2C"
 		#Color in #AARRGGBB format.
-		epicPanelBackgroundBottom = "#F0100010"
+		epicPanelBackgroundBottom = "#E8262423"
 		#Color in #AARRGGBB format.
-		epicPanelBorderTop = "#80FFBB00"
+		epicPanelBorderTop = "#EA827D79"
 		#Color in #AARRGGBB format.
-		epicPanelBorderBottom = "#60AA5000"
+		epicPanelBorderBottom = "#EA504D4C"
 		#Color in #AARRGGBB format.
 		epicRayGlowPrimary = "#FFF00FFF"
 		#Color in #AARRGGBB format.
