@@ -77,7 +77,7 @@ function FurnaceCoreDoDamage(customData, event, organItem, organIndex, slotType)
         let replaceItem = Item.of('kubejs:burning_heart')
         SetChestCavityOrgan(customData, chestCavity, replaceItem, organIndex, slotType, false)
         // 革命之钟触发烈焰加压器
-        const query = chestCavity.getOrganQueryIndex()
+        let query = chestCavity.getOrganQueryIndex()
         let blazePressurizerIndex = query.findItem('kubejs:blaze_pressurizer', false, null)
         if (blazePressurizerIndex > -1 && query.hasItem('kubejs:revolution_bell', false, null)) {
             if (sourceEntity.isPlayer()) {

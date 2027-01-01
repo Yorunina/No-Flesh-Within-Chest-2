@@ -28,7 +28,7 @@ function LavaLifeCycleSystemEntityTick(customData, event, organItem, organIndex,
 
         let roomOpt = CompactMachineUtil.getRoomFromItem(compressBlockItem)
         if (!roomOpt || roomOpt.isEmpty()) return
-        const room = roomOpt.get()
+        let room = roomOpt.get()
         let fluidOpt = CompactMachineUtil.getFluid(server, room, 'down')
 
         if (fluidOpt.isEmpty()) return

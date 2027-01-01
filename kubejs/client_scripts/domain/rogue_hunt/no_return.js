@@ -24,24 +24,24 @@ EntityJSEvents.clientActions(event => {
             global.groundWave(area.x, y, area.z, area.radius, { height: 0.78, ticks: 10 })
         }
         for (let i = 0; i < count; i++) {
-            const angle = turn * (i + Math.random() * 0.48) / count + ctx.tick * 0.17
-            const dx = Math.cos(angle)
-            const dz = Math.sin(angle)
-            const r = area.radius * (impact ? 0.24 + Math.random() * 0.68 : 0.95 + Math.random() * 0.05)
-            const x = area.x + dx * r
-            const z = area.z + dz * r
-            const ground = level.getBlock(Math.floor(x), Math.floor(y - 0.1), Math.floor(z))
+            let angle = turn * (i + Math.random() * 0.48) / count + ctx.tick * 0.17
+            let dx = Math.cos(angle)
+            let dz = Math.sin(angle)
+            let r = area.radius * (impact ? 0.24 + Math.random() * 0.68 : 0.95 + Math.random() * 0.05)
+            let x = area.x + dx * r
+            let z = area.z + dz * r
+            let ground = level.getBlock(Math.floor(x), Math.floor(y - 0.1), Math.floor(z))
             if (ground.id === 'minecraft:air' || ground.id === 'minecraft:water') continue
-            const chip = new Chip(particles.BLOCK, ground.getBlockState())
+            let chip = new Chip(particles.BLOCK, ground.getBlockState())
             if (impact) {
-                const push = 0.22 + Math.random() * 0.35
+                let push = 0.22 + Math.random() * 0.35
                 level.addParticle(chip, x, y + 0.12, z, dx * push, 0.35 + Math.random() * 0.45, dz * push)
                 level.addParticle(chip, x, y + 0.09, z, dx * push, 0.16, dz * push)
                 if (i % 2 === 0) level.addParticle(particles.CLOUD, x, y + 0.1, z, dx * 0.22, 0.02, dz * 0.22)
             } else {
                 level.addParticle(chip, x, y + 0.08, z, -dx * 0.04, 0.07 + pressure * 0.19, -dz * 0.04)
                 if (i % 4 === 0) {
-                    const pull = 0.035 + pressure * 0.075
+                    let pull = 0.035 + pressure * 0.075
                     level.addParticle(particles.CLOUD, x, y + 0.08, z, -dx * pull, 0.002, -dz * pull)
                 } else if (i % 2 === 0) {
                     level.addParticle(particles.SMOKE, x, y + 0.09, z, -dx * 0.04, 0.006, -dz * 0.04)
@@ -71,9 +71,9 @@ EntityJSEvents.clientActions(event => {
         const y = ctx.payload.getDouble('deck')
         const t = ctx.tick / ctx.contact
         for (let i = 0; i < (ctx.row ? 14 : 30); i++) {
-            const angle = i * 2.4 + ctx.tick * 0.35
-            const radius = a.radius * (i % 2 ? 0.95 : Math.sqrt(Math.random()) * 0.84)
-            const x = a.x + radius * Math.cos(angle), z = a.z + radius * Math.sin(angle)
+            let angle = i * 2.4 + ctx.tick * 0.35
+            let radius = a.radius * (i % 2 ? 0.95 : Math.sqrt(Math.random()) * 0.84)
+            let x = a.x + radius * Math.cos(angle), z = a.z + radius * Math.sin(angle)
             ctx.mob.level.addParticle(particles.CLOUD, x, y + 0.09, z, 0, 0.012 + t * t * 0.092, 0)
         }
     }

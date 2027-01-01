@@ -13,7 +13,7 @@ function RelicsIncenseEntitySpawned(customData, event, curiosItem) {
     if (!isBoss && !isBossPart) return
 
     if (isBoss) {
-        const championTag = new $CompoundTag()
+        let championTag = new $CompoundTag()
         Math.random() < 0.5 ? championTag.putInt('high_damage_suppression', 1) : championTag.putInt('low_damage_restriction', 1)
         entity.persistentData.put('champion', championTag)
         entity.persistentData.putString('relicsStage', 'relics')

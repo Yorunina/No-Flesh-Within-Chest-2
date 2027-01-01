@@ -35,7 +35,7 @@ function CrushingWheelEntityTick(customData, event, organItem, organIndex, slotT
         below = groups[0].count == 1 && organItem.getNbt().contains('otherbeltmode')
         target = chestCavity.getInventoryTypeData().getOffsetSlot(organIndex, below ? 0 : 1, 1)
         if (!target) return
-        const inventory = chestCavity.inventory
+        let inventory = chestCavity.inventory
         if (below && !inventory.getStackInSlot(target.getId()).isEmpty()) return
         if (!inventory.canMergeAt(target.getId(), outputs[0])) return
     }

@@ -34,8 +34,8 @@ function BeltConnecterKeyActive(customData, event, organItem, organIndex, slotTy
     const player = event.player
     const chestCavity = player.chestCavityInstance
     if (slotType == AutomationSlot) {
-        const beltEffect = GetFactoryBeltEffect(chestCavity)
-        const mode = beltEffect > 0 ? 0 : 1
+        let beltEffect = GetFactoryBeltEffect(chestCavity)
+        let mode = beltEffect > 0 ? 0 : 1
         SetCustomDataMap(chestCavity, 'beltEnabled', mode)
         let organEffect = new OragnEffectModel(organItem).setPriority(organIndex).setCustomText(beltEffect > 0 ? 'OFF' : 'ON')
         SetOrganEffect(chestCavity, organEffect)

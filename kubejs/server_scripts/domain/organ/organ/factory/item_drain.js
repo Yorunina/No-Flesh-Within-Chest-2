@@ -45,8 +45,8 @@ function ItemDrainEntityTick(customData, event, organItem, organIndex, slotType)
     if (belt && !target) return
     let bundleSource = organItem
     if (target) {
-        const query = chestCavity.getOrganQueryIndex()
-        const spoutIndex = query.hasItem('create:mechanical_pump', false, null)
+        let query = chestCavity.getOrganQueryIndex()
+        let spoutIndex = query.hasItem('create:mechanical_pump', false, null)
             ? query.findItem('kubejs:spout', false, null) : -1
         if (spoutIndex >= 0) {
             let spoutItem = ccInv.getStackInSlot(spoutIndex)

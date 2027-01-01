@@ -13,7 +13,7 @@ function AncientIncenseEntitySpawned(customData, event, curiosItem) {
     if (!isBoss && !isBossPart) return
 
     if (isBoss) {
-        const championTag = new $CompoundTag()
+        let championTag = new $CompoundTag()
         Math.random() < 0.5 ? championTag.putInt('high_freq_protection', 1) : championTag.putInt('low_freq_protection', 1)
         entity.persistentData.put('champion', championTag)
         entity.persistentData.putString('relicsStage', 'ancient')

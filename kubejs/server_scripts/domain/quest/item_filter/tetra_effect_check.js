@@ -20,7 +20,7 @@ MAAEvents.ftbCustomItemFilter('tetra_effect_check', /** @param {Internal.FTBCust
     else if (mode === 'improvement') {
         // 存在性判定：任一大模块槽位带该 improvement 的 NBT 键即视为等级 1，
         // 否则 0（此类 improvement 存储等级恒为 0，无法用 tetra_improvement_level 区分有无）
-        const tag = stack.nbt
+        let tag = stack.nbt
         if (!tag) return
         for (let slot of item.getMajorModuleKeys(stack)) {
             if (tag.contains(slot + ':' + effectKey)) {

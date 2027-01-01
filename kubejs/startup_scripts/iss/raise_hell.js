@@ -28,7 +28,7 @@ StartupEvents.registry('irons_spellbooks:spells', event => {
 
             if (!playerMagicData.getPlayerCooldowns().isOnCooldown(spell) &&
                 !playerMagicData.getPlayerRecasts()["hasRecastForSpell(io.redspace.ironsspellbooks.api.spells.AbstractSpell)"](spell)) {
-                const recast = new RecastInstance(spell.getSpellId(), spellLevel, spell.getRecastCount(spellLevel, entity), 80, castSource, null)
+                let recast = new RecastInstance(spell.getSpellId(), spellLevel, spell.getRecastCount(spellLevel, entity), 80, castSource, null)
                 playerMagicData.getPlayerRecasts().addRecast(recast, playerMagicData)
             }
 

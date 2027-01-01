@@ -15,9 +15,9 @@ StartupEvents.registry('irons_spellbooks:spells', event => {
         .onClientCast(ctx => {
             const castData = ctx.castData
             if (castData instanceof $ImpulseCastData) {
-                const entity = ctx.entity
+                let entity = ctx.entity
                 entity.hasImpulse = castData.hasImpulse
-                const y = Math.max(entity.getDeltaMovement().y(), castData.y)
+                let y = Math.max(entity.getDeltaMovement().y(), castData.y)
                 entity.setDeltaMovement(new Vec3d(castData.x, y, castData.z))
             }
         })

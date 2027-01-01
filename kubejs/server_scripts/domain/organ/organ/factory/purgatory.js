@@ -20,7 +20,7 @@ function PurgatoryEntityDoDamage(customData, event, organItem, organIndex, slotT
     const ccInv = chestCavity.inventory
     if (organItem.getDamageValue() + 10 <= organItem.getMaxDamage()) {
         organItem.setDamageValue(organItem.getDamageValue() + 10)
-        const query = chestCavity.getOrganQueryIndex()
+        let query = chestCavity.getOrganQueryIndex()
         if (query.hasItem('kubejs:mechanical_press', true, MachinaryLubricant)) {
             // 联动条件检查安装槽，修复目标仍取全库存首个压片机。
             let pressIndex = query.findItem('kubejs:mechanical_press', false, null)
@@ -34,7 +34,7 @@ function PurgatoryEntityDoDamage(customData, event, organItem, organIndex, slotT
         }
     }
     if (organItem.getDamageValue() == 100) {
-        const invTypeData = chestCavity.getInventoryTypeData()
+        let invTypeData = chestCavity.getInventoryTypeData()
         let leftSlot = invTypeData.getOffsetSlot(organIndex, -1, 0)
         if (!leftSlot) return
         let leftSlotIndex = leftSlot.getId()

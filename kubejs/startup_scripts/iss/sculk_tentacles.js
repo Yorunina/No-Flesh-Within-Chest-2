@@ -27,11 +27,11 @@ StartupEvents.registry('irons_spellbooks:spells', event => {
 
             const castData = playerMagicData.getAdditionalCastData()
             if (castData instanceof TargetEntityCastData) {
-                const target = castData.getTarget(level)
+                let target = castData.getTarget(level)
                 if (target != null) center = target.position()
             }
             if (center == null) {
-                const raycast = ISSUtils.raycastForEntity(level, entity, 48, true, 0.15)
+                let raycast = ISSUtils.raycastForEntity(level, entity, 48, true, 0.15)
                 center = ISSUtils.moveToRelativeGroundLevel(level, raycast.getLocation(), 6)
             }
 

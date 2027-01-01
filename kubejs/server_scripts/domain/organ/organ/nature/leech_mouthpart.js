@@ -13,9 +13,9 @@ RegistryOrgan('kubejs:leech_mouthpart').setRank(6)
 function LeechMouthpartEntityDoDamage(customData, event, organItem, organIndex, slotType) {
     const source = /** @type {Internal.LivingEntity} */ (/** @type {unknown} */ (event.source.actual))
     if (source.isPlayer()) {
-        const player = /** @type {Player} */ (/** @type {unknown} */ (source))
+        let player = /** @type {Player} */ (/** @type {unknown} */ (source))
         if (RandomWithPlayerLuck(player) <= 0.8) return
-        const foodData = player.getFoodData()
+        let foodData = player.getFoodData()
         foodData.setSaturation(Math.min(foodData.getSaturationLevel() + 1, 20))
     } else if (source.getHealth() < source.getMaxHealth()) {
         source.heal(1)

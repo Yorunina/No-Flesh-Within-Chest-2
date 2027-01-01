@@ -22,10 +22,10 @@ StartupEvents.registry('item', event => {
         .overrideOtherStackedOnMe((stack, oStack, slot, action, player, access) => {
             if ((!oStack || oStack.isEmpty()) && action == ClickAction.SECONDARY && slot.allowModification(player)) {
                 if (!stack.hasNBT()) stack.setNbt(new $CompoundTag())
-                const nbt = stack.getNbt()
+                let nbt = stack.getNbt()
                 if (!nbt.contains('biomancy:serum_data')) nbt.put('biomancy:serum_data', new $CompoundTag())
-                const bioNbt = nbt.getCompound('biomancy:serum_data')
-                const state = bioNbt.getInt('state')
+                let bioNbt = nbt.getCompound('biomancy:serum_data')
+                let state = bioNbt.getInt('state')
                 bioNbt.putInt('state', (state + 1) % AnimalEntityTypes.length)
                 return true
             }

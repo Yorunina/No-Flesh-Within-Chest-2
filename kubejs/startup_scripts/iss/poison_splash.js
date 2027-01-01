@@ -29,11 +29,11 @@ StartupEvents.registry('irons_spellbooks:spells', event => {
                 spawn = castData.getTargetPosition(level)
             }
             if (spawn == null) {
-                const raycast = ISSUtils.raycastForEntity(level, entity, 32, true)
+                let raycast = ISSUtils.raycastForEntity(level, entity, 32, true)
                 if (raycast instanceof $EntityHitResult) {
                     spawn = raycast.getEntity().position()
                 } else {
-                    const basePos = raycast.getLocation().subtract(Vec3dNormalize(entity.getForward())).add(new Vec3d(0, 2, 0))
+                    let basePos = raycast.getLocation().subtract(Vec3dNormalize(entity.getForward())).add(new Vec3d(0, 2, 0))
                     spawn = ISSUtils.moveToRelativeGroundLevel(level, basePos, 5)
                 }
             }

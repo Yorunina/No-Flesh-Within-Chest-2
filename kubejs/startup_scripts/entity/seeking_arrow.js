@@ -26,7 +26,7 @@ function SeekingArrowTick(arrow) {
         /**@type {Internal.Entity} */
         let closest = null
         let closestDistance = Number.MAX_VALUE
-        const arrowPos = arrow.position()
+        let arrowPos = arrow.position()
 
         candidates.forEach(candidate => {
             if (candidate == arrow || !candidate.isAlive()) return

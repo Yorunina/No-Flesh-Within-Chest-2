@@ -54,7 +54,7 @@ StartupEvents.registry('entity_type', event => {
             if (t == 1) m.playSound(/** @type {Special.SoundEvent} */ ('hunt_whale:whale.farewell'), 2.875, 1)
             m.setMotion(0, -Math.min(0.18, t * 0.004), 0)
             if (t == 21 || t == 63) {
-                const level = /** @type {Internal.ServerLevel} */ (/** @type {unknown} */ (m.level))
+                let level = /** @type {Internal.ServerLevel} */ (/** @type {unknown} */ (m.level))
                 level.sendParticles($ParticleTypes.CLOUD, m.x, m.y + 2, m.z, t == 21 ? 12 : 48, 2.1, 0.8, 2.1, 0.06)
             }
             if (t >= 64) m.remove('killed')

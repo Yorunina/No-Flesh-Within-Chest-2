@@ -39,7 +39,7 @@ EntityEvents.death(event => {
     if (entity.level.dimension == VOID_ARENA_DIM || entity.level.dimension == ROGUE_HUNT_DIM) return
     const killer = event.source.actual ? event.source.actual : entity.getKillCredit()
     if (!killer || !killer.isPlayer()) return
-    for (const id in VoidArenaSummonMap) {
+    for (let id in VoidArenaSummonMap) {
         let model = VoidArenaSummonMap[id]
         if (!model.entityKilledFunc({ level: entity.level, player: killer, entity: entity })) continue
         IncreaseVoidArenaSummon(model, killer, entity)

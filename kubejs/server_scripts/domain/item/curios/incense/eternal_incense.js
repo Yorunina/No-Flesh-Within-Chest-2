@@ -18,7 +18,7 @@ function EternalIncenseEntitySpawned(customData, event, curiosItem) {
     const relicsKills = nbt.getInt('relicsKills') + 1
 
     if (isBoss) {
-        const championTag = new $CompoundTag()
+        let championTag = new $CompoundTag()
         championTag.putInt(RandomGet(['high_freq_protection', 'low_freq_protection', 'chaos_protection', 'purity_protection', 'high_damage_suppression', 'low_damage_restriction']), Math.min(Math.ceil(relicsKills / 10), 3))
         entity.persistentData.put('champion', championTag)
     }

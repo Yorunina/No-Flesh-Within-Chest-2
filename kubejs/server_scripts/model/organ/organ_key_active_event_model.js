@@ -42,7 +42,7 @@ OrganKeyActiveEventModel.prototype = {
         let slotMap = ccInstance.getListenerMap(this.eventId)
         if (slotMap && slotMap.size() > 0) {
             let strategyFuncList = []
-            const collect = CreateOrganCollector(this.eventId, args, strategyFuncList)
+            let collect = CreateOrganCollector(this.eventId, args, strategyFuncList)
             let onlyEffectMap = new Map()
             slotMap.forEach((slotIndex, slotType) => {
                 let curItem = ccInv.getStackInSlot(slotIndex)
@@ -52,7 +52,7 @@ OrganKeyActiveEventModel.prototype = {
 
                 let modularItem = curItem.getItem()
                 if (TetraJSUtils.isModularItem(modularItem)) {
-                    const byEvent = GetTetraOrganEffectsByEvent(ccInstance, slotIndex, modularItem, curItem)
+                    let byEvent = GetTetraOrganEffectsByEvent(ccInstance, slotIndex, modularItem, curItem)
                     CollectTetraOrganEffectStrategies(byEvent[this.eventId], this.eventId, args,
                         { modularItem: modularItem, stack: curItem, slotIndex: slotIndex, slotType: slotType }, strategyFuncList, onlyEffectMap)
                 }
