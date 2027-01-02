@@ -13,6 +13,7 @@ function HuntPressMaterialTooltip(id, trial) {
         : Text.translatable('hunt_press.crystal.source')
     ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:' + id)
         .addDefault(source.gray())
+        .addDefault(Text.translatable('hunt_press.wild.' + id).gray())
         .addDefault(Text.translatable('hunt_press.material.use', Text.translatable('block.mbd2.specimen_press')).gray())
         .addDefault(Text.translatable('hunt_press.material.pair').gray()))
 }

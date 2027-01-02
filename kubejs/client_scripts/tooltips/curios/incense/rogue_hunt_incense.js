@@ -1,4 +1,6 @@
 // priority: 500
+const HuntIncenseDrops = /** @type {typeof global & {HuntPressDrops: Record<string, {crystal: number, material?: string, chance?: number}>}} */ (global)
+
 function HuntIncenseArea() {
     const player = Client.player
     if (!player || String(player.level.dimension) != 'kubejs:rogue_hunt') return []
@@ -45,5 +47,9 @@ for (let incense of [
         tip.addCtrl(Text.translatable(key + '.growth.' + i))
     }
     if (incense.wreck) tip.addAlt(Text.translatable('hunt.kubejs.tip.wreck_wave'))
+    let drop = HuntIncenseDrops.HuntPressDrops['kubejs:' + id]
+    tip.addAlt(Text.translatable('hunt_press.tough.area'))
+    tip.addAlt(Text.translatable('hunt_press.tough.crystal', drop.crystal + '%'))
+    if (drop.material) tip.addAlt(Text.translatable('hunt_press.tough.material', Text.translatable('item.kubejs.' + drop.material), drop.chance + '%'))
     ApplyMultiStateTooltip(tip)
 }

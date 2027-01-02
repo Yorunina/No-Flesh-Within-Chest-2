@@ -1,0 +1,7 @@
+{
+  "entity.kubejs.suture_beast": "The Suture Beast",
+  "item.kubejs.needle_blank": "Primal Needle Blank",
+  "block.kubejs.suture_table": "Reconstruction Table",
+  "hunt.kubejs.suture.brief": "Use a Guild Seal to challenge the Suture Beast. Win one Primal Needle Blank.",
+  "hunt.kubejs.suture.blank": "Press with two landmark materials to make an injector. Removed on departure."
+}

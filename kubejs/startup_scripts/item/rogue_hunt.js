@@ -1,7 +1,7 @@
 // priority: 1000
 
 const RogueHuntEntry = new $PositionReference(new BlockPos(8, 64, 8), Direction.SOUTH, new ResourceLocation('kubejs', 'rogue_hunt'))
-$Hunt.setEntry(RogueHuntEntry)
+$Hunt.setEntry(RogueHuntEntry, new ResourceLocation('kubejs', 'hunt_exit_keys'))
 Java.loadClass('net.yorunina.maa.quest.ChapterAccess').restrict($Hunt.TYPE, '355D9D3213C9B000')
 const RogueHuntEnterOption = new ResourceLocation('maa', 'enter_rogue_hunt')
 const RogueHuntSavingsJarSlotUUID = $UUID.fromString('8f3c1a6e-2b94-4d71-9c08-5e7a1b4d6f20')

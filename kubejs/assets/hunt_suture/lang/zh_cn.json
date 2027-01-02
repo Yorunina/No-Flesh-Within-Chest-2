@@ -1,0 +1,7 @@
+{
+  "entity.kubejs.suture_beast": "缝合巨兽",
+  "item.kubejs.needle_blank": "原生针胚",
+  "block.kubejs.suture_table": "重构手术台",
+  "hunt.kubejs.suture.brief": "主手持猎团火漆右键，挑战缝合巨兽。胜利获得一枚原生针胚。",
+  "hunt.kubejs.suture.blank": "放入裂隙压合台左槽，搭配两种地标材料制成胸腔注射器。归航时清除。"
+}

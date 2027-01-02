@@ -9,7 +9,7 @@ ServerEvents.recipes(event => {
             event.custom({
                 type: type, duration: 100, jei: !swapped,
                 inputs: [
-                    { slot: 0, item: 'kubejs:rift_crystal', count: 8, consume: true },
+                    { slot: 0, item: recipe.blank ? 'kubejs:needle_blank' : 'kubejs:rift_crystal', count: recipe.blank ? 1 : 8, consume: true },
                     { slot: 1, item: 'kubejs:' + upper, count: 1, consume: true },
                     { slot: 2, item: 'kubejs:' + lower, count: 1, consume: true }
                 ],

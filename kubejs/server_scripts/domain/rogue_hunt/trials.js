@@ -233,7 +233,8 @@ function HuntWatchTrial(station) {
         $HuntTrial.mark(mob)
         let number = event.getWaveNumber()
         let phase = station.waves[number - 1]
-        let spec = phase.mobs.find(unit => unit.entity == String(mob.type))
+        let type = String($ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()))
+        let spec = phase.mobs.find(unit => unit.entity == type)
         $HuntTrial.muster(station.id, event.getInstanceId(), event.getInitiatorId(), event.getGate(), event.getData(),
             mob, number, phase.pad, spec.health, spec.shell, !!spec.support)
     })

@@ -2,6 +2,7 @@
 
 const ROGUE_HUNT_DIM = 'kubejs:rogue_hunt'
 const ROGUE_HUNT_PLAYER_TYPE = 'rogue_hunt'
+const HuntDropConfig = /** @type {typeof global & {HuntPressDrops: Record<string, {crystal: number, material?: string, chance?: number}>}} */ (global)
 const ARENA_SUMMON_ID = 'kubejs_arena_summon_id'
 const RogueHuntHealthUUID = UUID.fromString('3c7d2a91-6e54-4b18-9f0d-1a8c4b7e2f63')
 const RogueHuntAttackUUID = UUID.fromString('a91f4c22-0b7e-4d65-8c13-9e6a2d5f84b0')
@@ -26,7 +27,7 @@ function RegistryHuntIncense(id, spec) {
             if (player.age % (spec.interval * 20) != 0) return
             if (player.level.dimension != ROGUE_HUNT_DIM || !IsLiveHunter(player)) return
             if (player.x * player.x + player.z * player.z < 64 * 64) return
-            SpawnHuntWave(player, spec)
+            SpawnHuntWave(player, id, spec)
         }))
 }
 
@@ -64,9 +65,10 @@ function RunHuntCurio(stack, eventId, data, entity) {
 
 /**
  * @param {Internal.ServerPlayer} player
+ * @param {string} incense
  * @param {HuntIncenseSpec} spec
  */
-function SpawnHuntWave(player, spec) {
+function SpawnHuntWave(player, incense, spec) {
     const site = String($HuntPavilion.huntSiteWithin(player.level, player.blockPosition(), 24))
     let giant = site == 'ribs' && Math.random() < 0.5
     const shoal = site == 'wreck' && spec.count >= 4 && spec.count < 8
@@ -81,6 +83,7 @@ function SpawnHuntWave(player, spec) {
                 if (!health) return
                 health.setBaseValue(health.getBaseValue() * 2)
                 mob.persistentData.putBoolean('HuntTough', true)
+                mob.persistentData.putString('HuntIncense', incense)
                 giant = false
                 mob.setGlowing(true)
             }
@@ -96,7 +99,7 @@ function HuntAward(player, mob, tag) {
     const pendant = GetHuntPendant(player)
     const rank = tag.getInt('rogue_hunt_rank')
     const gain = tag.getInt('tideGain')
-    const extra = mob.persistentData.getBoolean('HuntTough') ? 2 : 0
+    let tough = mob.persistentData.getBoolean('HuntTough')
     if (pendant.route && gain > 0) {
         let before = $HuntField.tideCharge(pendant.stack)
         HuntAdvance(player, pendant, tag)
@@ -112,9 +115,14 @@ function HuntAward(player, mob, tag) {
     }
     HuntDropPendant(player, rank, gain)
     const baseValue = Math.floor(Math.max(0, HuntJarValue(mob, HuntEquipped(player, 'savings_jar'), rank)))
-    const value = 1 + baseValue + extra
+    let value = 1 + baseValue + (tough ? 2 : 0)
     ConvertMoneyIntoCoinItemList(CoinList, value).forEach(stack => $HuntField.grant(player, stack))
     if (Math.random() < MUTATED_SAVINGS_JAR_DROP_CHANCE) $HuntField.grant(player, CreateMutatedSavingsJar())
+    if (!tough) return
+    let drop = HuntDropConfig.HuntPressDrops[String(mob.persistentData.getString('HuntIncense'))]
+    if (!drop) return
+    if (Math.random() < drop.crystal / 100) $HuntField.grant(player, Item.of(/** @type {Special.Item} */ ('kubejs:rift_crystal'), 2))
+    if (drop.material && drop.chance && Math.random() < drop.chance / 100) $HuntField.grant(player, Item.of(/** @type {Special.Item} */ ('kubejs:' + drop.material)))
 }
 
 $HuntField.register(HuntAward)
