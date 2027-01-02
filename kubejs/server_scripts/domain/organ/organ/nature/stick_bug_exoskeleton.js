@@ -5,6 +5,8 @@ RegistryOrgan('kubejs:stick_bug_exoskeleton').setRank(2)
     .addScore('chestcavity:endurance', 1)
     .setCanSpawn(true)
 
+const stickBugLastPositions = new $WeakHashMap()
+
 /**
 * @param {*} customData
 * @param {Internal.OpenedEntityTickJS} event
@@ -14,9 +16,11 @@ RegistryOrgan('kubejs:stick_bug_exoskeleton').setRank(2)
 */
 function StickBugExoskeletonEntityTick(customData, event, organItem, organIndex, slotType) {
     const entity = event.entity
-    if (entity.isMoving()) return
+    const position = entity.position()
+    const previous = stickBugLastPositions.put(entity, position)
+    if (!previous || position.distanceTo(previous) > 0.001) return
     if (entity.hasEffect('irons_spellbooks:true_invisibility') && entity.getEffect('irons_spellbooks:true_invisibility').getDuration() > 20 * 1) return
-    entity.potionEffects.add('irons_spellbooks:true_invisibility', 20 * 3, 0, false, false)
+    entity.addEffect(new $MobEffectInstance('irons_spellbooks:true_invisibility', 20 * 3, 0, false, false, true))
 }
 
 RegistryOrganStrategy(
